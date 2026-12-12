@@ -8,12 +8,12 @@ Do it without being reminded.
    example `docs/feature-name.md`) with its purpose, technical details and
    implementation steps. Save it in the workspace. If a server path is
    accessible within the workspace environment, save a duplicate there too.
-2. **Brief index.** In the root `index.md`, add a bullet linking to the new file,
+2. **Brief index.** In `docs/index.md`, add a bullet linking to the new file,
    with a 1-2 sentence summary of what it is about.
 3. **Detailed index.** In `detailed_index.md`, add a full entry: what the file
    covers, how the feature works, its purpose and how it interacts with the rest
    of the system.
-4. **Keep them in step.** Update `index.md` and `detailed_index.md` together
+4. **Keep them in step.** Update `docs/index.md` and `detailed_index.md` together
    whenever any `.md` file is added or changed.
 
-"Root" means this folder, `nal_sarovar_kiosk`.
+All paths are relative to this folder, `nal_sarovar_kiosk`.

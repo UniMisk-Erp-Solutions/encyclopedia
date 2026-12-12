@@ -48,10 +48,10 @@
 - **Covers:** the mandatory documentation rule.
 - **How it works:** Claude Code reads it when working in this folder.
 - **Purpose:** keep documentation current without reminders.
-- **Interacts with:** requires `docs/`, `index.md` and this file to be updated
+- **Interacts with:** requires `docs/`, `docs/index.md` and this file to be updated
   together.
 
-## [index.md](index.md)
+## [docs/index.md](docs/index.md)
 
 - **Covers:** a one-line summary of each document.
 - **Purpose:** quick navigation. It must be updated together with this file.
