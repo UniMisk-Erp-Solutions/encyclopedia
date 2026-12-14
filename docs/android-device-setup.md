@@ -30,3 +30,7 @@ another download.
 - The app's appearance on the phone has not been checked by screenshot.
 - Another PC needs NDK 30.0.16248370, or the line must be changed.
 - Only a debug build has been made. A release build for the kiosk is still to do.
+
+> **Update 2026-12-14:** NDK 30 is no longer on this PC (only 28.2.13676358).
+> See [offline-phone-install.md](offline-phone-install.md) for how the redesign
+> was built and installed anyway.

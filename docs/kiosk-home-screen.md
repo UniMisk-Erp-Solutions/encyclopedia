@@ -1,4 +1,9 @@
-# Feature: Kiosk home screen
+# Feature: Kiosk home screen (first version)
+
+> **Replaced** on 2026-12-14 by the dark redesign described in
+> [home-screen-redesign.md](home-screen-redesign.md). The map described here now
+> lives on the Map tab; the category buttons were replaced by the Filter sheet.
+> This page is kept as history.
 
 ## Purpose
 

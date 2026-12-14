@@ -1,31 +1,38 @@
 # Nal Sarovar Visitor Kiosk
 
 A Flutter app for a 55-inch portrait touchscreen (1080 × 1920), in English and
-Gujarati. It shows a wetland map, birds by category, and a page for each bird.
+Gujarati. It has a dark, earthy home screen with a sunset hero and a grid of
+bird cards you can sort and filter, a page for each bird, search, and a wetland
+map.
 
 ## 1. What works today
 
 | Feature | Status |
 |---|---|
-| Wetland map with moving reeds and "You are here" | Done (illustration, not real geography) |
-| English / Gujarati switch | Done |
-| Six category buttons | Done |
-| Bird cards and bird information page | Done (7 birds) |
-| Home button | Done (shows all birds again) |
-| Bird photos | Not done (placeholder icons) |
+| Home screen: sunset hero and bird card grid | Done (hero and birds are painted in code) |
+| Sort A–Z / Z–A | Done |
+| Filter by origin, season, migration status, habitat | Done |
+| Favourite (heart) on each bird | Done (forgotten when the app closes) |
+| Search by name | Done |
+| Bird information page | Done (8 birds) |
+| English / Gujarati switch | Done (header button and More tab) |
+| Wetland map with moving reeds and "You are here" | Done, on the Map tab (illustration) |
+| Bird photos | Not done (painted placeholders; photo slot ready) |
 | Bird call audio | Not done (button is disabled) |
-| Search | Not done (shows "coming next") |
 
-Tested on Chrome and on a Samsung Galaxy A50 (Android 11). Not yet tested on the
-kiosk screen.
+The first version was tested on Chrome and on a Samsung Galaxy A50 (Android 11).
+The redesigned home screen has so far been checked only with `flutter test` and
+rendered preview images, not yet on a phone or the kiosk screen.
 
 ## 2. The screen, top to bottom
 
-1. **Header:** Home button, title, language button.
-2. **Map:** water, islands, reeds, boat route and starting point.
-3. **Bird cards:** swipe up to see more; tap one to open its page.
-4. **Categories:** All birds, Flamingos, Cranes, Pelicans, Ducks, Storks.
-5. **Search bar.**
+1. **Hero:** sunset over the wetland, logo, language and search buttons, and
+   "Discover Nal Sarovar".
+2. **Bird sheet:** "Explore the Birds", Sort and Filter buttons, and a 2-column
+   grid of bird cards. Scroll for more; tap a card to open its page.
+3. **Bottom bar:** Home, Explore (all birds), Map, More (language, about).
+
+See [docs/home-screen-redesign.md](docs/home-screen-redesign.md).
 
 The app is designed at 1080 × 1920 and scaled to fit any screen. Phones are a
 different shape, so they show thin black bars.
@@ -88,24 +95,26 @@ The first Android build takes several minutes; later ones are faster.
 
 | File | What it holds |
 |---|---|
-| `lib/main.dart` | Screen layout, buttons, bird page, colours |
-| `lib/birds.dart` | Bird names, categories and descriptions |
+| `lib/main.dart` | App, scaling, tabs, home hero, Explore, Map, More, search |
+| `lib/bird_widgets.dart` | Bird section, bird card, Filter sheet, bird page |
+| `lib/birds.dart` | Birds, filter values and the sort/filter logic |
+| `lib/art.dart` | Painted sunset, bird pictures, logo, binoculars icon |
+| `lib/theme.dart` | Colours, fonts and the frosted-glass surfaces |
+| `lib/kiosk_controller.dart` | Language, sort, filters, favourites, open tab |
 | `lib/wetland_map.dart` | Map drawing and reed animation |
-| `test/widget_test.dart` | Test for language, category and bird page |
+| `test/widget_test.dart` | Tests for filtering, sorting and the screens |
 
 ## 6. Common changes
 
-**Add a bird:** in `lib/birds.dart`, add an entry to the `birds` list:
+**Add a bird:** in `lib/birds.dart`, copy one entry in the `birds` list and
+change its names, scientific name, status, origins, seasons, habitats,
+description and `look` (the colours and shape of its painted picture).
 
-```dart
-Bird(
-  Label('English name', 'ગુજરાતી નામ'),
-  Category.ducks,
-  Label('English description.', 'ગુજરાતી વર્ણન.'),
-),
-```
+**Add a real photo:** put it in `assets/birds/`, list that folder under
+`assets:` in `pubspec.yaml`, and set `photo: 'assets/birds/name.jpg'` on the
+bird.
 
-**Change the main colour:** edit `_green` near the top of `lib/main.dart`.
+**Change colours:** edit `Kiosk` in `lib/theme.dart`.
 
 **Move the reeds:** edit the `_clumps` list in `lib/wetland_map.dart`. Each pair
 is a position from 0 to 1 (across, down).
