@@ -11,6 +11,50 @@
 - **Interacts with:** summarises the feature documents below; update it when
   their behaviour or the setup changes.
 
+## [docs/search-focus-and-icon-buttons.md](docs/search-focus-and-icon-buttons.md)
+
+- **Covers:** why the search bar took focus by itself (Flutter gives focus
+  back to a page's last focused field when a sheet closes) and how it was
+  fixed. Also covers removing the bird count, the icon-only Sort and Filter
+  buttons with their state cues, removing the like (heart) buttons
+  everywhere (cards, bird sheet, controller, tour, Help), files and
+  testing.
+- **How it works:** `_SearchField` owns a `FocusNode` that starts with
+  `canRequestFocus: false`. A `Listener` on the bar allows focus on pointer
+  down, and losing focus turns it off again, so only a real touch focuses
+  the field. Sort is a `GlassCircle` whose `sort_by_alpha` icon rotates
+  180° for Z–A. Filter is a `GlassCircle` with `tune` and a count badge.
+  The guide's `firstHeart` step is gone, and `birdClosed` / `next` fall
+  back to the bird-list step.
+- **Purpose:** stop the keyboard opening unexpectedly and simplify the
+  controls.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`,
+  `lib/guide.dart` and `test/widget_test.dart`. It updates
+  `docs/guided-tour.md` and `docs/staff-settings-and-layout.md`.
+
+## [docs/staff-settings-and-layout.md](docs/staff-settings-and-layout.md)
+
+- **Covers:** the hidden staff settings (5-second logo hold, password
+  sheet, settings sheet), the 2- or 3-column bird layout and compact cards,
+  removing Explore on Map and the map page, and the fix for the guided
+  tour's swipe-up step. It includes files, testing and limits (demo
+  password kept in code; layout not saved across restarts).
+- **How it works:** `StaffHold` in `lib/settings.dart` starts a 5-second
+  timer on pointer down over the header logo and opens
+  `openStaffSettings`. That shows a glass password sheet (checked against
+  `staffPassword`) and then a settings sheet that calls
+  `KioskController.setColumns`. `BirdSection` builds rows of `columns`
+  cards, and `BirdCard(compact:)` scales its contents by 0.68 for 3
+  columns. The tour's swipe step now targets the whole bird sheet at full
+  height, waits for the swipe, and advances when `BirdSheet` reports 97 %
+  extent through `Guide.sheetExpanded()`.
+- **Purpose:** let staff change the layout without visitors finding the
+  setting, and make the tour's swipe step reliable.
+- **Interacts with:** `lib/main.dart` (header logo), `lib/bird_widgets.dart`
+  (grid, cards, sheets), `lib/guide.dart` (steps),
+  `lib/kiosk_controller.dart` (`columns`) and `test/widget_test.dart`.
+  It updates `docs/guided-tour.md` and `docs/bird-sheet-and-search-bar.md`.
+
 ## [docs/guided-tour.md](docs/guided-tour.md)
 
 - **Covers:** the guided tour started by the Help (?) button: the 12 steps

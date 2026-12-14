@@ -1,5 +1,6 @@
-// What the visitor has chosen: language, sort order, filters, search text
-// and favourites. Every screen listens to one KioskController.
+// What the visitor has chosen (language, sort order, filters, search text)
+// and the staff's layout setting. Every screen listens to one
+// KioskController.
 
 import 'package:material_ui/material_ui.dart';
 
@@ -9,12 +10,15 @@ class KioskController extends ChangeNotifier {
   bool _gujarati = false;
   bool _ascending = true;
   BirdFilter _filter = const BirdFilter();
-  final Set<String> _favourites = {};
+  int _columns = 2;
   String _query = '';
 
   bool get gujarati => _gujarati;
   bool get ascending => _ascending;
   BirdFilter get filter => _filter;
+
+  /// Bird cards per row (2 or 3), set in staff settings.
+  int get columns => _columns;
 
   /// What is typed in the search bar.
   String get query => _query;
@@ -37,10 +41,13 @@ class KioskController extends ChangeNotifier {
         .toList();
   }
 
-  bool isFavourite(Bird bird) => _favourites.contains(bird.name.en);
-
   void setGujarati(bool value) {
     _gujarati = value;
+    notifyListeners();
+  }
+
+  void setColumns(int value) {
+    _columns = value;
     notifyListeners();
   }
 
@@ -51,11 +58,6 @@ class KioskController extends ChangeNotifier {
 
   void setFilter(BirdFilter value) {
     _filter = value;
-    notifyListeners();
-  }
-
-  void toggleFavourite(Bird bird) {
-    if (!_favourites.remove(bird.name.en)) _favourites.add(bird.name.en);
     notifyListeners();
   }
 

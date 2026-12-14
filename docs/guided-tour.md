@@ -1,5 +1,14 @@
 # Feature: Guided tour (Help button)
 
+> **Update 2026-12-14 (later):** the Favourites (heart) step was removed with
+> the hearts, so the tour has 10 steps. See
+> [search-focus-and-icon-buttons.md](search-focus-and-icon-buttons.md).
+>
+> **Update 2026-12-14:** the tour now has 11 steps. The Explore on Map step
+> was removed with the button. Step 6 (swipe up) highlights the whole sheet
+> and waits until it is swiped to full screen. See
+> [staff-settings-and-layout.md](staff-settings-and-layout.md).
+
 ## Purpose
 
 From the owner's request on 2026-12-14:

@@ -1,5 +1,9 @@
 # Feature: Bird details sheet, search bar and no tab bar
 
+> **Update 2026-12-14 (later):** "Explore on Map" and the map page were
+> removed from the bird sheet
+> ([staff-settings-and-layout.md](staff-settings-and-layout.md)).
+>
 > **Update 2026-12-14:** the ? button now starts a guided tour
 > ([guided-tour.md](guided-tour.md)); the tips sheet described below opens
 > from the tour's last step ("All tips").

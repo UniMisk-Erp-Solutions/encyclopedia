@@ -20,10 +20,8 @@ enum GuideTarget {
   sort,
   filter,
   firstCard,
-  firstHeart,
   birdList,
-  sheetTop,
-  sheetMap,
+  sheet,
   sheetBack,
   language,
   help,
@@ -40,6 +38,7 @@ class GuideStep {
     this.action,
     this.hint = GuideHint.none,
     this.alignment = 0.4,
+    this.fullHeight = false,
   });
 
   final Label title;
@@ -59,6 +58,9 @@ class GuideStep {
 
   /// Where on screen to scroll the target to (0 top, 1 bottom).
   final double alignment;
+
+  /// Highlight the whole target, even when it is tall.
+  final bool fullHeight;
 }
 
 const guideSteps = <GuideStep>[
@@ -84,7 +86,7 @@ const guideSteps = <GuideStep>[
     target: GuideTarget.sort,
     title: Label('Sort', 'ક્રમ'),
     text: Label(
-      'Put the birds in A–Z or Z–A order.',
+      'Tap to put the birds in A–Z or Z–A order.',
       'પક્ષીઓને A–Z અથવા Z–A ક્રમમાં ગોઠવો.',
     ),
     alignment: 0.35,
@@ -114,24 +116,19 @@ const guideSteps = <GuideStep>[
     alignment: 0.3,
   ),
   GuideStep(
-    target: GuideTarget.sheetTop,
+    target: GuideTarget.sheet,
     title: Label('Read more', 'વધુ વાંચો'),
     text: Label(
-      'Drag the card up to see it full screen, or scroll inside it.',
-      'આખી સ્ક્રીન પર જોવા કાર્ડને ઉપર ખેંચો, અથવા અંદર સ્ક્રોલ કરો.',
+      'Swipe the card up to see the whole bird page.',
+      'પક્ષીનું આખું પાનું જોવા કાર્ડને ઉપર સ્વાઇપ કરો.',
+    ),
+    action: Label(
+      'Swipe up anywhere on the card to continue.',
+      'આગળ વધવા કાર્ડ પર ગમે ત્યાં ઉપર સ્વાઇપ કરો.',
     ),
     passThrough: true,
     hint: GuideHint.swipeUp,
-    alignment: 0,
-  ),
-  GuideStep(
-    target: GuideTarget.sheetMap,
-    title: Label('Explore on Map', 'નકશામાં જુઓ'),
-    text: Label(
-      'See where you are in the sanctuary.',
-      'તમે અભયારણ્યમાં ક્યાં છો તે જુઓ.',
-    ),
-    alignment: 0.75,
+    fullHeight: true,
   ),
   GuideStep(
     target: GuideTarget.sheetBack,
@@ -147,17 +144,6 @@ const guideSteps = <GuideStep>[
     passThrough: true,
     hint: GuideHint.tap,
     alignment: 0,
-  ),
-  GuideStep(
-    target: GuideTarget.firstHeart,
-    title: Label('Favourites', 'મનપસંદ'),
-    text: Label(
-      'Tap the heart on birds you like.',
-      'ગમતા પક્ષી પર હૃદય ટૅપ કરો.',
-    ),
-    passThrough: true,
-    hint: GuideHint.tap,
-    alignment: 0.3,
   ),
   GuideStep(
     target: GuideTarget.birdList,
@@ -189,11 +175,7 @@ const guideSteps = <GuideStep>[
   ),
 ];
 
-const _sheetTargets = {
-  GuideTarget.sheetTop,
-  GuideTarget.sheetMap,
-  GuideTarget.sheetBack,
-};
+const _sheetTargets = {GuideTarget.sheet, GuideTarget.sheetBack};
 
 /// Which step of the tour is showing. There is one guide for the whole app.
 class Guide extends ChangeNotifier {
@@ -238,7 +220,7 @@ class Guide extends ChangeNotifier {
     final s = step;
     if (s == null) return;
     if (!found && (s.target == GuideTarget.firstCard || s.action != null)) {
-      _go(_indexOf(GuideTarget.firstHeart));
+      _go(_indexOf(GuideTarget.birdList));
     } else if (isLast) {
       end();
     } else {
@@ -252,15 +234,25 @@ class Guide extends ChangeNotifier {
     // Wait for the sheet to slide in before pointing inside it.
     Future.delayed(const Duration(milliseconds: 450), () {
       if (step?.target == GuideTarget.firstCard) {
-        _go(_indexOf(GuideTarget.sheetTop));
+        _go(_indexOf(GuideTarget.sheet));
       }
     });
+  }
+
+  /// Called when the bird sheet has been swiped up to full screen.
+  void sheetExpanded() {
+    if (step?.target == GuideTarget.sheet) {
+      // Move on after the frame, not while the sheet is still laying out.
+      Future.microtask(() {
+        if (step?.target == GuideTarget.sheet) _go(index + 1);
+      });
+    }
   }
 
   /// Called when a bird sheet closes.
   void birdClosed() {
     if (_sheetTargets.contains(step?.target)) {
-      _go(_indexOf(GuideTarget.firstHeart));
+      _go(_indexOf(GuideTarget.birdList));
     }
   }
 
@@ -392,7 +384,7 @@ class _GuideLayerState extends State<GuideLayer>
         hole = hole.intersect(screen);
         // Big areas (the bird list, the sheet picture) keep room for the card.
         final maxHeight = size.height * 0.45;
-        if (hole.height > maxHeight) {
+        if (!step.fullHeight && hole.height > maxHeight) {
           hole = Rect.fromLTWH(hole.left, hole.top, hole.width, maxHeight);
         }
       }

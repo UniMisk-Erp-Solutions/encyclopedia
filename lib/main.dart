@@ -9,6 +9,7 @@ import 'art.dart';
 import 'bird_widgets.dart';
 import 'guide.dart';
 import 'kiosk_controller.dart';
+import 'settings.dart';
 import 'theme.dart';
 
 void main() {
@@ -246,7 +247,8 @@ class _Header extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(60, top + 28, 60, 28),
       child: Row(
         children: [
-          const LogoBird(size: 110),
+          // Hold for 5 seconds to open the staff settings.
+          StaffHold(controller: c, child: const LogoBird(size: 110)),
           const SizedBox(width: 24),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
