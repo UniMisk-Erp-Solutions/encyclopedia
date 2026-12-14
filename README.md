@@ -1,41 +1,51 @@
 # Nal Sarovar Visitor Kiosk
 
 A Flutter app for a 55-inch portrait touchscreen (1080 × 1920), in English and
-Gujarati. It has a dark, earthy home screen with a sunset hero and a grid of
-bird cards you can sort and filter, a page for each bird, search, and a wetland
-map.
+Gujarati. It fills the whole screen with a sunset photo of the wetland that
+stays fixed and blurs as you scroll, frosted-glass panels and buttons, a grid
+of bird cards you can search, sort and filter, a details sheet for each bird
+that slides up over the list, help, and a wetland map.
 
 ## 1. What works today
 
 | Feature | Status |
 |---|---|
-| Home screen: sunset hero and bird card grid | Done (hero and birds are painted in code) |
+| Full-screen home: fixed sunset photo that blurs on scroll, glass bird sheet | Done |
+| Frosted-glass header, buttons and sheets (no bottom tab bar) | Done |
+| Fonts: Lora, Playfair Display, Inter (Google Fonts) | Done (downloaded on first run with internet) |
+| Help sheet (? button) | Done |
 | Sort A–Z / Z–A | Done |
 | Filter by origin, season, migration status, habitat | Done |
 | Favourite (heart) on each bird | Done (forgotten when the app closes) |
-| Search by name | Done |
-| Bird information page | Done (8 birds) |
-| English / Gujarati switch | Done (header button and More tab) |
-| Wetland map with moving reeds and "You are here" | Done, on the Map tab (illustration) |
-| Bird photos | Not done (painted placeholders; photo slot ready) |
-| Bird call audio | Not done (button is disabled) |
+| Search bar under the heading, with Sort and Filter beside it | Done |
+| Bird details sheet: slides up to about 68 %, drag up for full screen, back returns to the list | Done (8 birds, with season, origin, habitat, about and a fun fact) |
+| English / Gujarati switch | Done (header button) |
+| Wetland map with moving reeds and "You are here" | Done, from "Explore on Map" on a bird's sheet (illustration) |
+| Bird photos on cards | Not done (painted placeholders; photo slot ready) |
+| Bird call audio | Not done (player is shown faded) |
+| Share button on the bird sheet | Not done (left out on purpose for a kiosk) |
 
-The first version was tested on Chrome and on a Samsung Galaxy A50 (Android 11).
-The redesigned home screen has so far been checked only with `flutter test` and
-rendered preview images, not yet on a phone or the kiosk screen.
+The glass UI was tested on a Samsung Galaxy A50 (Android 11). The bird sheet
+and search bar changes of 2026-12-14 pass `flutter analyze`; app testing is
+done by the project owner. Not yet tested on the kiosk screen.
 
 ## 2. The screen, top to bottom
 
-1. **Hero:** sunset over the wetland, logo, language and search buttons, and
-   "Discover Nal Sarovar".
-2. **Bird sheet:** "Explore the Birds", Sort and Filter buttons, and a 2-column
-   grid of bird cards. Scroll for more; tap a card to open its page.
-3. **Bottom bar:** Home, Explore (all birds), Map, More (language, about).
+1. **Header (fixed):** logo, "Nal Sarovar / Bird Sanctuary", language (ગુ / EN)
+   and Help (?) buttons. It frosts over when the list scrolls under it.
+2. **Hero:** the sunset photo with "Discover Nal Sarovar". The photo never
+   moves; it blurs as the list scrolls up over it.
+3. **Bird list (glass):** "Explore the Birds", a search bar with Sort and
+   Filter beside it, and a 2-column grid of bird cards.
+4. **Bird details:** tapping a card slides a glass sheet up over the list.
+   Drag it up for full screen; back (or dragging it down) returns to the list
+   where you left it. "Explore on Map" opens the sanctuary map.
 
-See [docs/home-screen-redesign.md](docs/home-screen-redesign.md).
+See [docs/glass-ui-photo-hero.md](docs/glass-ui-photo-hero.md) and
+[docs/bird-sheet-and-search-bar.md](docs/bird-sheet-and-search-bar.md).
 
-The app is designed at 1080 × 1920 and scaled to fit any screen. Phones are a
-different shape, so they show thin black bars.
+Every screen is laid out 1080 units wide and its height follows the real
+screen, so it fills phones and the kiosk with no black bars.
 
 ## 3. Setup on a Windows PC
 
@@ -95,12 +105,13 @@ The first Android build takes several minutes; later ones are faster.
 
 | File | What it holds |
 |---|---|
-| `lib/main.dart` | App, scaling, tabs, home hero, Explore, Map, More, search |
-| `lib/bird_widgets.dart` | Bird section, bird card, Filter sheet, bird page |
+| `lib/main.dart` | App, full-screen scaling, fixed photo, header, home screen |
+| `lib/bird_widgets.dart` | Bird section with search bar, bird card, Filter and Help sheets, bird details sheet, map page |
 | `lib/birds.dart` | Birds, filter values and the sort/filter logic |
 | `lib/art.dart` | Painted sunset, bird pictures, logo, binoculars icon |
-| `lib/theme.dart` | Colours, fonts and the frosted-glass surfaces |
-| `lib/kiosk_controller.dart` | Language, sort, filters, favourites, open tab |
+| `lib/theme.dart` | Colours, Google Fonts styles and the frosted-glass widgets |
+| `assets/images/nal_sarovar_sunset.jpg` | The hero photo (logo removed) |
+| `lib/kiosk_controller.dart` | Language, sort, filters, search text, favourites |
 | `lib/wetland_map.dart` | Map drawing and reed animation |
 | `test/widget_test.dart` | Tests for filtering, sorting and the screens |
 
@@ -145,8 +156,9 @@ flutter test
 - [ ] Have the Gujarati text and bird facts checked.
 - [ ] Add real bird photos and call recordings that you are allowed to use.
 - [ ] Replace the illustrated map with the real layout.
-- [ ] Build search.
-- [ ] Bundle a Gujarati font (needed for offline use on web).
+- [ ] Bundle the Lora, Playfair Display, Inter and a Gujarati font in the app so
+  the kiosk never needs internet for fonts.
+- [ ] Use a larger copy of the sunset photo (the current one is 895 × 1120).
 - [ ] Return to the home screen after a period of no touches.
 - [ ] Lock the device so visitors cannot leave the app.
 - [ ] Build and test a release version on the kiosk screen itself.

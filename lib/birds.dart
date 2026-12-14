@@ -67,6 +67,8 @@ class Bird {
     required this.seasons,
     required this.habitats,
     required this.about,
+    required this.months,
+    required this.funFact,
     required this.look,
     this.photo,
   });
@@ -78,6 +80,12 @@ class Bird {
   final List<Season> seasons;
   final List<Habitat> habitats;
   final Label about;
+
+  /// When it is at Nal Sarovar, e.g. "Oct – Apr" or "All year".
+  final Label months;
+
+  /// One short fact for the Fun Facts card.
+  final Label funFact;
 
   /// How the painted placeholder picture looks.
   final BirdLook look;
@@ -152,6 +160,11 @@ const birds = <Bird>[
       'A tall pink-and-white bird that filters food from shallow water.',
       'ગુલાબી-સફેદ રંગનું ઊંચું પક્ષી, જે છીછરા પાણીમાંથી ખોરાક ગાળે છે.',
     ),
+    months: Label('Oct – Apr', 'ઑક્ટો – એપ્રિલ'),
+    funFact: Label(
+      'Their pink colour comes from carotenoid pigments in their diet!',
+      'તેમનો ગુલાબી રંગ ખોરાકમાંના કેરોટીનોઇડ રંગદ્રવ્યોમાંથી આવે છે!',
+    ),
     look: BirdLook(
       scene: Color(0xFF7E8A6A),
       body: Color(0xFFF3B3BE),
@@ -186,6 +199,11 @@ const birds = <Bird>[
     about: Label(
       'A stork with a yellow bill and pink feathers near the tail.',
       'પીળી ચાંચ અને પૂંછડી પાસે ગુલાબી પીંછાંવાળું પક્ષી.',
+    ),
+    months: Label('All year', 'આખું વર્ષ'),
+    funFact: Label(
+      'It sweeps its half-open bill through the water and snaps it shut on fish.',
+      'તે અડધી ખુલ્લી ચાંચ પાણીમાં ફેરવે છે અને માછલી અડતાં જ બંધ કરી દે છે.',
     ),
     look: BirdLook(
       scene: Color(0xFF7C8A5C),
@@ -224,6 +242,11 @@ const birds = <Bird>[
       'A duck with a broad, spoon-shaped bill.',
       'ચમચા જેવી પહોળી ચાંચવાળું બતક.',
     ),
+    months: Label('Oct – Mar', 'ઑક્ટો – માર્ચ'),
+    funFact: Label(
+      'Its spoon-shaped bill has comb-like edges that sieve tiny food from water.',
+      'તેની ચમચા જેવી ચાંચની કાંસકા જેવી ધાર પાણીમાંથી ઝીણો ખોરાક ગાળે છે.',
+    ),
     look: BirdLook(
       scene: Color(0xFF6B7A62),
       body: Color(0xFFEDE7DC),
@@ -257,6 +280,11 @@ const birds = <Bird>[
     about: Label(
       'A slim black-and-white wader with very long pink legs.',
       'ખૂબ લાંબા ગુલાબી પગવાળું પાતળું કાળું-સફેદ પક્ષી.',
+    ),
+    months: Label('All year', 'આખું વર્ષ'),
+    funFact: Label(
+      'For its size, it has some of the longest legs of any bird.',
+      'તેના કદના પ્રમાણમાં તેના પગ પક્ષીઓમાં સૌથી લાંબા પગમાંના છે.',
     ),
     look: BirdLook(
       scene: Color(0xFF8A8A6A),
@@ -295,6 +323,11 @@ const birds = <Bird>[
       'A very tall grey crane with a red head, often seen in pairs.',
       'લાલ માથાવાળું ખૂબ ઊંચું રાખોડી પક્ષી, ઘણીવાર જોડીમાં દેખાય છે.',
     ),
+    months: Label('All year', 'આખું વર્ષ'),
+    funFact: Label(
+      'The tallest flying bird in the world. Pairs stay together for life.',
+      'દુનિયાનું સૌથી ઊંચું ઊડતું પક્ષી. જોડી આખી જિંદગી સાથે રહે છે.',
+    ),
     look: BirdLook(
       scene: Color(0xFF7A8460),
       body: Color(0xFFA3A8AC),
@@ -329,6 +362,11 @@ const birds = <Bird>[
     about: Label(
       'A grey crane that visits in winter in large flocks.',
       'શિયાળામાં મોટા ટોળામાં આવતું રાખોડી પક્ષી.',
+    ),
+    months: Label('Oct – Mar', 'ઑક્ટો – માર્ચ'),
+    funFact: Label(
+      'Flocks fly thousands of kilometres, calling loudly as they go.',
+      'ટોળાં હજારો કિલોમીટર ઊડે છે અને ઊડતાં ઊડતાં મોટેથી બોલે છે.',
     ),
     look: BirdLook(
       scene: Color(0xFF8C8660),
@@ -366,6 +404,11 @@ const birds = <Bird>[
       'A large white water bird with a long bill and a throat pouch.',
       'લાંબી ચાંચ અને ગળે કોથળીવાળું મોટું સફેદ જળપક્ષી.',
     ),
+    months: Label('Oct – Mar', 'ઑક્ટો – માર્ચ'),
+    funFact: Label(
+      'Its stretchy throat pouch scoops up fish along with litres of water.',
+      'તેની ગળાની ખેંચાતી કોથળી પાણી સાથે માછલીઓ ઉપાડી લે છે.',
+    ),
     look: BirdLook(
       scene: Color(0xFF627464),
       body: Color(0xFFF2EEE8),
@@ -399,6 +442,11 @@ const birds = <Bird>[
     about: Label(
       'A winter duck; the male has a long, pointed tail.',
       'શિયાળુ બતક; નરની પૂંછડી લાંબી અને અણીદાર હોય છે.',
+    ),
+    months: Label('Oct – Mar', 'ઑક્ટો – માર્ચ'),
+    funFact: Label(
+      'The male\'s long, pointed tail gives this duck its name.',
+      'નરની લાંબી, અણીદાર પૂંછડી પરથી આ બતકનું નામ પડ્યું છે.',
     ),
     look: BirdLook(
       scene: Color(0xFF66786A),

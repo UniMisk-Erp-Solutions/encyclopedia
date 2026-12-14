@@ -4,8 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nal_sarovar_kiosk/bird_widgets.dart';
 import 'package:nal_sarovar_kiosk/birds.dart';
 import 'package:nal_sarovar_kiosk/main.dart';
+import 'package:nal_sarovar_kiosk/theme.dart';
 
 void main() {
+  // Never download Google Fonts in tests.
+  setUpAll(() => Kiosk.useGoogleFonts = false);
+
   group('BirdFilter', () {
     test('no filter shows every bird, sorted A–Z or Z–A', () {
       final az = visibleBirds(const BirdFilter(), ascending: true);
@@ -52,7 +56,7 @@ void main() {
     });
   });
 
-  testWidgets('home, sort, filter, bird page, language and tabs', (
+  testWidgets('home, search, sort, filter, bird sheet, map and help', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 1920);
@@ -68,11 +72,12 @@ void main() {
     await tester.pumpWidget(const KioskApp());
     expect(find.text('Explore the Birds'), findsOneWidget);
     expect(find.text('8 birds'), findsOneWidget);
+    expect(find.byKey(const Key('search-field')), findsOneWidget);
 
     // Sort.
     await tester.tap(find.byKey(const Key('sort')));
     await settle();
-    expect(find.text('Sort: Z–A'), findsOneWidget);
+    expect(find.text('Z–A'), findsOneWidget);
     await tester.tap(find.byKey(const Key('sort')));
     await settle();
 
@@ -93,38 +98,48 @@ void main() {
     expect(find.text('Filter · 1'), findsOneWidget);
     expect(find.text('Flamingo'), findsNothing);
 
-    // Open a bird.
+    // Search (filters still apply), then clear it.
+    await tester.enterText(find.byKey(const Key('search-field')), 'stork');
+    await settle();
+    expect(find.text('1 birds'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('clear-search')));
+    await settle();
+    expect(find.text('3 birds'), findsOneWidget);
+
+    // Open a bird: a sheet slides up over the list.
     await tester.ensureVisible(find.text('Painted Stork'));
     await tester.tap(find.text('Painted Stork'), warnIfMissed: false);
     await settle();
-    expect(find.text('Mycteria leucocephala'), findsOneWidget);
-    expect(find.text('Back'), findsOneWidget);
-    await tester.tap(find.text('Back'));
+    expect(find.byType(BirdSheet), findsOneWidget);
+    expect(find.text('Fun Facts'), findsOneWidget);
+
+    // Explore on Map, then back to the sheet.
+    await tester.ensureVisible(find.byKey(const Key('explore-map')));
+    await tester.tap(find.byKey(const Key('explore-map')));
+    await settle();
+    expect(find.text('You are here'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('map-back')));
+    await settle();
+    expect(find.byType(BirdSheet), findsOneWidget);
+
+    // Back closes the sheet and leaves the list as it was.
+    await tester.ensureVisible(find.byKey(const Key('back')));
+    await tester.tap(find.byKey(const Key('back')));
+    await settle();
+    expect(find.byType(BirdSheet), findsNothing);
+    expect(find.text('3 birds'), findsOneWidget);
+
+    // Help.
+    await tester.tap(find.byKey(const Key('help')));
+    await settle();
+    expect(find.text('How to use this kiosk'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('close-help')));
+    await tester.tap(find.byKey(const Key('close-help')));
     await settle();
 
     // Language.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('language')),
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.tap(find.byKey(const Key('language')));
     await settle();
     expect(find.text('પક્ષીઓ જુઓ'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('language')));
-    await settle();
-
-    // Map tab and search.
-    await tester.tap(find.text('Map'));
-    await settle();
-    expect(find.text('You are here'), findsOneWidget);
-    await tester.tap(find.text('Home'));
-    await settle();
-    await tester.tap(find.byKey(const Key('search')));
-    await settle();
-    await tester.enterText(find.byKey(const Key('search-field')), 'pel');
-    await settle();
-    expect(find.text('Great White Pelican'), findsOneWidget);
-    expect(find.text('Sarus Crane'), findsNothing);
   });
 }

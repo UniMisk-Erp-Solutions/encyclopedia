@@ -2,8 +2,8 @@
 
 ## [README.md](README.md)
 
-- **Covers:** what works and what is missing (now including Sort, Filter,
-  favourites and search), the screen layout, tool versions,
+- **Covers:** what works and what is missing (now including the glass UI,
+  Google Fonts, Help, Sort, Filter, favourites and search), the screen layout, tool versions,
   running in Chrome and on a phone, project files, common edits, problems met
   during setup and a launch checklist.
 - **How it works:** it is the starting point for anyone new to the project.
@@ -11,7 +11,65 @@
 - **Interacts with:** summarises the feature documents below; update it when
   their behaviour or the setup changes.
 
+## [docs/bird-sheet-and-search-bar.md](docs/bird-sheet-and-search-bar.md)
+
+- **Covers:** the third UI pass: removing the floating tab bar and the
+  Explore, Map and More tabs; the always-visible search bar under "Explore the
+  Birds" with Sort (A–Z / Z–A) and Filter pills beside it; the bird details
+  sheet (layout, sizes, how dragging and back work); the new bird data (season
+  months and a fun fact per bird); the map page; where the old More-tab
+  content went; files changed, testing status and limits.
+- **How it works:** `openBirdSheet` in `lib/bird_widgets.dart` shows a
+  transparent modal bottom sheet holding a `DraggableScrollableSheet` that
+  opens at 68 % of the screen, snaps there, grows to 100 % and closes when
+  dragged below 30 %. A `ValueNotifier` follows the sheet's size so the
+  corners square off and the content clears the status bar near full screen.
+  Back pops the sheet, so the list underneath keeps its scroll position.
+  "Explore on Map" pushes `MapPage` above the sheet. The search bar writes
+  to `KioskController.setQuery`; `shownBirds` applies it after the filter
+  and sort.
+- **Purpose:** match the supplied bird-details mock-up and make the list the
+  only screen, with search, sort and filter together.
+- **Interacts with:** `lib/main.dart` (shell, header, home), `lib/birds.dart`
+  (`months`, `funFact`), `lib/kiosk_controller.dart` (tabs and search
+  open/close removed), `lib/wetland_map.dart` and `test/widget_test.dart`.
+  It partly replaces `docs/glass-ui-photo-hero.md`.
+
+## [docs/glass-ui-photo-hero.md](docs/glass-ui-photo-hero.md)
+
+- **Status:** partly replaced by `docs/bird-sheet-and-search-bar.md`
+  (tab bar, search position, bird page); still the reference for the photo,
+  glass, fonts and full-screen scaling.
+
+- **Covers:** the second pass on the UI: filling the whole screen, the sunset
+  photo (and how its watermark was removed), the fixed photo that blurs as the
+  list scrolls, frosted-glass surfaces everywhere, the font list (Lora,
+  Playfair Display, Inter via Google Fonts) with sizes, the Help sheet that
+  replaced the header search button, and the search box beside Sort and
+  Filter. It includes phone screenshots, test results and limits.
+- **How it works:** `KioskApp` lays every screen out 1080 units wide with a
+  height that follows the real screen, and scales the system padding to match;
+  the app draws behind the status and navigation bars. `KioskShell` stacks a
+  `_Backdrop` (the photo, blurred by the Home scroll offset through a
+  `ValueNotifier`, always blurred on other tabs) under the open tab and a
+  floating glass tab bar. `HomeTab` scrolls the hero text and a glass sheet
+  over the photo while `_Header` stays pinned and frosts over. `Kiosk` in
+  `lib/theme.dart` builds every text style from Google Fonts, which tests
+  turn off. Search text lives in `KioskController` and is applied after the
+  filter and sort.
+- **Purpose:** match the supplied photo and font list with an iPhone-style,
+  glassy look that uses the whole screen.
+- **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`,
+  `lib/theme.dart`, `lib/kiosk_controller.dart`, `lib/art.dart` (painted
+  sunset removed), `pubspec.yaml` (`google_fonts`, `assets/images/`) and
+  `test/widget_test.dart`. It partly replaces
+  `docs/home-screen-redesign.md` and was built and installed the way
+  `docs/offline-phone-install.md` describes.
+
 ## [docs/home-screen-redesign.md](docs/home-screen-redesign.md)
+
+- **Status:** partly replaced by `docs/glass-ui-photo-hero.md` on 2026-12-14;
+  still the reference for Sort, Filter, the bird data and the cards.
 
 - **Covers:** the dark, earthy redesign of the home screen built from the
   mock-up: the painted sunset hero, the bird sheet with Sort and Filter instead

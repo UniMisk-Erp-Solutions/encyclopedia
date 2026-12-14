@@ -69,3 +69,8 @@ Either:
   another uninstall. A shared release keystore would avoid that.
 - Only the home screen was checked on the phone; the Filter sheet, bird page,
   search and tabs were checked in automated tests, not by hand on the device.
+
+> **Update 2026-12-14 (later):** the glass UI
+> ([glass-ui-photo-hero.md](glass-ui-photo-hero.md)) was built the same way
+> (`gradlew.bat assembleDebug --offline`, 1 min 36 s) and installed with
+> `adb install -r`; no uninstall was needed this time.

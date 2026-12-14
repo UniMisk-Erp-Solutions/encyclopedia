@@ -1,5 +1,5 @@
-// Pictures drawn in code: the sunset hero, the placeholder bird pictures, the
-// logo and the binoculars tab icon. They stand in until real photos are added
+// Pictures drawn in code: the placeholder bird pictures, the logo and the
+// binoculars tab icon. Bird pictures stand in until real photos are added
 // (see Bird.photo in birds.dart).
 
 import 'dart:math';
@@ -318,197 +318,6 @@ class BirdPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
-// Hero: Nal Sarovar at sunset
-// ---------------------------------------------------------------------------
-
-class SunsetPainter extends CustomPainter {
-  const SunsetPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    final horizon = h * 0.37;
-    final sun = Offset(w * 0.6, horizon - h * 0.012);
-
-    // Sky.
-    final skyRect = Rect.fromLTWH(0, 0, w, horizon + 2);
-    canvas.drawRect(
-      skyRect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF2E2B2C),
-            Color(0xFF574543),
-            Color(0xFFA2614F),
-            Color(0xFFE88A5C),
-          ],
-          stops: [0, 0.38, 0.72, 1],
-        ).createShader(skyRect),
-    );
-
-    // Thin glowing clouds.
-    final cloud = Paint()
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14);
-    for (final (x, y, cw, alpha) in [
-      (0.20, 0.17, 0.45, 0.20),
-      (0.72, 0.14, 0.55, 0.16),
-      (0.45, 0.25, 0.60, 0.22),
-      (0.88, 0.29, 0.35, 0.18),
-      (0.10, 0.31, 0.30, 0.15),
-    ]) {
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(w * x, h * y),
-          width: w * cw,
-          height: h * 0.025,
-        ),
-        cloud..color = const Color(0xFFF2A07A).withValues(alpha: alpha),
-      );
-    }
-
-    // Sun and its glow.
-    canvas.drawCircle(
-      sun,
-      w * 0.16,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            const Color(0xFFFFB878).withValues(alpha: 0.55),
-            const Color(0xFFFF9A60).withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: sun, radius: w * 0.16)),
-    );
-    canvas.drawCircle(sun, w * 0.022, Paint()..color = const Color(0xFFFFE2B0));
-
-    // Water.
-    final waterRect = Rect.fromLTWH(0, horizon, w, h - horizon);
-    canvas.drawRect(
-      waterRect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFD27C5E), Color(0xFF7A5046), Color(0xFF2E2E24)],
-          stops: [0, 0.4, 1],
-        ).createShader(waterRect),
-    );
-
-    // The sun's reflection: short bright strokes below it.
-    final random = Random(11);
-    final glint = Paint()..strokeCap = StrokeCap.round;
-    for (var i = 0; i < 40; i++) {
-      final t = i / 40;
-      final y = horizon + 6 + t * h * 0.16;
-      final half = w * (0.03 - t * 0.02) * (0.5 + random.nextDouble());
-      glint
-        ..strokeWidth = 3
-        ..color = const Color(0xFFFFC890).withValues(alpha: 0.75 * (1 - t));
-      canvas.drawLine(
-        Offset(sun.dx - half, y),
-        Offset(sun.dx + half, y),
-        glint,
-      );
-    }
-
-    // Distant tree line on the far shore.
-    final trees = Path()..moveTo(0, horizon + 2);
-    for (var x = 0.0; x <= w; x += w / 60) {
-      trees.lineTo(x, horizon - 2 - random.nextDouble() * h * 0.012);
-    }
-    trees
-      ..lineTo(w, horizon + 4)
-      ..lineTo(0, horizon + 4)
-      ..close();
-    canvas.drawPath(trees, Paint()..color = const Color(0xFF2C2A22));
-
-    // Three birds flying far away.
-    final bird = Paint()
-      ..color = const Color(0xFF1E1C1A)
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    for (final (x, y, span) in [
-      (0.56, 0.245, 0.045),
-      (0.68, 0.225, 0.040),
-      (0.81, 0.235, 0.042),
-    ]) {
-      final c = Offset(w * x, h * y);
-      final half = w * span / 2;
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx - half, c.dy - half * 0.25)
-          ..quadraticBezierTo(c.dx - half * 0.5, c.dy - half * 0.55, c.dx, c.dy)
-          ..quadraticBezierTo(
-            c.dx + half * 0.5,
-            c.dy - half * 0.55,
-            c.dx + half,
-            c.dy - half * 0.25,
-          ),
-        bird,
-      );
-    }
-
-    // Marsh grass in front: thick on the left, thinner to the right.
-    final grass = Paint()
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    const tones = [Color(0xFF1C2213), Color(0xFF29321D), Color(0xFF3A4528)];
-    for (var i = 0; i < 900; i++) {
-      final x = random.nextDouble() * w;
-      final leftness = 1 - x / w;
-      // Grass reaches higher on the left of the picture.
-      final top = h * (0.42 + 0.2 * (1 - leftness) + random.nextDouble() * 0.2);
-      final base = h * (0.75 + random.nextDouble() * 0.3);
-      if (top >= base) continue;
-      final lean = (random.nextDouble() - 0.4) * w * 0.05;
-      grass
-        ..strokeWidth = 2 + random.nextDouble() * 3
-        ..color = tones[random.nextInt(tones.length)].withValues(
-          alpha: 0.75 + random.nextDouble() * 0.25,
-        );
-      canvas.drawPath(
-        Path()
-          ..moveTo(x, base)
-          ..quadraticBezierTo(x + lean * 0.2, (top + base) / 2, x + lean, top),
-        grass,
-      );
-    }
-
-    // Darken the top for the header, and fade the bottom into the page.
-    final topRect = Rect.fromLTWH(0, 0, w, h * 0.2);
-    canvas.drawRect(
-      topRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.black.withValues(alpha: 0.35), Colors.transparent],
-        ).createShader(topRect),
-    );
-    final fadeRect = Rect.fromLTWH(0, h * 0.55, w, h * 0.45);
-    canvas.drawRect(
-      fadeRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Kiosk.background.withValues(alpha: 0),
-            Kiosk.background.withValues(alpha: 0.55),
-            Kiosk.background,
-          ],
-          stops: const [0, 0.6, 1],
-        ).createShader(fadeRect),
-    );
-  }
-
-  @override
-  bool shouldRepaint(SunsetPainter oldDelegate) => false;
-}
-
-// ---------------------------------------------------------------------------
 // Small line drawings
 // ---------------------------------------------------------------------------
 
@@ -519,10 +328,8 @@ class LogoBird extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: Size(size, size * 0.8),
-    painter: const _LogoPainter(),
-  );
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size(size, size * 0.8), painter: const _LogoPainter());
 }
 
 class _LogoPainter extends CustomPainter {
@@ -575,7 +382,11 @@ class _LogoPainter extends CustomPainter {
     canvas.drawLine(p(0.42, 0.74), p(0.40, 0.92), line);
     canvas.drawLine(p(0.50, 0.73), p(0.50, 0.92), line);
     canvas.drawLine(p(0.16, 0.93), p(0.86, 0.91), line);
-    canvas.drawCircle(p(0.70, 0.24), w * 0.012, line..style = PaintingStyle.fill);
+    canvas.drawCircle(
+      p(0.70, 0.24),
+      w * 0.012,
+      line..style = PaintingStyle.fill,
+    );
   }
 
   @override
@@ -637,7 +448,10 @@ class _BinocularsPainter extends CustomPainter {
       canvas.drawRRect(barrel(left), paint);
       canvas.drawCircle(Offset(lens * s, 0.70 * s), 0.19 * s, paint);
     }
-    canvas.drawRect(Rect.fromLTRB(0.38 * s, 0.40 * s, 0.62 * s, 0.56 * s), paint);
+    canvas.drawRect(
+      Rect.fromLTRB(0.38 * s, 0.40 * s, 0.62 * s, 0.56 * s),
+      paint,
+    );
   }
 
   @override

@@ -1,28 +1,41 @@
-// What the visitor has chosen: language, sort order, filters, favourites and
-// the open tab. Every screen listens to one KioskController.
+// What the visitor has chosen: language, sort order, filters, search text
+// and favourites. Every screen listens to one KioskController.
 
 import 'package:material_ui/material_ui.dart';
 
 import 'birds.dart';
-
-enum KioskTab { home, explore, map, more }
 
 class KioskController extends ChangeNotifier {
   bool _gujarati = false;
   bool _ascending = true;
   BirdFilter _filter = const BirdFilter();
   final Set<String> _favourites = {};
-  KioskTab _tab = KioskTab.home;
+  String _query = '';
 
   bool get gujarati => _gujarati;
   bool get ascending => _ascending;
   BirdFilter get filter => _filter;
-  KioskTab get tab => _tab;
+
+  /// What is typed in the search bar.
+  String get query => _query;
 
   /// English or Gujarati version of a piece of screen text.
   String t(String en, String gu) => _gujarati ? gu : en;
 
-  List<Bird> get shownBirds => visibleBirds(_filter, ascending: _ascending);
+  /// Birds after the filter, the search text and the sort order.
+  List<Bird> get shownBirds {
+    final q = _query.trim().toLowerCase();
+    final list = visibleBirds(_filter, ascending: _ascending);
+    if (q.isEmpty) return list;
+    return list
+        .where(
+          (b) =>
+              b.name.en.toLowerCase().contains(q) ||
+              b.name.gu.contains(q) ||
+              b.scientific.toLowerCase().contains(q),
+        )
+        .toList();
+  }
 
   bool isFavourite(Bird bird) => _favourites.contains(bird.name.en);
 
@@ -46,8 +59,8 @@ class KioskController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setTab(KioskTab value) {
-    _tab = value;
+  void setQuery(String value) {
+    _query = value;
     notifyListeners();
   }
 }

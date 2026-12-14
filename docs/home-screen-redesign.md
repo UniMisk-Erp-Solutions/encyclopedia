@@ -1,5 +1,12 @@
 # Feature: Dark home screen redesign with Sort and Filter
 
+> **Partly replaced** on 2026-12-14 by
+> [glass-ui-photo-hero.md](glass-ui-photo-hero.md): the painted sunset became a
+> fixed photo, the app now fills the whole screen, fonts and sizes follow the
+> font list, Search moved next to Sort and Filter, and a Help button took its
+> place in the header. Sort, Filter, the bird data and the cards still work as
+> described here.
+
 ## Purpose
 
 Rebuild the kiosk's home screen to match the "Nal Sarovar Bird Sanctuary"
