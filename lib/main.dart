@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 import 'bird_widgets.dart';
+import 'guide.dart';
 import 'kiosk_controller.dart';
 import 'theme.dart';
 
@@ -39,6 +40,7 @@ class KioskApp extends StatelessWidget {
     return MaterialApp(
       title: 'Nal Sarovar Bird Sanctuary',
       debugShowCheckedModeBanner: false,
+      navigatorKey: Guide.instance.navigatorKey,
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: Kiosk.background,
@@ -64,7 +66,13 @@ class KioskApp extends StatelessWidget {
                 viewPadding: media.viewPadding / scale,
                 viewInsets: media.viewInsets / scale,
               ),
-              child: child!,
+              // The guided tour sits above every page and sheet.
+              child: Stack(
+                children: [
+                  child!,
+                  const Positioned.fill(child: GuideLayer()),
+                ],
+              ),
             ),
           ),
         );
@@ -256,22 +264,29 @@ class _Header extends StatelessWidget {
           ),
           const Spacer(),
           // Shows the language you will switch to.
-          GlassCircle(
-            key: const Key('language'),
-            onTap: () => c.setGujarati(!c.gujarati),
-            child: Text(
-              c.gujarati ? 'EN' : 'ગુ',
-              style: Kiosk.sans(38, weight: FontWeight.w600, height: 1),
+          guideTarget(
+            GuideTarget.language,
+            GlassCircle(
+              key: const Key('language'),
+              onTap: () => c.setGujarati(!c.gujarati),
+              child: Text(
+                c.gujarati ? 'EN' : 'ગુ',
+                style: Kiosk.sans(38, weight: FontWeight.w600, height: 1),
+              ),
             ),
           ),
           const SizedBox(width: 20),
-          GlassCircle(
-            key: const Key('help'),
-            onTap: () => openHelpSheet(context, c),
-            child: const Icon(
-              Icons.question_mark_rounded,
-              size: 50,
-              color: Kiosk.cream,
+          // Starts the guided tour.
+          guideTarget(
+            GuideTarget.help,
+            GlassCircle(
+              key: const Key('help'),
+              onTap: () => Guide.instance.start(c),
+              child: const Icon(
+                Icons.question_mark_rounded,
+                size: 50,
+                color: Kiosk.cream,
+              ),
             ),
           ),
         ],
@@ -398,17 +413,6 @@ class _HomeTabState extends State<HomeTab> {
             'ગુજરાતના રંગબેરંગી\nપક્ષીજીવનને જાણો',
           ),
           style: Kiosk.sans(42, color: Kiosk.heroSubtitle, height: 1.4),
-        ),
-        const SizedBox(height: 34),
-        Row(
-          children: [
-            Container(width: 90, height: 5, color: Kiosk.cream),
-            Container(
-              width: 70,
-              height: 5,
-              color: Kiosk.cream.withValues(alpha: 0.35),
-            ),
-          ],
         ),
       ],
     );

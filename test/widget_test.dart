@@ -56,7 +56,7 @@ void main() {
     });
   });
 
-  testWidgets('home, search, sort, filter, bird sheet, map and help', (
+  testWidgets('home, search, sort, filter, bird sheet, map and guided tour', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1080, 1920);
@@ -129,13 +129,16 @@ void main() {
     expect(find.byType(BirdSheet), findsNothing);
     expect(find.text('3 birds'), findsOneWidget);
 
-    // Help.
+    // Help starts the guided tour: Next, then Skip.
     await tester.tap(find.byKey(const Key('help')));
     await settle();
-    expect(find.text('How to use this kiosk'), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const Key('close-help')));
-    await tester.tap(find.byKey(const Key('close-help')));
+    expect(find.text('Welcome to Nal Sarovar'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-next')));
     await settle();
+    expect(find.text('Step 2 of 12'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-skip')));
+    await settle();
+    expect(find.text('Welcome to Nal Sarovar'), findsNothing);
 
     // Language.
     await tester.tap(find.byKey(const Key('language')));

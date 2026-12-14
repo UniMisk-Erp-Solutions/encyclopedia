@@ -13,7 +13,7 @@ that slides up over the list, help, and a wetland map.
 | Full-screen home: fixed sunset photo that blurs on scroll, glass bird sheet | Done |
 | Frosted-glass header, buttons and sheets (no bottom tab bar) | Done |
 | Fonts: Lora, Playfair Display, Inter (Google Fonts) | Done (downloaded on first run with internet) |
-| Help sheet (? button) | Done |
+| Guided tour (? button): blurs the app, highlights one part at a time with a slow, smooth glow, walks through search, sort, filter, opening a bird, the sheet, favourites, scrolling and language | Done |
 | Sort A–Z / Z–A | Done |
 | Filter by origin, season, migration status, habitat | Done |
 | Favourite (heart) on each bird | Done (forgotten when the app closes) |
@@ -32,7 +32,7 @@ done by the project owner. Not yet tested on the kiosk screen.
 ## 2. The screen, top to bottom
 
 1. **Header (fixed):** logo, "Nal Sarovar / Bird Sanctuary", language (ગુ / EN)
-   and Help (?) buttons. It frosts over when the list scrolls under it.
+   and Help (?) buttons. ? starts the guided tour. It frosts over when the list scrolls under it.
 2. **Hero:** the sunset photo with "Discover Nal Sarovar". The photo never
    moves; it blurs as the list scrolls up over it.
 3. **Bird list (glass):** "Explore the Birds", a search bar with Sort and
@@ -42,7 +42,8 @@ done by the project owner. Not yet tested on the kiosk screen.
    where you left it. "Explore on Map" opens the sanctuary map.
 
 See [docs/glass-ui-photo-hero.md](docs/glass-ui-photo-hero.md) and
-[docs/bird-sheet-and-search-bar.md](docs/bird-sheet-and-search-bar.md).
+[docs/bird-sheet-and-search-bar.md](docs/bird-sheet-and-search-bar.md) and
+[docs/guided-tour.md](docs/guided-tour.md).
 
 Every screen is laid out 1080 units wide and its height follows the real
 screen, so it fills phones and the kiosk with no black bars.
@@ -109,6 +110,7 @@ The first Android build takes several minutes; later ones are faster.
 | `lib/bird_widgets.dart` | Bird section with search bar, bird card, Filter and Help sheets, bird details sheet, map page |
 | `lib/birds.dart` | Birds, filter values and the sort/filter logic |
 | `lib/art.dart` | Painted sunset, bird pictures, logo, binoculars icon |
+| `lib/guide.dart` | Guided tour: steps, highlight, heartbeat glow, hints |
 | `lib/theme.dart` | Colours, Google Fonts styles and the frosted-glass widgets |
 | `assets/images/nal_sarovar_sunset.jpg` | The hero photo (logo removed) |
 | `lib/kiosk_controller.dart` | Language, sort, filters, search text, favourites |

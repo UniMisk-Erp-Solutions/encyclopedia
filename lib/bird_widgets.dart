@@ -4,10 +4,12 @@
 
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 import 'birds.dart';
+import 'guide.dart';
 import 'kiosk_controller.dart';
 import 'theme.dart';
 import 'wetland_map.dart';
@@ -45,23 +47,34 @@ class BirdSection extends StatelessWidget {
         const SizedBox(height: 32),
         Row(
           children: [
-            Expanded(child: _SearchField(controller: c)),
-            const SizedBox(width: 16),
-            GlassPill(
-              key: const Key('sort'),
-              icon: Icons.swap_vert,
-              label: c.ascending ? 'A–Z' : 'Z–A',
-              onTap: c.toggleSort,
+            Expanded(
+              child: guideTarget(
+                GuideTarget.search,
+                _SearchField(controller: c),
+              ),
             ),
             const SizedBox(width: 16),
-            GlassPill(
-              key: const Key('filter'),
-              icon: Icons.tune,
-              label: filters == 0
-                  ? c.t('Filter', 'ફિલ્ટર')
-                  : c.t('Filter · $filters', 'ફિલ્ટર · $filters'),
-              highlighted: filters > 0,
-              onTap: () => openFilterSheet(context, c),
+            guideTarget(
+              GuideTarget.sort,
+              GlassPill(
+                key: const Key('sort'),
+                icon: Icons.swap_vert,
+                label: c.ascending ? 'A–Z' : 'Z–A',
+                onTap: c.toggleSort,
+              ),
+            ),
+            const SizedBox(width: 16),
+            guideTarget(
+              GuideTarget.filter,
+              GlassPill(
+                key: const Key('filter'),
+                icon: Icons.tune,
+                label: filters == 0
+                    ? c.t('Filter', 'ફિલ્ટર')
+                    : c.t('Filter · $filters', 'ફિલ્ટર · $filters'),
+                highlighted: filters > 0,
+                onTap: () => openFilterSheet(context, c),
+              ),
             ),
           ],
         ),
@@ -69,22 +82,33 @@ class BirdSection extends StatelessWidget {
         if (shown.isEmpty)
           _NoMatches(controller: c)
         else
-          for (var i = 0; i < shown.length; i += 2) ...[
-            if (i > 0) const SizedBox(height: 30),
-            Row(
+          guideTarget(
+            GuideTarget.birdList,
+            Column(
               children: [
-                Expanded(
-                  child: BirdCard(bird: shown[i], controller: c),
-                ),
-                const SizedBox(width: 30),
-                Expanded(
-                  child: i + 1 < shown.length
-                      ? BirdCard(bird: shown[i + 1], controller: c)
-                      : const SizedBox(),
-                ),
+                for (var i = 0; i < shown.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: 30),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: BirdCard(
+                          bird: shown[i],
+                          controller: c,
+                          first: i == 0,
+                        ),
+                      ),
+                      const SizedBox(width: 30),
+                      Expanded(
+                        child: i + 1 < shown.length
+                            ? BirdCard(bird: shown[i + 1], controller: c)
+                            : const SizedBox(),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
-          ],
+          ),
       ],
     );
   }
@@ -197,10 +221,18 @@ class _NoMatches extends StatelessWidget {
 }
 
 class BirdCard extends StatelessWidget {
-  const BirdCard({super.key, required this.bird, required this.controller});
+  const BirdCard({
+    super.key,
+    required this.bird,
+    required this.controller,
+    this.first = false,
+  });
 
   final Bird bird;
   final KioskController controller;
+
+  /// The first card in the list; the guided tour points at it.
+  final bool first;
 
   @override
   Widget build(BuildContext context) {
@@ -209,117 +241,128 @@ class BirdCard extends StatelessWidget {
     void open() => openBirdSheet(context, bird, c);
     const radius = 50.0;
 
-    return AspectRatio(
-      aspectRatio: 0.86,
-      child: Container(
-        foregroundDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.22),
-            width: 1.5,
+    Widget mark(GuideTarget target, Widget child) =>
+        first ? guideTarget(target, child) : child;
+
+    return mark(
+      GuideTarget.firstCard,
+      AspectRatio(
+        aspectRatio: 0.86,
+        child: Container(
+          foregroundDecoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.22),
+              width: 1.5,
+            ),
           ),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(radius),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              BirdPicture(look: bird.look, photo: bird.photo),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withValues(alpha: 0.12),
-                      Colors.transparent,
-                      Colors.black.withValues(alpha: 0.8),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                BirdPicture(look: bird.look, photo: bird.photo),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.12),
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.8),
+                      ],
+                      stops: const [0, 0.35, 1],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 28,
+                  right: 112,
+                  bottom: 28,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        bird.name.of(c.gujarati),
+                        maxLines: 2,
+                        style: Kiosk.serif(
+                          44,
+                          color: Colors.white,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        bird.scientific,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Kiosk.sans(
+                          30,
+                          color: Kiosk.scientific,
+                          style: FontStyle.italic,
+                          height: 1.2,
+                        ),
+                      ),
                     ],
-                    stops: const [0, 0.35, 1],
                   ),
                 ),
-              ),
-              Positioned(
-                left: 28,
-                right: 112,
-                bottom: 28,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      bird.name.of(c.gujarati),
-                      maxLines: 2,
-                      style: Kiosk.serif(
-                        44,
-                        color: Colors.white,
-                        weight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      bird.scientific,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Kiosk.sans(
-                        30,
-                        color: Kiosk.scientific,
-                        style: FontStyle.italic,
-                        height: 1.2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              // Tapping anywhere on the card opens the bird.
-              Positioned.fill(
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: InkWell(onTap: open),
-                ),
-              ),
-              Positioned(
-                left: 24,
-                top: 24,
-                child: GlassPill(
-                  label: bird.status.label.of(c.gujarati),
-                  fontSize: 30,
-                  height: 70,
-                ),
-              ),
-              Positioned(
-                right: 24,
-                top: 24,
-                child: GlassCircle(
-                  size: 72,
-                  onTap: () => c.toggleFavourite(bird),
-                  child: Icon(
-                    favourite ? Icons.favorite : Icons.favorite_border,
-                    size: 40,
-                    color: favourite ? const Color(0xFFF08A9A) : Kiosk.cream,
+                // Tapping anywhere on the card opens the bird.
+                Positioned.fill(
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(onTap: open),
                   ),
                 ),
-              ),
-              Positioned(
-                right: 26,
-                bottom: 28,
-                child: Material(
-                  color: Kiosk.cream,
-                  shape: const CircleBorder(),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: open,
-                    child: const SizedBox.square(
-                      dimension: 76,
+                Positioned(
+                  left: 24,
+                  top: 24,
+                  child: GlassPill(
+                    label: bird.status.label.of(c.gujarati),
+                    fontSize: 30,
+                    height: 70,
+                  ),
+                ),
+                Positioned(
+                  right: 24,
+                  top: 24,
+                  child: mark(
+                    GuideTarget.firstHeart,
+                    GlassCircle(
+                      size: 72,
+                      onTap: () => c.toggleFavourite(bird),
                       child: Icon(
-                        Icons.arrow_forward,
+                        favourite ? Icons.favorite : Icons.favorite_border,
                         size: 40,
-                        color: Kiosk.ink,
+                        color: favourite
+                            ? const Color(0xFFF08A9A)
+                            : Kiosk.cream,
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                Positioned(
+                  right: 26,
+                  bottom: 28,
+                  child: Material(
+                    color: Kiosk.cream,
+                    shape: const CircleBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: open,
+                      child: const SizedBox.square(
+                        dimension: 76,
+                        child: Icon(
+                          Icons.arrow_forward,
+                          size: 40,
+                          color: Kiosk.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -632,6 +675,13 @@ void openHelpSheet(BuildContext context, KioskController controller) {
           ),
         ),
         tip(
+          Icons.question_mark_rounded,
+          c.t(
+            'The ? button starts a step-by-step guided tour.',
+            '? બટન પગલાવાર માર્ગદર્શન શરૂ કરે છે.',
+          ),
+        ),
+        tip(
           Icons.translate,
           c.t(
             'ગુ / EN switches between Gujarati and English.',
@@ -706,6 +756,7 @@ void openBirdSheet(
   KioskController controller,
 ) {
   FocusScope.of(context).unfocus();
+  Guide.instance.birdOpened();
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -714,7 +765,7 @@ void openBirdSheet(
     elevation: 0,
     barrierColor: Colors.black.withValues(alpha: 0.35),
     builder: (_) => BirdSheet(bird: bird, controller: controller),
-  );
+  ).whenComplete(Guide.instance.birdClosed);
 }
 
 class BirdSheet extends StatefulWidget {
@@ -795,6 +846,8 @@ class _BirdSheetState extends State<BirdSheet> {
             listenable: widget.controller,
             builder: (context, _) => ListView(
               controller: scroll,
+              // Build everything so the guided tour can find any part.
+              scrollCacheExtent: const ScrollCacheExtent.pixels(4000),
               padding: EdgeInsets.only(bottom: pad.bottom + 60),
               children: _content(context),
             ),
@@ -815,115 +868,123 @@ class _BirdSheetState extends State<BirdSheet> {
       const SizedBox(height: 28),
       Center(child: sheetHandle()),
       // Picture with the buttons, badge, name and bird call over it.
-      SizedBox(
-        height: 960,
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 20,
-              height: 860,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  BirdPicture(look: bird.look, photo: bird.photo),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withValues(alpha: 0.25),
-                          Colors.transparent,
-                          Kiosk.sheet.withValues(alpha: 0.7),
-                          Kiosk.sheet,
-                        ],
-                        stops: const [0, 0.3, 0.75, 1],
+      guideTarget(
+        GuideTarget.sheetTop,
+        SizedBox(
+          height: 960,
+          child: Stack(
+            children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 20,
+                height: 860,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    BirdPicture(look: bird.look, photo: bird.photo),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.25),
+                            Colors.transparent,
+                            Kiosk.sheet.withValues(alpha: 0.7),
+                            Kiosk.sheet,
+                          ],
+                          stops: const [0, 0.3, 0.75, 1],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Positioned(
-              left: 50,
-              right: 50,
-              top: 60,
-              child: Row(
-                children: [
-                  GlassCircle(
-                    key: const Key('back'),
-                    size: 100,
-                    onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios_new,
-                      size: 40,
-                      color: Kiosk.cream,
-                    ),
-                  ),
-                  const Spacer(),
-                  GlassCircle(
-                    key: const Key('favourite'),
-                    size: 100,
-                    onTap: () => c.toggleFavourite(bird),
-                    child: Icon(
-                      favourite ? Icons.favorite : Icons.favorite_border,
-                      size: 48,
-                      color: favourite ? const Color(0xFFF08A9A) : Kiosk.cream,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              left: 58,
-              right: 58,
-              bottom: 0,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        GlassPill(
-                          icon: migratory
-                              ? Icons.flight_takeoff
-                              : Icons.home_outlined,
-                          label: bird.status.label.of(gu),
-                          fontSize: 32,
-                          height: 76,
+              Positioned(
+                left: 50,
+                right: 50,
+                top: 60,
+                child: Row(
+                  children: [
+                    guideTarget(
+                      GuideTarget.sheetBack,
+                      GlassCircle(
+                        key: const Key('back'),
+                        size: 100,
+                        onTap: () => Navigator.of(context).pop(),
+                        child: const Icon(
+                          Icons.arrow_back_ios_new,
+                          size: 40,
+                          color: Kiosk.cream,
                         ),
-                        const SizedBox(height: 26),
-                        Text(
-                          bird.name.of(gu),
-                          maxLines: 2,
-                          style: Kiosk.serif(
-                            100,
-                            weight: FontWeight.w500,
-                            height: 1.1,
+                      ),
+                    ),
+                    const Spacer(),
+                    GlassCircle(
+                      key: const Key('favourite'),
+                      size: 100,
+                      onTap: () => c.toggleFavourite(bird),
+                      child: Icon(
+                        favourite ? Icons.favorite : Icons.favorite_border,
+                        size: 48,
+                        color: favourite
+                            ? const Color(0xFFF08A9A)
+                            : Kiosk.cream,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                left: 58,
+                right: 58,
+                bottom: 0,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          GlassPill(
+                            icon: migratory
+                                ? Icons.flight_takeoff
+                                : Icons.home_outlined,
+                            label: bird.status.label.of(gu),
+                            fontSize: 32,
+                            height: 76,
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          bird.scientific,
-                          style: Kiosk.sans(
-                            44,
-                            color: Kiosk.heroSubtitle,
-                            style: FontStyle.italic,
-                            height: 1.3,
+                          const SizedBox(height: 26),
+                          Text(
+                            bird.name.of(gu),
+                            maxLines: 2,
+                            style: Kiosk.serif(
+                              100,
+                              weight: FontWeight.w500,
+                              height: 1.1,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 10),
+                          Text(
+                            bird.scientific,
+                            style: Kiosk.sans(
+                              44,
+                              color: Kiosk.heroSubtitle,
+                              style: FontStyle.italic,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 24),
-                  _BirdCall(controller: c),
-                ],
+                    const SizedBox(width: 24),
+                    _BirdCall(controller: c),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       const SizedBox(height: 48),
@@ -956,33 +1017,36 @@ class _BirdSheetState extends State<BirdSheet> {
             const SizedBox(height: 48),
             _FunFact(bird: bird, controller: c),
             const SizedBox(height: 48),
-            Glass(
-              key: const Key('explore-map'),
-              tint: 0.08,
-              onTap: () => openMapPage(context, c),
-              padding: const EdgeInsets.symmetric(horizontal: 56),
-              child: SizedBox(
-                height: 136,
-                child: Row(
-                  children: [
-                    const Spacer(),
-                    const Icon(
-                      Icons.location_on_outlined,
-                      size: 50,
-                      color: Kiosk.cream,
-                    ),
-                    const SizedBox(width: 22),
-                    Text(
-                      c.t('Explore on Map', 'નકશામાં જુઓ'),
-                      style: Kiosk.sans(44, weight: FontWeight.w500),
-                    ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.arrow_forward,
-                      size: 48,
-                      color: Kiosk.cream,
-                    ),
-                  ],
+            guideTarget(
+              GuideTarget.sheetMap,
+              Glass(
+                key: const Key('explore-map'),
+                tint: 0.08,
+                onTap: () => openMapPage(context, c),
+                padding: const EdgeInsets.symmetric(horizontal: 56),
+                child: SizedBox(
+                  height: 136,
+                  child: Row(
+                    children: [
+                      const Spacer(),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 50,
+                        color: Kiosk.cream,
+                      ),
+                      const SizedBox(width: 22),
+                      Text(
+                        c.t('Explore on Map', 'નકશામાં જુઓ'),
+                        style: Kiosk.sans(44, weight: FontWeight.w500),
+                      ),
+                      const Spacer(),
+                      const Icon(
+                        Icons.arrow_forward,
+                        size: 48,
+                        color: Kiosk.cream,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

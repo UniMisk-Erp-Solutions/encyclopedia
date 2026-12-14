@@ -1,6 +1,7 @@
 # Documentation index
 
 - [README.md](../README.md): Project overview, what works, PC setup, how to run the app and the checklist before launch.
+- [docs/guided-tour.md](guided-tour.md): The 12-step guided tour behind the ? button: blurs the app, highlights one part at a time with a slow, smooth glow and has visitors try opening a bird and going back. Also removes the line under the hero subtitle.
 - [docs/bird-sheet-and-search-bar.md](bird-sheet-and-search-bar.md): Removes the bottom tab bar, puts a search bar with Sort and Filter under the heading, and opens each bird as a glass sheet that slides up over the list and can be dragged to full screen.
 - [docs/glass-ui-photo-hero.md](glass-ui-photo-hero.md): (Partly replaced) Full-screen glass UI with a fixed sunset photo that blurs on scroll, Google Fonts, a Help button and search beside Sort and Filter.
 - [docs/home-screen-redesign.md](home-screen-redesign.md): The first dark redesign: bird card grid, Sort and Filter, bird data and bottom tabs (partly replaced by the glass UI).

@@ -11,6 +11,33 @@
 - **Interacts with:** summarises the feature documents below; update it when
   their behaviour or the setup changes.
 
+## [docs/guided-tour.md](docs/guided-tour.md)
+
+- **Covers:** the guided tour started by the Help (?) button: the 12 steps
+  (what each highlights, says, and how it moves on), which steps wait for the
+  visitor to act, the fallback when no bird is shown, how the blur, hole,
+  heartbeat glow, hints and card placement work, touch blocking, files,
+  testing status and limits. It also records removing the accent line under
+  the hero subtitle.
+- **How it works:** `lib/guide.dart` has a single `Guide` (current step,
+  target `GlobalKey`s, navigator key) and a `GuideLayer` placed in
+  `MaterialApp.builder` above the Navigator, so it covers pages and the bird
+  sheet. Each frame it measures the target, blurs everything except a rounded
+  hole (`BackdropFilter` in an even-odd `ClipPath`), paints a glow that
+  slowly brightens and fades (3.2 s cosine cycle),
+  and positions the explanation card. `_HoleBlocker` lets touches through
+  the hole only on steps meant to be tried. `openBirdSheet` calls
+  `birdOpened` / `birdClosed` so the tour follows the visitor into and out
+  of the bird sheet. Steps scroll their target into view with
+  `Scrollable.ensureVisible`.
+- **Purpose:** teach first-time visitors the kiosk by having them use it,
+  instead of reading a list of tips.
+- **Interacts with:** `lib/main.dart` (builder, header, ? button),
+  `lib/bird_widgets.dart` (targets, bird sheet hooks, old tips sheet behind
+  "All tips"), `lib/kiosk_controller.dart` (language) and
+  `test/widget_test.dart`. It builds on
+  `docs/bird-sheet-and-search-bar.md`.
+
 ## [docs/bird-sheet-and-search-bar.md](docs/bird-sheet-and-search-bar.md)
 
 - **Covers:** the third UI pass: removing the floating tab bar and the
