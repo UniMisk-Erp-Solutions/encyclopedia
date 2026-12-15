@@ -295,6 +295,34 @@
 - **Interacts with:** holds every other file described here; it does not affect
   how the app builds or runs.
 
+## [docs/bird-sheet-diet-status-merge.md](docs/bird-sheet-diet-status-merge.md)
+
+- **Covers:** merging four columns into the 60-bird Excel sheet.
+- **How it works:** a script matches each bird by name and Sr. No. and appends diet, IUCN status, trend and global population as columns X to AA in a new copy of the workbook.
+- **Purpose:** complete the source data before it is converted for the app.
+- **Interacts with:** not used by the app yet; it will feed the bird data conversion.
+
+## [docs/final-bird-sheet-images-audio.md](docs/final-bird-sheet-images-audio.md)
+
+- **Covers:** building the final 60-bird workbook.
+- **How it works:** removes the proof columns, keeps the diet and status columns, embeds a small picture per bird and links the full picture and audio files by serial number.
+- **Purpose:** the clean source for converting the birds into app data.
+- **Interacts with:** not used by the app yet; two birds have no audio.
+
+## [docs/bird-data-conversion.md](docs/bird-data-conversion.md)
+
+- **Covers:** the 60-bird data in the app.
+- **How it works:** scripts in `tool/` turn the final sheet into `lib/birds_data.dart` and shrink the pictures and audio into `assets/`. The app loads cards in batches, decodes pictures at display size and plays audio with a native player only when tapped.
+- **Purpose:** show real data for every bird without slowing the kiosk.
+- **Interacts with:** `lib/birds.dart` (model and filters), `lib/bird_widgets.dart` (cards, bird page, filter sheet), `lib/kiosk_controller.dart` (batching), `lib/bird_audio.dart` and `MainActivity.kt` (audio).
+
+## [docs/bird-picture-cutouts.md](docs/bird-picture-cutouts.md)
+
+- **Covers:** how bird pictures are prepared and drawn.
+- **How it works:** transparent WebP cut-outs with the white outline removed are fitted whole on a soft green glow that matches the cards by `BirdPicture`.
+- **Purpose:** centred birds (margins trimmed), a more transparent home card, no cropped birds and no white borders on cards, the bird page and the Fun Facts thumbnail.
+- **Interacts with:** `lib/art.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

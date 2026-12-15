@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
+import 'bird_audio.dart';
 import 'birds.dart';
 import 'guide.dart';
 import 'kiosk_controller.dart';
@@ -364,7 +365,7 @@ class BirdCard extends StatelessWidget {
               children: [
                 // Painted once and kept as a cached layer while scrolling.
                 RepaintBoundary(
-                  child: BirdPicture(look: bird.look, photo: bird.photo),
+                  child: BirdPicture(photo: bird.photo, cacheWidth: 600),
                 ),
                 DecoratedBox(
                   decoration: BoxDecoration(
@@ -605,11 +606,18 @@ class _FilterSheetState extends State<FilterSheet> {
           (s) => _draft.copyWith(statuses: s),
         ),
         group(
-          _t('Habitat', 'રહેઠાણ'),
-          Habitat.values,
-          (h) => h.label,
-          _draft.habitats,
-          (s) => _draft.copyWith(habitats: s),
+          _t('Eating habit', 'ખોરાક'),
+          Diet.values,
+          (d) => d.label,
+          _draft.diets,
+          (s) => _draft.copyWith(diets: s),
+        ),
+        group(
+          _t('Extinction risk', 'લુપ્ત થવાનું જોખમ'),
+          Conservation.values,
+          (c) => c.label,
+          _draft.conservation,
+          (s) => _draft.copyWith(conservation: s),
         ),
         Row(
           children: [
@@ -749,7 +757,7 @@ void openHelpSheet(BuildContext context, KioskController controller) {
         tip(
           Icons.tune,
           c.t(
-            'The sliders button filters by origin, season, migration or habitat.',
+            'The sliders button filters by origin, season, migration, diet or extinction risk.',
             'મૂળ, ઋતુ, સ્થળાંતર કે રહેઠાણ પ્રમાણે ફિલ્ટર કરો.',
           ),
         ),
@@ -960,24 +968,15 @@ class _BirdSheetState extends State<BirdSheet> {
               right: 0,
               top: 0,
               height: 880,
-              // The picture fades out at the top and bottom, so it melts
-              // into the glass card with no edge.
-              child: ShaderMask(
-                shaderCallback: (rect) => const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    Color(0x99000000),
-                    Colors.black,
-                    Colors.black,
-                    Color(0x66000000),
-                    Colors.transparent,
-                  ],
-                  stops: [0, 0.12, 0.26, 0.52, 0.8, 1],
-                ).createShader(rect),
-                blendMode: BlendMode.dstIn,
-                child: BirdPicture(look: bird.look, photo: bird.photo),
+              // The scene fades out at the top and bottom, so it melts into
+              // the glass card with no edge; the bird itself stays whole.
+              child: BirdPicture(
+                photo: bird.photo,
+                cacheWidth: 1080,
+                width: 0.92,
+                height: 0.58,
+                lift: -0.25,
+                fade: true,
               ),
             ),
             Positioned(
@@ -1047,9 +1046,9 @@ class _BirdSheetState extends State<BirdSheet> {
                     ),
                   ),
                   const SizedBox(width: 24),
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 8),
-                    child: _BirdCall(),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: _BirdCall(bird: bird, controller: c),
                   ),
                 ],
               ),
@@ -1090,6 +1089,8 @@ class _BirdSheetState extends State<BirdSheet> {
               ),
             ),
             const SizedBox(height: 48),
+            _DetailsCard(bird: bird, controller: c),
+            const SizedBox(height: 48),
             _FunFact(bird: bird, controller: c),
           ],
         ),
@@ -1098,10 +1099,18 @@ class _BirdSheetState extends State<BirdSheet> {
   }
 }
 
-/// Play button and sound wave. Disabled until recordings are added.
-class _BirdCall extends StatelessWidget {
-  const _BirdCall();
+/// Play button and sound wave. Nothing is loaded until the visitor taps play.
+class _BirdCall extends StatefulWidget {
+  const _BirdCall({required this.bird, required this.controller});
 
+  final Bird bird;
+  final KioskController controller;
+
+  @override
+  State<_BirdCall> createState() => _BirdCallState();
+}
+
+class _BirdCallState extends State<_BirdCall> {
   static const _bars = <double>[
     10,
     18,
@@ -1124,45 +1133,81 @@ class _BirdCall extends StatelessWidget {
   ];
 
   @override
+  void dispose() {
+    // Stop the call when the bird page closes.
+    Future.microtask(BirdAudio.instance.stop);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Opacity(
-      opacity: 0.6,
-      child: Glass(
-        tint: 0.1,
-        padding: const EdgeInsets.fromLTRB(16, 16, 34, 16),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 92,
-              height: 92,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.35),
-                  width: 1.5,
+    final audio = widget.bird.audio;
+    if (audio == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: BirdAudio.instance,
+      builder: (context, _) {
+        final playing = BirdAudio.instance.playing == audio;
+        return GestureDetector(
+          key: const Key('bird-call'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => BirdAudio.instance.toggle(audio),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Glass(
+                tint: 0.1,
+                padding: const EdgeInsets.fromLTRB(16, 16, 34, 16),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 92,
+                      height: 92,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Icon(
+                        playing
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        size: 56,
+                        color: Kiosk.cream,
+                      ),
+                    ),
+                    const SizedBox(width: 22),
+                    for (final h in _bars)
+                      Container(
+                        width: 5,
+                        height: h,
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                          color: Kiosk.cream.withValues(
+                            alpha: playing ? 1 : 0.5,
+                          ),
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              child: const Icon(
-                Icons.play_arrow_rounded,
-                size: 56,
-                color: Kiosk.cream,
+              const SizedBox(height: 14),
+              Text(
+                playing
+                    ? widget.controller.t('Playing…', 'વાગે છે…')
+                    : widget.controller.t(
+                        'Listen to its call',
+                        'તેનો અવાજ સાંભળો',
+                      ),
+                style: Kiosk.sans(30, color: Kiosk.cream),
               ),
-            ),
-            const SizedBox(width: 22),
-            for (final h in _bars)
-              Container(
-                width: 5,
-                height: h,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  color: Kiosk.cream.withValues(alpha: 0.75),
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -1178,7 +1223,6 @@ class _FactsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final gu = c.gujarati;
-    final migratory = bird.status == Status.migratory;
 
     Widget fact(IconData icon, String title, String value) => Expanded(
       child: Row(
@@ -1226,22 +1270,93 @@ class _FactsRow extends StatelessWidget {
         children: [
           fact(
             Icons.calendar_month_outlined,
-            migratory
-                ? c.t('Migration Season', 'સ્થળાંતર ઋતુ')
-                : c.t('Seen', 'જોવા મળે'),
-            bird.months.of(gu),
+            c.t('Arrives', 'આવે છે'),
+            bird.arrives.of(gu),
           ),
           divider(),
           fact(
             Icons.location_on_outlined,
-            c.t('Found In', 'ક્યાં જોવા મળે'),
+            c.t('Comes From', 'ક્યાંથી આવે'),
             bird.origins.map((o) => o.label.of(gu)).join(', '),
           ),
           divider(),
           fact(
-            Icons.park_outlined,
-            c.t('Commonly At', 'મોટે ભાગે'),
-            bird.habitats.first.label.of(gu),
+            Icons.straighten,
+            c.t('Distance', 'અંતર'),
+            bird.distance.split('(').first.trim(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Where it starts, what it eats and how it is doing as a species.
+class _DetailsCard extends StatelessWidget {
+  const _DetailsCard({required this.bird, required this.controller});
+
+  final Bird bird;
+  final KioskController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+
+    Widget row(IconData icon, String title, String value) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 52, color: Kiosk.cream),
+          const SizedBox(width: 22),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Kiosk.sans(30, color: Kiosk.brandSubtitle)),
+                const SizedBox(height: 6),
+                Text(
+                  value,
+                  style: Kiosk.sans(36, weight: FontWeight.w500, height: 1.3),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Glass(
+      tint: 0.08,
+      radius: 60,
+      padding: const EdgeInsets.fromLTRB(44, 28, 44, 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          row(
+            Icons.flight_takeoff,
+            c.t('Starts migrating', 'સ્થળાંતર શરૂ'),
+            '${bird.startMonth} · ${bird.startLocation}',
+          ),
+          row(
+            Icons.restaurant_outlined,
+            c.t('Eating habit', 'ખોરાક'),
+            bird.dietText,
+          ),
+          row(
+            Icons.shield_outlined,
+            c.t('Extinction risk', 'લુપ્ત થવાનું જોખમ'),
+            bird.conservationText,
+          ),
+          row(
+            Icons.trending_up,
+            c.t('Population trend', 'વસ્તીનું વલણ'),
+            bird.trend,
+          ),
+          row(
+            Icons.public,
+            c.t('World population', 'વિશ્વની વસ્તી'),
+            bird.population,
           ),
         ],
       ),
@@ -1305,7 +1420,13 @@ class _FunFact extends StatelessWidget {
               blendMode: BlendMode.dstIn,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(40),
-                child: BirdPicture(look: bird.look, photo: bird.photo),
+                child: BirdPicture(
+                  photo: bird.photo,
+                  cacheWidth: 400,
+                  width: 0.92,
+                  height: 0.92,
+                  lift: 0,
+                ),
               ),
             ),
           ),

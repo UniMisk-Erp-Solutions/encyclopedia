@@ -65,20 +65,84 @@ class BirdLook {
 
 /// The picture on a bird card or bird page: the photo if there is one,
 /// otherwise the painted bird.
+/// A bird (a cut-out picture with a transparent background) on a soft green
+/// glow that matches the cards. The whole bird always shows, never cropped: it is fitted
+/// inside the box, and [width] and [height] are the share of the box it may
+/// fill. [lift] moves it up (-1) or down (1) inside the box. With [fade] the
+/// scene melts into what is above and below it (used on the bird page).
+/// [cacheWidth] decodes the pictures no larger than shown, which keeps memory
+/// low with 60 birds.
 class BirdPicture extends StatelessWidget {
-  const BirdPicture({super.key, required this.look, this.photo});
+  const BirdPicture({
+    super.key,
+    required this.photo,
+    this.cacheWidth,
+    this.width = 0.86,
+    this.height = 0.7,
+    this.lift = -0.3,
+    this.fade = false,
+  });
 
-  final BirdLook look;
-  final String? photo;
+  final String photo;
+  final int? cacheWidth;
+  final double width;
+  final double height;
+  final double lift;
+  final bool fade;
 
   @override
   Widget build(BuildContext context) {
-    final painted = CustomPaint(painter: BirdPainter(look));
-    if (photo == null) return painted;
-    return Image.asset(
-      photo!,
-      fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => painted,
+    // A soft green glow on the same dark green as the glass cards, so the
+    // bird blends in with no visible edge.
+    Widget scene = const DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment(0, -0.2),
+          radius: 0.95,
+          colors: [Color(0xFF4B5A3A), Color(0xFF2E3624), Color(0xFF1E2216)],
+          stops: [0, 0.55, 1],
+        ),
+      ),
+    );
+    if (fade) {
+      scene = ShaderMask(
+        shaderCallback: (rect) => const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.transparent,
+            Color(0x99000000),
+            Colors.black,
+            Colors.black,
+            Color(0x66000000),
+            Colors.transparent,
+          ],
+          stops: [0, 0.12, 0.26, 0.52, 0.8, 1],
+        ).createShader(rect),
+        blendMode: BlendMode.dstIn,
+        child: scene,
+      );
+    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        scene,
+        Align(
+          alignment: Alignment(0, lift),
+          child: FractionallySizedBox(
+            widthFactor: width,
+            heightFactor: height,
+            child: Image.asset(
+              photo,
+              fit: BoxFit.contain,
+              alignment: Alignment.center,
+              cacheWidth: cacheWidth,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

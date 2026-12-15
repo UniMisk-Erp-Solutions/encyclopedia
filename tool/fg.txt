@@ -1,0 +1,9 @@
+[0:v]scale=w='min(iw,1000)':h='min(ih,1100)':force_original_aspect_ratio=decrease:force_divisible_by=2,format=rgba,split=3[c][a1][w1];
+[a1]alphaextract,split=3[A][A2][A3];
+[A2]erosion,erosion,erosion,erosion,erosion,erosion,erosion,erosion,erosion,erosion,erosion,erosion[E];
+[A][E]blend=all_mode=subtract[band];
+[w1]format=gray,lut=y='if(gt(val,205),255,0)'[wh];
+[band][wh]blend=all_mode=darken[kill];
+[A3][kill]blend=all_mode=subtract,gblur=sigma=0.7[nA];
+[c]format=rgb24[rgb];
+[rgb][nA]alphamerge[out]

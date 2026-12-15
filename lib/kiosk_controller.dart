@@ -17,7 +17,8 @@ class KioskController extends ChangeNotifier {
   String _query = '';
 
   // Staged loading: the first cards show at once, the rest a little later.
-  bool _restLoaded = false;
+  /// How many extra batches of cards have been added after the first rows.
+  int _batches = 0;
   Timer? _restTimer;
 
   /// How long after the app opens (or after the idle reset) the rest of the
@@ -45,36 +46,43 @@ class KioskController extends ChangeNotifier {
   /// 2-column layout and 6 in the 3-column layout.
   int get firstCards => _columns * 2;
 
-  /// Whether every bird is on the page yet.
-  bool get restLoaded => _restLoaded;
+  /// True until the first batch after the first rows has been added.
+  bool get stagedFirst => _batches == 0;
 
-  /// The birds to build now: the first two rows until the rest are loaded.
+  /// Cards added each time the visitor scrolls near the end of the list.
+  static const batchSize = 12;
+
+  /// Whether every bird is on the page yet.
+  bool get restLoaded => firstCards + _batches * batchSize >= shownBirds.length;
+
+  /// The birds to build now: the first two rows, then more in batches, so a
+  /// list of 60 never builds 60 cards at once.
   List<Bird> get stagedBirds {
     final all = shownBirds;
-    if (_restLoaded || all.length <= firstCards) return all;
-    return all.sublist(0, firstCards);
+    final limit = firstCards + _batches * batchSize;
+    return limit >= all.length ? all : all.sublist(0, limit);
   }
 
   /// Starts the wait before the rest of the birds are added. They are added
   /// sooner when the visitor scrolls, opens a bird or searches.
   void startStaging() {
     _restTimer?.cancel();
-    _restLoaded = false;
+    _batches = 0;
     _restTimer = Timer(_restDelay, loadRest);
   }
 
-  /// Adds the rest of the birds to the page.
+  /// Adds the next batch of birds to the page.
   void loadRest() {
     _restTimer?.cancel();
-    if (_restLoaded) return;
-    _restLoaded = true;
+    if (restLoaded) return;
+    _batches++;
     notifyListeners();
   }
 
   /// Like [loadRest], but after the bird sheet has finished sliding up, so
   /// the work does not slow the animation.
   void loadRestSoon() {
-    if (_restLoaded) return;
+    if (_batches > 0) return;
     _restTimer?.cancel();
     _restTimer = Timer(const Duration(milliseconds: 700), loadRest);
   }
@@ -112,13 +120,13 @@ class KioskController extends ChangeNotifier {
 
   void toggleSort() {
     _ascending = !_ascending;
-    _restLoaded = true;
+    if (_batches < 1) _batches = 1;
     notifyListeners();
   }
 
   void setFilter(BirdFilter value) {
     _filter = value;
-    _restLoaded = true;
+    if (_batches < 1) _batches = 1;
     notifyListeners();
   }
 
@@ -135,7 +143,7 @@ class KioskController extends ChangeNotifier {
 
   void setQuery(String value) {
     _query = value;
-    _restLoaded = true;
+    if (_batches < 1) _batches = 1;
     notifyListeners();
   }
 }

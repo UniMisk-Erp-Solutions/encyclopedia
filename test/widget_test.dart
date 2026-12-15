@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:nal_sarovar_kiosk/bird_widgets.dart';
 import 'package:nal_sarovar_kiosk/birds.dart';
+import 'package:nal_sarovar_kiosk/birds_data.dart';
 import 'package:nal_sarovar_kiosk/main.dart';
 import 'package:nal_sarovar_kiosk/theme.dart';
 
@@ -14,9 +15,9 @@ void main() {
     test('no filter shows every bird, sorted A–Z or Z–A', () {
       final az = visibleBirds(const BirdFilter(), ascending: true);
       expect(az.length, birds.length);
-      expect(az.first.name.en, 'Black-winged Stilt');
+      expect(az.first.name.en, 'Baillon\'s Crake');
       final za = visibleBirds(const BirdFilter(), ascending: false);
-      expect(za.first.name.en, 'Sarus Crane');
+      expect(za.first.name.en, 'Wood Sandpiper');
     });
 
     test('values in one group are OR, groups are AND', () {
@@ -26,14 +27,12 @@ void main() {
       );
       expect(residents.every((b) => b.status == Status.resident), isTrue);
 
-      final marshResidents = visibleBirds(
-        const BirdFilter(
-          statuses: {Status.resident},
-          habitats: {Habitat.marsh},
-        ),
+      final plantEaters = visibleBirds(
+        const BirdFilter(diets: {Diet.herbivore}),
         ascending: true,
-      ).map((b) => b.name.en);
-      expect(marshResidents, ['Painted Stork', 'Sarus Crane']);
+      );
+      expect(plantEaters.every((b) => b.diet == Diet.herbivore), isTrue);
+      expect(plantEaters, isNotEmpty);
 
       final europeOrIndia = visibleBirds(
         const BirdFilter(origins: {Origin.europe, Origin.india}),
@@ -42,12 +41,12 @@ void main() {
       expect(europeOrIndia.length, greaterThan(residents.length));
     });
 
-    test('residents count as seen in winter', () {
+    test('season filter matches the arrival season', () {
       final winter = visibleBirds(
         const BirdFilter(seasons: {Season.winter}),
         ascending: true,
       );
-      expect(winter.length, birds.length);
+      expect(winter.every((b) => b.seasons.contains(Season.winter)), isTrue);
       final allYear = visibleBirds(
         const BirdFilter(seasons: {Season.allYear}),
         ascending: true,
@@ -76,8 +75,8 @@ void main() {
       // The rest are added a few seconds later.
       await tester.pump(const Duration(seconds: 4));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.byType(BirdCard), findsNWidgets(8));
-      expect(find.text('8 birds'), findsNothing);
+      expect(find.byType(BirdCard), findsNWidgets(16));
+      expect(find.text('60 birds'), findsNothing);
       expect(find.byKey(const Key('search-field')), findsOneWidget);
 
       // Sort.
@@ -97,24 +96,24 @@ void main() {
         ),
       );
       await settle();
-      expect(find.text('Show 3 birds'), findsOneWidget);
+      expect(find.text('Show 9 birds'), findsOneWidget);
       await tester.tap(find.byKey(const Key('apply-filter')));
       await settle();
-      expect(find.byType(BirdCard), findsNWidgets(3));
+      expect(find.byType(BirdCard), findsNWidgets(9));
       expect(find.byKey(const Key('filter-count')), findsOneWidget);
-      expect(find.text('Flamingo'), findsNothing);
+      expect(find.text('Great White Pelican'), findsNothing);
 
       // Search (filters still apply), then clear it.
-      await tester.enterText(find.byKey(const Key('search-field')), 'stork');
+      await tester.enterText(find.byKey(const Key('search-field')), 'grebe');
       await settle();
       expect(find.byType(BirdCard), findsNWidgets(1));
       await tester.tap(find.byKey(const Key('clear-search')));
       await settle();
-      expect(find.byType(BirdCard), findsNWidgets(3));
+      expect(find.byType(BirdCard), findsNWidgets(9));
 
       // Open a bird: a sheet slides up over the list.
-      await tester.ensureVisible(find.text('Painted Stork'));
-      await tester.tap(find.text('Painted Stork'), warnIfMissed: false);
+      await tester.ensureVisible(find.text('Great Crested Grebe'));
+      await tester.tap(find.text('Great Crested Grebe'), warnIfMissed: false);
       await settle();
       expect(find.byType(BirdSheet), findsOneWidget);
       expect(find.text('Fun Facts'), findsOneWidget);
@@ -126,7 +125,7 @@ void main() {
       await tester.tap(find.byKey(const Key('back')));
       await settle();
       expect(find.byType(BirdSheet), findsNothing);
-      expect(find.byType(BirdCard), findsNWidgets(3));
+      expect(find.byType(BirdCard), findsNWidgets(9));
 
       // Help starts the guided tour: Next, then Skip.
       await tester.tap(find.byKey(const Key('help')));
@@ -160,7 +159,7 @@ void main() {
       expect(find.byKey(const Key('exit-app')), findsOneWidget);
       await tester.tap(find.byKey(const Key('staff-done')));
       await settle();
-      expect(find.byType(BirdCard), findsNWidgets(3));
+      expect(find.byType(BirdCard), findsNWidgets(9));
 
       // Language.
       await tester.tap(find.byKey(const Key('language')));
@@ -200,7 +199,7 @@ void main() {
     expect(find.byType(BirdCard), findsNWidgets(4));
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(BirdCard), findsNWidgets(8));
+    expect(find.byType(BirdCard), findsNWidgets(16));
     final field = tester.widget<TextField>(
       find.byKey(const Key('search-field')),
     );

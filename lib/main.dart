@@ -386,8 +386,8 @@ class _GlassSheet extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                const Color(0xFF2E3624).withValues(alpha: 0.62),
-                Kiosk.sheet.withValues(alpha: 0.9),
+                const Color(0xFF3A4530).withValues(alpha: 0.3),
+                Kiosk.sheet.withValues(alpha: 0.52),
               ],
               stops: const [0, 0.45],
             ),
@@ -429,9 +429,18 @@ class _HomeTabState extends State<HomeTab> {
     _scrollController.addListener(() {
       final offset = max(0.0, _scrollController.offset);
       widget.scroll.value = offset;
-      // The visitor has started scrolling: bring in the rest of the birds.
-      if (offset > 120 && !widget.controller.restLoaded) {
-        widget.controller.loadRest();
+      // The visitor has started scrolling, or is near the end of what is
+      // built: add the next batch of birds (not more often than every 300 ms,
+      // since the new height is only known after the next layout).
+      final pos = _scrollController.position;
+      final nearEnd = pos.maxScrollExtent - offset < 1800;
+      final now = DateTime.now();
+      if ((offset > 120 && widget.controller.stagedFirst) || nearEnd) {
+        if (!widget.controller.restLoaded &&
+            now.difference(_lastLoad) > const Duration(milliseconds: 300)) {
+          _lastLoad = now;
+          widget.controller.loadRest();
+        }
       }
     });
     _seenResets = widget.controller.resets;
@@ -439,6 +448,7 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   int _seenResets = 0;
+  DateTime _lastLoad = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// After the idle reset, scroll back up to the hero.
   void _onController() {

@@ -15,5 +15,9 @@
 - [docs/android-device-setup.md](android-device-setup.md): Running on an Android phone and the NDK version change.
 - [docs/offline-phone-install.md](offline-phone-install.md): How the redesign was built offline with older cached tools and installed on the Galaxy A50, and what to fix before the next build.
 - [docs/github-repository.md](github-repository.md): Git and GitHub setup, what is committed and how to push later changes.
+- [docs/bird-sheet-diet-status-merge.md](bird-sheet-diet-status-merge.md): Adding diet, extinction status, population trend and global population to the 60-bird sheet, matched by name.
+- [docs/final-bird-sheet-images-audio.md](final-bird-sheet-images-audio.md): The final 60-bird sheet with proof columns removed and image and audio columns added.
+- [docs/bird-data-conversion.md](bird-data-conversion.md): Moving the 60-bird Excel data, pictures and audio into the app, and how it stays fast.
+- [docs/bird-picture-cutouts.md](bird-picture-cutouts.md): Birds shown whole on a scene with no white outline, and the call button fix.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

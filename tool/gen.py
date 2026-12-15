@@ -1,0 +1,63 @@
+import json,re,sys,os
+sys.stdout.reconfigure(encoding='utf-8')
+R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
+def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"
+def lab(s): return f"Label.same({q(s)})"
+def clean(s): return re.sub(r'\s*\(rough\)','',s or '').strip()
+def origins(loc):
+    o=[]
+    l=loc
+    if re.search('Gujarat|Rann',l): o.append('india')
+    if re.search('Siberia|Russia',l): o.append('siberia')
+    if re.search('Central Asia|central Asia|Urals|Tien Shan|Himalaya|Central Palearctic|Kazakhstan|Turkestan|Qinghai|Tibet|Mongolia|Black Sea',l): o.append('centralAsia')
+    if re.search('Europe|Scandinavia|Lapland',l): o.append('europe')
+    return o or ['northernEurasia']
+def season(m):
+    m=m or ''
+    if m in('July','August','September'): return 'monsoon'
+    if m=='October': return 'postMonsoon'
+    if m in('November','December'): return 'winter'
+    return 'allYear'
+def diet(t):
+    h=t.split('–')[0].lower()
+    if 'mainly herbivore' in h or h.startswith('herbivore'): return 'herbivore'
+    if h.startswith('omnivore'): return 'omnivore'
+    if h.startswith(('carnivore','piscivore')): return 'carnivore'
+    return 'insectivore'
+def cons(t):
+    return {'LC':'leastConcern','NT':'nearThreatened','VU':'vulnerable'}[re.search(r'\((LC|NT|VU)\)',t).group(1)]
+out=["// GENERATED from Nal_Sarovar_60_FINAL.xlsx. Do not edit by hand: change the sheet","// and run the conversion again (see docs/bird-data-conversion.md).","","import 'birds.dart';","","const birds = <Bird>["]
+for d in R:
+    n=int(d[0]); arr=d.get(5,''); sea=season(arr)
+    status='resident' if sea=='allYear' else 'migratory'
+    dt=d[11].strip(); ct=d[12].strip(); trend=d[13].strip(); pop=d[14].strip()
+    pic=f"assets/birds/{n}.webp"; aud=f"assets/audio/{n}.mp3" if os.path.exists(f"C:/Users/Salomi/encyclopedia/assets/audio/{n}.mp3") else None
+    dist=re.sub(r"\s*\(.*","",clean(d.get(8,""))).strip()
+    fun=(f"It travels {dist} to reach Nal Sarovar, leaving its home area around {clean(d[3]).replace('from ','')}." if status=="migratory" else "It stays at Nal Sarovar all year round.")
+    out.append("  Bird(")
+    out.append(f"    name: {lab(d[1].strip())},")
+    out.append(f"    scientific: {q(d[2].strip())},")
+    out.append(f"    status: Status.{status},")
+    out.append(f"    origins: [{', '.join('Origin.'+x for x in origins(d.get(7,'')))}],")
+    out.append(f"    seasons: [Season.{sea}],")
+    out.append(f"    diet: Diet.{diet(dt)},")
+    out.append(f"    conservation: Conservation.{cons(ct)},")
+    out.append(f"    about: {lab(d[9].strip())},")
+    out.append(f"    arrives: {lab(arr.strip())},")
+    out.append(f"    funFact: {lab(fun)},")
+    out.append(f"    startMonth: {q(clean(d[3]))},")
+    out.append(f"    startLocation: {q(d.get(7,'').strip())},")
+    out.append(f"    distance: {q(clean(d.get(8,'')))},")
+    out.append(f"    dietText: {q(dt)},")
+    out.append(f"    conservationText: {q(ct)},")
+    out.append(f"    trend: {q(trend)},")
+    out.append(f"    population: {q(pop)},")
+    out.append(f"    photo: {q(pic)},")
+    if aud: out.append(f"    audio: {q(aud)},")
+    out.append("  ),")
+out.append("];")
+open('C:/Users/Salomi/encyclopedia/lib/birds_data.dart','w',encoding='utf-8',newline='\n').write('\n'.join(out)+'\n')
+import collections
+print(collections.Counter(origins(d.get(7,''))[0] for d in R), collections.Counter(season(d.get(5)) for d in R), collections.Counter(diet(d[11]) for d in R))
+for d in R[:60]:
+    if origins(d.get(7,''))==['northernEurasia']: print(d.get(7))

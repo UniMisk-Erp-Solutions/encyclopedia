@@ -95,7 +95,7 @@ const guideSteps = <GuideStep>[
     target: GuideTarget.filter,
     title: Label('Filter', 'ફિલ્ટર'),
     text: Label(
-      'Show only birds from a region, season, migration type or habitat.',
+      'Show only birds from a region, season, migration type, diet or extinction risk.',
       'પ્રદેશ, ઋતુ, સ્થળાંતર કે રહેઠાણ પ્રમાણે જ પક્ષીઓ બતાવો.',
     ),
     alignment: 0.35,
