@@ -23,5 +23,6 @@
 - [docs/light-theme.md](light-theme.md): The light theme and the Theme choice in staff settings.
 - [docs/theme-memory-and-shuffle.md](theme-memory-and-shuffle.md): Theme remembered between runs, shuffle after idle, green borders and badge position.
 - [docs/low-end-mode.md](low-end-mode.md): Lighter graphics (no blur, smaller pictures) on 4 GB phones.
+- [docs/pinned-explore-bar-and-sheet-hint.md](pinned-explore-bar-and-sheet-hint.md): Pinned Explore bar, language and Home buttons, bird sheet arrow and solid top.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

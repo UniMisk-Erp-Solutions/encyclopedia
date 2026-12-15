@@ -351,6 +351,13 @@
 - **Purpose:** smooth use on 4 GB kiosk phones.
 - **Interacts with:** `lib/theme.dart`, `lib/main.dart`, `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/prefs.dart`, `MainActivity.kt`.
 
+## [docs/pinned-explore-bar-and-sheet-hint.md](docs/pinned-explore-bar-and-sheet-hint.md)
+
+- **Covers:** the scrolling behaviour of the home page and the bird sheet hint.
+- **How it works:** an overlay bar holds the Explore controls and follows the sheet, then pins; the top bar fades out; a Home button calls `goHome`; the bird sheet shows a bouncing arrow and blends to a solid colour as it rises.
+- **Purpose:** keep search and language always reachable and show there is more to read.
+- **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/guide.dart`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

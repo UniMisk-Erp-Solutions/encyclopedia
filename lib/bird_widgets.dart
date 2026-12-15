@@ -1,7 +1,6 @@
 // The "Explore the Birds" section (heading, search bar, Sort, Filter, card
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
-
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
 
@@ -12,25 +11,55 @@ import 'guide.dart';
 import 'kiosk_controller.dart';
 import 'theme.dart';
 
-/// Heading, then the search bar with Sort and Filter beside it, then the
-/// 2-column grid of bird cards.
-class BirdSection extends StatelessWidget {
-  const BirdSection({super.key, required this.controller});
+/// Heading with the language and Home buttons, then the search bar with Sort
+/// and Filter beside it. [controlsHeight] is its height; the home page keeps
+/// that much room for it and draws it pinned on top.
+const controlsHeight = 92 + 32 + 92.0;
+
+class BirdControls extends StatelessWidget {
+  const BirdControls({
+    super.key,
+    required this.controller,
+    required this.pinned,
+  });
 
   final KioskController controller;
+
+  /// 0 to 1: how far the bar has reached the top of the screen. The language
+  /// and Home buttons fade in with it.
+  final double pinned;
 
   @override
   Widget build(BuildContext context) {
     final c = controller;
-    final shown = c.stagedBirds;
     final filters = c.filter.count;
-    // 2 or 3 cards per row, chosen in staff settings.
-    final cols = c.columns;
-    final gap = cols > 2 ? 22.0 : 30.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(c.t('Explore the Birds', 'પક્ષીઓ જુઓ'), style: Kiosk.serif(61)),
+        SizedBox(
+          height: 92,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  c.t('Explore the Birds', 'પક્ષીઓ જુઓ'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Kiosk.serif(61),
+                ),
+              ),
+              // The three-dots menu (Language, Home) shows once the bar is pinned.
+              // (At the start the language button is in the top bar.)
+              Opacity(
+                opacity: pinned,
+                child: IgnorePointer(
+                  ignoring: pinned < 0.5,
+                  child: _MoreMenu(controller: c),
+                ),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 32),
         Row(
           children: [
@@ -114,7 +143,236 @@ class BirdSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 40),
+      ],
+    );
+  }
+}
+
+/// The three-dots button: a small glass menu with Language and Home.
+class _MoreMenu extends StatelessWidget {
+  const _MoreMenu({required this.controller});
+
+  final KioskController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    return Builder(
+      builder: (context) => Semantics(
+        button: true,
+        label: c.t('More', 'વધુ'),
+        child: GlassCircle(
+          key: const Key('more-menu'),
+          size: 92,
+          onTap: () async {
+            // Positions are measured inside the page (the page is scaled to
+            // the screen, so screen coordinates would be wrong).
+            final box = context.findRenderObject()! as RenderBox;
+            final overlay =
+                Overlay.of(context).context.findRenderObject()! as RenderBox;
+            final origin = box.localToGlobal(Offset.zero, ancestor: overlay);
+            final right = overlay.size.width - origin.dx - box.size.width;
+            final top = origin.dy + box.size.height + 14;
+            final choice = await showGeneralDialog<String>(
+              context: context,
+              barrierDismissible: true,
+              barrierLabel: c.t('Close', 'બંધ કરો'),
+              barrierColor: Colors.transparent,
+              transitionDuration: const Duration(milliseconds: 180),
+              pageBuilder: (context, _, _) => Stack(
+                children: [
+                  Positioned(
+                    right: right,
+                    top: top,
+                    child: _MenuCard(controller: c),
+                  ),
+                ],
+              ),
+              transitionBuilder: (context, anim, _, child) {
+                final curved = CurvedAnimation(
+                  parent: anim,
+                  curve: Curves.easeOutCubic,
+                );
+                return FadeTransition(
+                  opacity: curved,
+                  child: ScaleTransition(
+                    scale: Tween(begin: 0.88, end: 1.0).animate(curved),
+                    alignment: Alignment.topRight,
+                    child: child,
+                  ),
+                );
+              },
+            );
+            if (choice == 'language') c.setGujarati(!c.gujarati);
+            if (choice == 'home') c.goHome();
+          },
+          child: Icon(Icons.more_vert, size: 52, color: Kiosk.cream),
+        ),
+      ),
+    );
+  }
+}
+
+/// The card that opens from the three-dots button.
+class _MenuCard extends StatelessWidget {
+  const _MenuCard({required this.controller});
+
+  final KioskController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        width: 540,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(52),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.28),
+              blurRadius: 60,
+              offset: const Offset(0, 24),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(52),
+          child: Frosted(
+            sigma: 30,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Kiosk.sheet.withValues(alpha: Kiosk.lite ? 0.98 : 0.86),
+                borderRadius: BorderRadius.circular(52),
+                border: Border.all(
+                  color: Kiosk.light ? Kiosk.greenEdge : Kiosk.edge(0.22),
+                  width: 1.5,
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _MenuRow(
+                      value: 'language',
+                      icon: Icons.translate,
+                      label: c.gujarati ? 'English' : 'ગુજરાતી',
+                      hint: c.gujarati ? 'EN' : 'ગુ',
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 28,
+                        vertical: 4,
+                      ),
+                      child: Divider(
+                        height: 2,
+                        thickness: 1.5,
+                        color: Kiosk.edge(0.14),
+                      ),
+                    ),
+                    _MenuRow(
+                      value: 'home',
+                      icon: Icons.home_outlined,
+                      label: c.t('Home', 'હોમ'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({
+    required this.value,
+    required this.icon,
+    required this.label,
+    this.hint,
+  });
+
+  final String value;
+  final IconData icon;
+  final String label;
+
+  /// A small tag at the end of the row (the language code).
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      key: Key('menu-$value'),
+      borderRadius: BorderRadius.circular(38),
+      onTap: () => Navigator.of(context).pop(value),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 24, 14),
+        child: Row(
+          children: [
+            // The icon sits in a round light-green chip.
+            Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFF8DBF7A).withValues(alpha: 0.35),
+              ),
+              child: Icon(icon, size: 42, color: Kiosk.cream),
+            ),
+            const SizedBox(width: 26),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Kiosk.sans(40, weight: FontWeight.w500, height: 1.1),
+              ),
+            ),
+            if (hint != null)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: Kiosk.edge(0.3), width: 1.5),
+                ),
+                child: Text(
+                  hint!,
+                  style: Kiosk.sans(
+                    28,
+                    color: Kiosk.sage,
+                    weight: FontWeight.w600,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The 2- or 3-column grid of bird cards.
+class BirdGrid extends StatelessWidget {
+  const BirdGrid({super.key, required this.controller});
+
+  final KioskController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final shown = c.stagedBirds;
+    final cols = c.columns;
+    final gap = cols > 2 ? 22.0 : 30.0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         if (shown.isEmpty)
           _NoMatches(controller: c)
         else
@@ -827,6 +1085,88 @@ void openHelpSheet(BuildContext context, KioskController controller) {
 // Bird details sheet
 // ---------------------------------------------------------------------------
 
+/// A down arrow at the bottom of the bird sheet while it is still at the top.
+/// It fades away once the visitor scrolls; tapping it scrolls down.
+class _MoreBelow extends StatefulWidget {
+  const _MoreBelow({required this.scroll});
+
+  final ScrollController scroll;
+
+  @override
+  State<_MoreBelow> createState() => _MoreBelowState();
+}
+
+class _MoreBelowState extends State<_MoreBelow>
+    with SingleTickerProviderStateMixin {
+  late final _bounce = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _bounce.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.scroll,
+      builder: (context, _) {
+        final atTop = !widget.scroll.hasClients || widget.scroll.offset < 40;
+        return IgnorePointer(
+          ignoring: !atTop,
+          child: AnimatedOpacity(
+            opacity: atTop ? 1 : 0,
+            duration: const Duration(milliseconds: 250),
+            child: Center(
+              child: GestureDetector(
+                key: const Key('more-below'),
+                onTap: () {
+                  if (!widget.scroll.hasClients) return;
+                  widget.scroll.animateTo(
+                    widget.scroll.offset + 700,
+                    duration: const Duration(milliseconds: 450),
+                    curve: Curves.easeOut,
+                  );
+                },
+                child: AnimatedBuilder(
+                  animation: _bounce,
+                  builder: (context, child) => Transform.translate(
+                    offset: Offset(0, 14 * _bounce.value),
+                    child: child,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Kiosk.cream,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.25),
+                          blurRadius: 16,
+                        ),
+                      ],
+                    ),
+                    child: SizedBox.square(
+                      dimension: 84,
+                      child: Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        size: 60,
+                        color: Kiosk.ink,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// How much of the screen the bird sheet covers when it opens.
 const _sheetStart = 0.68;
 
@@ -895,6 +1235,12 @@ class _BirdSheetState extends State<BirdSheet> {
           // down out of the status bar.
           builder: (context, extent, child) {
             final full = ((extent - 0.9) / 0.1).clamp(0.0, 1.0);
+            // The glass turns solid as the sheet is pulled up, so the page
+            // behind no longer shows through the top.
+            final solid = ((extent - _sheetStart) / (0.94 - _sheetStart)).clamp(
+              0.0,
+              1.0,
+            );
             // The whole sheet is what the guided tour's swipe step shows.
             return guideTarget(
               GuideTarget.sheet,
@@ -910,12 +1256,20 @@ class _BirdSheetState extends State<BirdSheet> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Kiosk.sheetTint.withValues(
-                            alpha: Kiosk.light ? 0.8 : 0.7,
-                          ),
-                          Kiosk.sheet.withValues(
-                            alpha: Kiosk.lite ? 0.98 : 0.94,
-                          ),
+                          Color.lerp(
+                            Kiosk.sheetTint.withValues(
+                              alpha: Kiosk.light ? 0.8 : 0.7,
+                            ),
+                            Kiosk.sheet,
+                            solid,
+                          )!,
+                          Color.lerp(
+                            Kiosk.sheet.withValues(
+                              alpha: Kiosk.lite ? 0.98 : 0.94,
+                            ),
+                            Kiosk.sheet,
+                            solid,
+                          )!,
                         ],
                         stops: const [0, 0.5],
                       ),
@@ -923,9 +1277,40 @@ class _BirdSheetState extends State<BirdSheet> {
                         top: BorderSide(color: Kiosk.edge(0.22 * (1 - full))),
                       ),
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.only(top: pad.top * full),
-                      child: child,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: Padding(
+                            padding: EdgeInsets.only(top: pad.top * full),
+                            child: child,
+                          ),
+                        ),
+                        // The back button stays put while the page scrolls.
+                        Positioned(
+                          left: 50,
+                          top: 88 + pad.top * full,
+                          child: guideTarget(
+                            GuideTarget.sheetBack,
+                            GlassCircle(
+                              key: const Key('back'),
+                              size: 100,
+                              onTap: () => Navigator.of(context).pop(),
+                              child: Icon(
+                                Icons.arrow_back_ios_new,
+                                size: 40,
+                                color: Kiosk.cream,
+                              ),
+                            ),
+                          ),
+                        ),
+                        // At first, a bouncing arrow says there is more below.
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: pad.bottom + 24,
+                          child: _MoreBelow(scroll: scroll),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -975,28 +1360,6 @@ class _BirdSheetState extends State<BirdSheet> {
                 height: 0.58,
                 lift: -0.25,
                 fade: true,
-              ),
-            ),
-            Positioned(
-              left: 50,
-              right: 50,
-              top: 60,
-              child: Row(
-                children: [
-                  guideTarget(
-                    GuideTarget.sheetBack,
-                    GlassCircle(
-                      key: const Key('back'),
-                      size: 100,
-                      onTap: () => Navigator.of(context).pop(),
-                      child: Icon(
-                        Icons.arrow_back_ios_new,
-                        size: 40,
-                        color: Kiosk.cream,
-                      ),
-                    ),
-                  ),
-                ],
               ),
             ),
             Positioned(

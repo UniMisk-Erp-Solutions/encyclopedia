@@ -316,14 +316,14 @@ class _Header extends StatelessWidget {
   const _Header({
     required this.controller,
     required this.scroll,
-    required this.frostFrom,
+    required this.fadeEnd,
   });
 
   final KioskController controller;
   final ValueListenable<double> scroll;
 
-  /// Scroll offset at which the frosted background starts to appear.
-  final double frostFrom;
+  /// Scroll offset at which the bar has completely faded out.
+  final double fadeEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -381,22 +381,14 @@ class _Header extends StatelessWidget {
       ),
     );
 
+    // The bar fades away as the bird sheet slides up to it.
     return ValueListenableBuilder<double>(
       valueListenable: scroll,
       builder: (context, offset, child) {
-        final t = ((offset - frostFrom) / 160).clamp(0.0, 1.0);
-        if (t == 0) return child!;
-        return ClipRect(
-          child: Frosted(
-            sigma: 30 * t,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Kiosk.background.withValues(alpha: 0.5 * t),
-                border: Border(bottom: BorderSide(color: Kiosk.edge(0.12 * t))),
-              ),
-              child: child,
-            ),
-          ),
+        final opacity = ((fadeEnd - offset) / 200).clamp(0.0, 1.0);
+        return IgnorePointer(
+          ignoring: opacity < 0.2,
+          child: Opacity(opacity: opacity, child: child),
         );
       },
       child: content,
@@ -449,6 +441,87 @@ class _GlassSheet extends StatelessWidget {
           ),
           child: child,
         ),
+      ),
+    );
+  }
+}
+
+/// Distance from the top of the sheet to the heading: padding, handle, gap.
+const _barGap = 28 + 12 + 48.0;
+
+/// The heading and search row. They sit on the sheet and scroll with it, but
+/// once the sheet reaches the top of the screen they stay there, on an almost
+/// solid bar, while the bird cards scroll underneath. It is drawn above the
+/// scrolling list (one copy only) and the list keeps blank room for it.
+class _PinnedBar extends StatelessWidget {
+  const _PinnedBar({
+    required this.controller,
+    required this.scroll,
+    required this.heroHeight,
+    required this.topInset,
+  });
+
+  final KioskController controller;
+  final ValueListenable<double> scroll;
+  final double heroHeight;
+  final double topInset;
+
+  @override
+  Widget build(BuildContext context) {
+    final pad = topInset + 20;
+    // The Positioned must be a direct child of the page Stack, so the
+    // moving part is a Transform inside it.
+    return Positioned(
+      left: 0,
+      right: 0,
+      top: 0,
+      child: ValueListenableBuilder<double>(
+        valueListenable: scroll,
+        builder: (context, offset, _) {
+          // Where the bar would be if it simply scrolled with the sheet.
+          final natural = heroHeight - offset + _barGap - pad;
+          final top = max(0.0, natural);
+          // 0 while it moves with the sheet, 1 once it is pinned.
+          final t = (1 - natural / 120).clamp(0.0, 1.0);
+          final solid = Kiosk.sheet.withValues(alpha: Kiosk.lite ? 0.98 : 0.92);
+          // The language and Home buttons appear once the bar is pinned.
+          final content = Padding(
+            padding: EdgeInsets.fromLTRB(58, pad, 58, 24),
+            child: BirdControls(
+              controller: controller,
+              pinned: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
+            ),
+          );
+          return Transform.translate(
+            offset: Offset(0, top),
+            child: Stack(
+              children: [
+                // The background takes no touches, so dragging on the bar still
+                // scrolls the list.
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: t == 0
+                        ? const SizedBox()
+                        : Frosted(
+                            sigma: 30 * t,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: solid.withValues(alpha: solid.a * t),
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: Kiosk.edge(0.14 * t),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
+                ),
+                content,
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -571,13 +644,21 @@ class _HomeTabState extends State<HomeTab> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Center(child: sheetHandle()),
-                    const SizedBox(height: 48),
-                    BirdSection(controller: c),
+                    // Room for the heading and search, which are drawn on
+                    // top (see _PinnedBar) so they can stay at the top.
+                    const SizedBox(height: 48 + controlsHeight + 40),
+                    BirdGrid(controller: c),
                   ],
                 ),
               ),
             ],
           ),
+        ),
+        _PinnedBar(
+          controller: c,
+          scroll: widget.scroll,
+          heroHeight: heroHeight,
+          topInset: MediaQuery.paddingOf(context).top,
         ),
         Positioned(
           left: 0,
@@ -586,7 +667,7 @@ class _HomeTabState extends State<HomeTab> {
           child: _Header(
             controller: c,
             scroll: widget.scroll,
-            frostFrom: heroHeight - 420,
+            fadeEnd: heroHeight - 250,
           ),
         ),
       ],

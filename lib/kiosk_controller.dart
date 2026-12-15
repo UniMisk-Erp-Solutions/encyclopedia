@@ -159,13 +159,17 @@ class KioskController extends ChangeNotifier {
 
   /// Clears what the last visitor did: search, filters and sort order. The
   /// language and the staff's column choice are kept.
-  void resetToHome() {
+  /// The Home button: like the idle return (search, filters and sort cleared,
+  /// back to the top) but the bird order is not reshuffled.
+  void goHome() => resetToHome(shuffle: false);
+
+  void resetToHome({bool shuffle = true}) {
     _query = '';
     _filter = const BirdFilter();
     _ascending = true;
     // Shuffle for the next visitor. If the rest of the birds are already on
     // the page they stay, so the new order shows at once with no loading.
-    _shuffleSeed = DateTime.now().microsecondsSinceEpoch;
+    if (shuffle) _shuffleSeed = DateTime.now().microsecondsSinceEpoch;
     _resets++;
     if (_batches == 0) startStaging();
     notifyListeners();

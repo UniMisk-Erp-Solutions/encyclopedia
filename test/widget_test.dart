@@ -229,4 +229,28 @@ void main() {
     );
     expect(field.controller!.text, isEmpty);
   });
+
+  testWidgets('the Home button clears the search', (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const KioskApp());
+    await tester.enterText(find.byKey(const Key('search-field')), 'crane');
+    await tester.pump(const Duration(seconds: 1));
+    // The Home button shows once the Explore bar is pinned at the top.
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -1400),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('more-menu')));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('menu-home')));
+    await tester.pump(const Duration(seconds: 1));
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('search-field')),
+    );
+    expect(field.controller!.text, isEmpty);
+  });
 }
