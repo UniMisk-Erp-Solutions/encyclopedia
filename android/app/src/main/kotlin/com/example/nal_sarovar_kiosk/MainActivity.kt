@@ -11,6 +11,25 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val prefs = getSharedPreferences("kiosk", MODE_PRIVATE)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kiosk/prefs")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getLight" -> result.success(prefs.getBoolean("light", false))
+                    "isLowEnd" -> {
+                        val am = getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager
+                        val info = android.app.ActivityManager.MemoryInfo()
+                        am.getMemoryInfo(info)
+                        // A 4 GB phone reports about 3.5 to 3.9 GB.
+                        result.success(am.isLowRamDevice || info.totalMem < 4_700_000_000L)
+                    }
+                    "setLight" -> {
+                        prefs.edit().putBoolean("light", call.arguments as Boolean).apply()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kiosk/audio")
         channel = ch
         ch.setMethodCallHandler { call, result ->

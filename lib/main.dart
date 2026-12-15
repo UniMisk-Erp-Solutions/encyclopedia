@@ -11,24 +11,35 @@ import 'guide.dart';
 import 'idle.dart';
 import 'kiosk_controller.dart';
 import 'settings.dart';
+import 'prefs.dart';
 import 'theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Open in the theme the app was closed in.
+  Kiosk.light = await Prefs.loadLight();
+  Kiosk.lite = await Prefs.isLowEnd();
+  if (Kiosk.lite) {
+    // Keep fewer decoded pictures in memory.
+    PaintingBinding.instance.imageCache
+      ..maximumSizeBytes = 40 << 20
+      ..maximumSize = 60;
+  }
   // Draw behind the status bar and the navigation bar, like an iPhone app.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness: Brightness.light,
-      systemNavigationBarContrastEnforced: false,
-    ),
-  );
+  SystemChrome.setSystemUIOverlayStyle(_overlayStyle(Kiosk.light));
   runApp(const KioskApp());
 }
+
+/// Status and navigation bar icons: light on the dark theme, dark on light.
+SystemUiOverlayStyle _overlayStyle(bool light) => SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: light ? Brightness.dark : Brightness.light,
+  statusBarBrightness: light ? Brightness.light : Brightness.dark,
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarIconBrightness: light ? Brightness.dark : Brightness.light,
+  systemNavigationBarContrastEnforced: false,
+);
 
 /// Every screen is laid out on a canvas 1080 units wide. Its height follows
 /// the real screen's shape, so the app fills the whole screen with no bars.
@@ -46,9 +57,35 @@ class KioskApp extends StatefulWidget {
 
 class _KioskAppState extends State<KioskApp> {
   final _controller = KioskController();
+  bool _light = Kiosk.light;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onController);
+  }
+
+  /// A theme change repaints every screen, sheet and the settings that are
+  /// open, so each element is rebuilt (some are const and would not change).
+  void _onController() {
+    if (_light == _controller.light) return;
+    _light = _controller.light;
+    SystemChrome.setSystemUIOverlayStyle(_overlayStyle(_light));
+    setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      void rebuild(Element element) {
+        element.markNeedsBuild();
+        element.visitChildren(rebuild);
+      }
+
+      (context as Element).visitChildren(rebuild);
+    });
+  }
 
   @override
   void dispose() {
+    _controller.removeListener(_onController);
     _controller.dispose();
     super.dispose();
   }
@@ -70,11 +107,11 @@ class _KioskAppState extends State<KioskApp> {
       debugShowCheckedModeBanner: false,
       navigatorKey: Guide.instance.navigatorKey,
       theme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: _light ? Brightness.light : Brightness.dark,
         scaffoldBackgroundColor: Kiosk.background,
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF6B7A4A),
-          brightness: Brightness.dark,
+          brightness: _light ? Brightness.light : Brightness.dark,
         ),
       ),
       builder: (context, child) {
@@ -141,7 +178,7 @@ class _KioskShellState extends State<KioskShell> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(const AssetImage(Kiosk.photo), context);
+    precacheImage(AssetImage(Kiosk.photo), context);
   }
 
   @override
@@ -198,7 +235,7 @@ class _Backdrop extends StatelessWidget {
           // Decode no wider than the screen needs.
           cacheWidth: 1080,
         );
-        if (blur > 0.5) {
+        if (blur > 0.5 && !Kiosk.lite) {
           photo = ImageFiltered(
             imageFilter: ImageFilter.blur(
               sigmaX: blur,
@@ -223,17 +260,17 @@ class _Backdrop extends StatelessWidget {
               right: 0,
               top: photoHeight * 0.55,
               height: photoHeight * 0.45 + 2,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Color(0x00161A10),
-                      Color(0xB3161A10),
+                      Kiosk.background.withValues(alpha: 0),
+                      Kiosk.background.withValues(alpha: 0.7),
                       Kiosk.background,
                     ],
-                    stops: [0, 0.6, 1],
+                    stops: const [0, 0.6, 1],
                   ),
                 ),
               ),
@@ -250,7 +287,9 @@ class _Backdrop extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withValues(alpha: 0.4),
+                      (Kiosk.light ? Colors.white : Colors.black).withValues(
+                        alpha: Kiosk.light ? 0.3 : 0.4,
+                      ),
                       Colors.transparent,
                     ],
                   ),
@@ -259,7 +298,10 @@ class _Backdrop extends StatelessWidget {
             ),
             if (dim > 0)
               Positioned.fill(
-                child: ColoredBox(color: Colors.black.withValues(alpha: dim)),
+                child: ColoredBox(
+                  color: (Kiosk.light ? Kiosk.background : Colors.black)
+                      .withValues(alpha: dim),
+                ),
               ),
           ],
         );
@@ -328,7 +370,7 @@ class _Header extends StatelessWidget {
             GlassCircle(
               key: const Key('help'),
               onTap: () => Guide.instance.start(c),
-              child: const Icon(
+              child: Icon(
                 Icons.question_mark_rounded,
                 size: 50,
                 color: Kiosk.cream,
@@ -345,16 +387,12 @@ class _Header extends StatelessWidget {
         final t = ((offset - frostFrom) / 160).clamp(0.0, 1.0);
         if (t == 0) return child!;
         return ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 30 * t, sigmaY: 30 * t),
+          child: Frosted(
+            sigma: 30 * t,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: Kiosk.background.withValues(alpha: 0.5 * t),
-                border: Border(
-                  bottom: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.12 * t),
-                  ),
-                ),
+                border: Border(bottom: BorderSide(color: Kiosk.edge(0.12 * t))),
               ),
               child: child,
             ),
@@ -377,8 +415,8 @@ class _GlassSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(72)),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 34, sigmaY: 34),
+      child: Frosted(
+        sigma: 34,
         child: Container(
           constraints: BoxConstraints(minHeight: minHeight),
           decoration: BoxDecoration(
@@ -386,13 +424,21 @@ class _GlassSheet extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                const Color(0xFF3A4530).withValues(alpha: 0.3),
-                Kiosk.sheet.withValues(alpha: 0.52),
+                (Kiosk.light ? Colors.white : const Color(0xFF3A4530))
+                    .withValues(alpha: Kiosk.light ? 0.5 : 0.3),
+                Kiosk.sheet.withValues(
+                  alpha: (Kiosk.light ? 0.62 : 0.52) + (Kiosk.lite ? 0.25 : 0),
+                ),
               ],
               stops: const [0, 0.45],
             ),
             border: Border(
-              top: BorderSide(color: Colors.white.withValues(alpha: 0.22)),
+              top: BorderSide(
+                color: Kiosk.light
+                    ? Colors.white.withValues(alpha: 0.8)
+                    : Kiosk.edge(0.22),
+                width: Kiosk.light ? 2 : 1,
+              ),
             ),
           ),
           padding: EdgeInsets.fromLTRB(
@@ -477,7 +523,7 @@ class _HomeTabState extends State<HomeTab> {
       children: [
         Text(
           c.t('Discover', 'નળ સરોવરને'),
-          style: Kiosk.display(104, color: const Color(0xFFE6DDCB)),
+          style: Kiosk.display(104, color: Kiosk.discover),
         ),
         Text(c.t('Nal Sarovar', 'જાણો'), style: Kiosk.display(104)),
         const SizedBox(height: 26),

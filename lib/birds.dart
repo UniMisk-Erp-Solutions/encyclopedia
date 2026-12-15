@@ -1,9 +1,11 @@
 // The bird model and the values the Filter sheet offers. The 60 birds
 // themselves are in birds_data.dart, generated from the staff's Excel sheet.
 //
-// The sheet is in English only, so every text shows in English in Gujarati
-// mode too, except the labels below. Please have Gujarati added by the
-// sanctuary staff before the kiosk goes live.
+// Every text has an English and a Gujarati version (translated in
+// tool/gujarati.py). Scientific names stay in Latin. Please have the Gujarati
+// read by the sanctuary staff before the kiosk goes live.
+
+import 'dart:math';
 
 import 'birds_data.dart';
 
@@ -111,15 +113,15 @@ class Bird {
   final Label funFact;
 
   /// When it leaves its breeding area, where from, and how far.
-  final String startMonth;
-  final String startLocation;
-  final String distance;
+  final Label startMonth;
+  final Label startLocation;
+  final Label distance;
 
   /// Full texts from the sheet.
-  final String dietText;
-  final String conservationText;
-  final String trend;
-  final String population;
+  final Label dietText;
+  final Label conservationText;
+  final Label trend;
+  final Label population;
 
   /// Picture and bird call, under assets/. The call is missing for a few.
   final String photo;
@@ -173,8 +175,15 @@ class BirdFilter {
 }
 
 /// Birds after filtering, sorted by English name.
-List<Bird> visibleBirds(BirdFilter filter, {required bool ascending}) {
+/// With a [shuffleSeed] the birds come in a random order (the same for the
+/// same seed) instead of sorted.
+List<Bird> visibleBirds(
+  BirdFilter filter, {
+  required bool ascending,
+  int? shuffleSeed,
+}) {
   final list = birds.where(filter.matches).toList()
     ..sort((a, b) => a.name.en.compareTo(b.name.en));
+  if (shuffleSeed != null) return list..shuffle(Random(shuffleSeed));
   return ascending ? list : list.reversed.toList();
 }

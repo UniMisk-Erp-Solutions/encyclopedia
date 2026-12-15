@@ -94,13 +94,17 @@ class BirdPicture extends StatelessWidget {
   Widget build(BuildContext context) {
     // A soft green glow on the same dark green as the glass cards, so the
     // bird blends in with no visible edge.
-    Widget scene = const DecoratedBox(
+    // On the bird page in the light theme the glow is ivory instead.
+    final bright = Kiosk.light;
+    Widget scene = DecoratedBox(
       decoration: BoxDecoration(
         gradient: RadialGradient(
-          center: Alignment(0, -0.2),
+          center: const Alignment(0, -0.2),
           radius: 0.95,
-          colors: [Color(0xFF4B5A3A), Color(0xFF2E3624), Color(0xFF1E2216)],
-          stops: [0, 0.55, 1],
+          colors: bright
+              ? const [Color(0xFFFFFFFF), Color(0xFFE3EBD9), Color(0xFFD3DEC8)]
+              : const [Color(0xFF4B5A3A), Color(0xFF2E3624), Color(0xFF1E2216)],
+          stops: const [0, 0.55, 1],
         ),
       ),
     );

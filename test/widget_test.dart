@@ -20,6 +20,22 @@ void main() {
       expect(za.first.name.en, 'Wood Sandpiper');
     });
 
+    test('a shuffle seed gives a random but repeatable order', () {
+      final a = visibleBirds(
+        const BirdFilter(),
+        ascending: true,
+        shuffleSeed: 7,
+      );
+      final b = visibleBirds(
+        const BirdFilter(),
+        ascending: true,
+        shuffleSeed: 7,
+      );
+      expect(a.map((x) => x.name.en), b.map((x) => x.name.en));
+      expect(a.length, birds.length);
+      expect(a.first.name.en, isNot('Baillon\'s Crake'));
+    });
+
     test('values in one group are OR, groups are AND', () {
       final residents = visibleBirds(
         const BirdFilter(statuses: {Status.resident}),
@@ -157,6 +173,14 @@ void main() {
       await tester.tap(find.byKey(const Key('layout-3')));
       await settle();
       expect(find.byKey(const Key('exit-app')), findsOneWidget);
+      // The theme choice is in the settings; Light changes the colours.
+      expect(find.byKey(const Key('theme-dark')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('theme-light')));
+      await settle();
+      expect(Kiosk.light, isTrue);
+      await tester.tap(find.byKey(const Key('theme-dark')));
+      await settle();
+      expect(Kiosk.light, isFalse);
       await tester.tap(find.byKey(const Key('staff-done')));
       await settle();
       expect(find.byType(BirdCard), findsNWidgets(9));

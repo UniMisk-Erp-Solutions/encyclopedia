@@ -123,7 +123,7 @@ class _StaffLoginState extends State<_StaffLogin> {
         const SizedBox(height: 40),
         Row(
           children: [
-            const Icon(Icons.lock_outline, size: 60, color: Kiosk.cream),
+            Icon(Icons.lock_outline, size: 60, color: Kiosk.cream),
             const SizedBox(width: 24),
             Text(
               c.t('Staff settings', 'સ્ટાફ સેટિંગ્સ'),
@@ -175,7 +175,7 @@ class _StaffLoginState extends State<_StaffLogin> {
                       'Wrong password. Please try again.',
                       'ખોટો પાસવર્ડ. ફરી પ્રયાસ કરો.',
                     ),
-                    style: Kiosk.sans(34, color: const Color(0xFFF2A8A0)),
+                    style: Kiosk.sans(34, color: _danger),
                   ),
                 )
               : const SizedBox(width: double.infinity),
@@ -222,7 +222,8 @@ class _StaffLoginState extends State<_StaffLogin> {
   }
 }
 
-const _danger = Color(0xFFF2A8A0);
+Color get _danger =>
+    Kiosk.light ? const Color(0xFFB3261E) : const Color(0xFFF2A8A0);
 
 /// Closes the app. Android leaves the app's screen; desktop builds end the
 /// program.
@@ -287,6 +288,37 @@ class _StaffSettings extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 48),
+            Text(c.t('Theme', 'થીમ'), style: Kiosk.serif(48)),
+            const SizedBox(height: 10),
+            Text(
+              c.t('The colours of the whole app.', 'આખી એપ્લિકેશનના રંગો.'),
+              style: Kiosk.sans(34, color: Kiosk.heroSubtitle),
+            ),
+            const SizedBox(height: 32),
+            Row(
+              children: [
+                Expanded(
+                  child: _ThemeOption(
+                    key: const Key('theme-dark'),
+                    icon: Icons.dark_mode_outlined,
+                    label: c.t('Dark', 'ઘેરી'),
+                    selected: !c.light,
+                    onTap: () => c.setLight(false),
+                  ),
+                ),
+                const SizedBox(width: 30),
+                Expanded(
+                  child: _ThemeOption(
+                    key: const Key('theme-light'),
+                    icon: Icons.light_mode_outlined,
+                    label: c.t('Light', 'આછી'),
+                    selected: c.light,
+                    onTap: () => c.setLight(true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 48),
             FilledButton(
               key: const Key('staff-done'),
               onPressed: () => Navigator.of(context).pop(),
@@ -325,6 +357,54 @@ class _StaffSettings extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// A choice card for the theme.
+class _ThemeOption extends StatelessWidget {
+  const _ThemeOption({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? Kiosk.cream : Kiosk.sage;
+    return Glass(
+      radius: 48,
+      tint: selected ? 0.3 : 0.08,
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 34),
+      child: Column(
+        children: [
+          Icon(icon, size: 72, color: color),
+          const SizedBox(height: 22),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                selected ? Icons.check_circle : Icons.circle_outlined,
+                size: 44,
+                color: color,
+              ),
+              const SizedBox(width: 14),
+              Text(
+                label,
+                style: Kiosk.sans(38, color: color, weight: FontWeight.w500),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

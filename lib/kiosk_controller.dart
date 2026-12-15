@@ -7,9 +7,16 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'birds.dart';
+import 'prefs.dart';
+import 'theme.dart';
 
 class KioskController extends ChangeNotifier {
   bool _gujarati = false;
+  bool _light = Kiosk.light;
+
+  /// Set after each idle return to the home page: the birds are then in a
+  /// new random order until the visitor sorts them.
+  int? _shuffleSeed;
   bool _ascending = true;
   BirdFilter _filter = const BirdFilter();
   int _columns = 2;
@@ -50,7 +57,7 @@ class KioskController extends ChangeNotifier {
   bool get stagedFirst => _batches == 0;
 
   /// Cards added each time the visitor scrolls near the end of the list.
-  static const batchSize = 12;
+  static int get batchSize => Kiosk.lite ? 6 : 12;
 
   /// Whether every bird is on the page yet.
   bool get restLoaded => firstCards + _batches * batchSize >= shownBirds.length;
@@ -96,7 +103,11 @@ class KioskController extends ChangeNotifier {
   /// Birds after the filter, the search text and the sort order.
   List<Bird> get shownBirds {
     final q = _query.trim().toLowerCase();
-    final list = visibleBirds(_filter, ascending: _ascending);
+    final list = visibleBirds(
+      _filter,
+      ascending: _ascending,
+      shuffleSeed: _ascending ? _shuffleSeed : null,
+    );
     if (q.isEmpty) return list;
     return list
         .where(
@@ -113,13 +124,29 @@ class KioskController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The light theme, chosen in staff settings.
+  bool get light => _light;
+
+  void setLight(bool value) {
+    if (_light == value) return;
+    _light = value;
+    Kiosk.light = value;
+    Prefs.saveLight(value);
+    notifyListeners();
+  }
+
   void setColumns(int value) {
     _columns = value;
     notifyListeners();
   }
 
   void toggleSort() {
-    _ascending = !_ascending;
+    // From the shuffled order the first tap gives A–Z.
+    if (_shuffleSeed != null) {
+      _shuffleSeed = null;
+    } else {
+      _ascending = !_ascending;
+    }
     if (_batches < 1) _batches = 1;
     notifyListeners();
   }
@@ -136,8 +163,11 @@ class KioskController extends ChangeNotifier {
     _query = '';
     _filter = const BirdFilter();
     _ascending = true;
+    // Shuffle for the next visitor. If the rest of the birds are already on
+    // the page they stay, so the new order shows at once with no loading.
+    _shuffleSeed = DateTime.now().microsecondsSinceEpoch;
     _resets++;
-    startStaging();
+    if (_batches == 0) startStaging();
     notifyListeners();
   }
 

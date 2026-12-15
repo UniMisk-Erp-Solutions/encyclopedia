@@ -1,7 +1,6 @@
 // The "Explore the Birds" section (heading, search bar, Sort, Filter, card
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +57,7 @@ class BirdSection extends StatelessWidget {
                     key: Key(c.ascending ? 'sort-az' : 'sort-za'),
                     turns: c.ascending ? 0 : 0.5,
                     duration: const Duration(milliseconds: 250),
-                    child: const Icon(
+                    child: Icon(
                       Icons.sort_by_alpha,
                       size: 44,
                       color: Kiosk.cream,
@@ -81,11 +80,7 @@ class BirdSection extends StatelessWidget {
                       key: const Key('filter'),
                       size: 92,
                       onTap: () => openFilterSheet(context, c),
-                      child: const Icon(
-                        Icons.tune,
-                        size: 44,
-                        color: Kiosk.cream,
-                      ),
+                      child: Icon(Icons.tune, size: 44, color: Kiosk.cream),
                     ),
                     if (filters > 0)
                       Positioned(
@@ -97,7 +92,7 @@ class BirdSection extends StatelessWidget {
                             width: 40,
                             height: 40,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: Kiosk.cream,
                               shape: BoxShape.circle,
                             ),
@@ -244,7 +239,7 @@ class _SearchFieldState extends State<_SearchField> {
           height: 92,
           child: Row(
             children: [
-              const Icon(Icons.search, size: 42, color: Kiosk.sage),
+              Icon(Icons.search, size: 42, color: Kiosk.sage),
               const SizedBox(width: 12),
               Expanded(
                 child: TextField(
@@ -269,7 +264,7 @@ class _SearchFieldState extends State<_SearchField> {
                   key: const Key('clear-search'),
                   behavior: HitTestBehavior.opaque,
                   onTap: _clear,
-                  child: const SizedBox.square(
+                  child: SizedBox.square(
                     dimension: 72,
                     child: Icon(Icons.close, size: 38, color: Kiosk.cream),
                   ),
@@ -354,7 +349,9 @@ class BirdCard extends StatelessWidget {
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.22),
+              color: Kiosk.light
+                  ? Kiosk.greenEdge
+                  : Colors.white.withValues(alpha: 0.22),
               width: 1.5,
             ),
           ),
@@ -365,7 +362,10 @@ class BirdCard extends StatelessWidget {
               children: [
                 // Painted once and kept as a cached layer while scrolling.
                 RepaintBoundary(
-                  child: BirdPicture(photo: bird.photo, cacheWidth: 600),
+                  child: BirdPicture(
+                    photo: bird.photo,
+                    cacheWidth: Kiosk.lite ? 420 : 600,
+                  ),
                 ),
                 DecoratedBox(
                   decoration: BoxDecoration(
@@ -405,7 +405,7 @@ class BirdCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: Kiosk.sans(
                           30 * k,
-                          color: Kiosk.scientific,
+                          color: Kiosk.onPhotoSub,
                           style: FontStyle.italic,
                           height: 1.2,
                         ),
@@ -421,7 +421,7 @@ class BirdCard extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  left: 24 * k,
+                  right: 24 * k,
                   top: 24 * k,
                   child: GlassPill(
                     label: bird.status.label.of(c.gujarati),
@@ -467,7 +467,7 @@ Widget sheetHandle() => Container(
   width: 110,
   height: 12,
   decoration: BoxDecoration(
-    color: Colors.white.withValues(alpha: 0.3),
+    color: Kiosk.edge(0.3),
     borderRadius: BorderRadius.circular(6),
   ),
 );
@@ -484,14 +484,12 @@ Future<T?> showGlassSheet<T>(BuildContext context, WidgetBuilder builder) {
       final bottom = MediaQuery.paddingOf(context).bottom;
       return ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(64)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 36, sigmaY: 36),
+        child: Frosted(
+          sigma: 36,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Kiosk.sheet.withValues(alpha: 0.72),
-              border: Border(
-                top: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
-              ),
+              color: Kiosk.sheet.withValues(alpha: Kiosk.lite ? 0.94 : 0.72),
+              border: Border(top: BorderSide(color: Kiosk.edge(0.2))),
             ),
             child: Padding(
               // Stay above the keyboard (staff password).
@@ -669,10 +667,10 @@ class _Choice extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = selected ? Kiosk.ink : Kiosk.cream;
     return Material(
-      color: selected ? Kiosk.cream : Colors.white.withValues(alpha: 0.08),
+      color: selected ? Kiosk.cream : Kiosk.edge(0.08),
       shape: StadiumBorder(
         side: BorderSide(
-          color: selected ? Kiosk.cream : Colors.white.withValues(alpha: 0.28),
+          color: selected ? Kiosk.cream : Kiosk.edge(0.28),
           width: 1.5,
         ),
       ),
@@ -904,25 +902,25 @@ class _BirdSheetState extends State<BirdSheet> {
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(72 * (1 - full)),
                 ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 34, sigmaY: 34),
+                child: Frosted(
+                  sigma: 34,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          const Color(0xFF2E3624).withValues(alpha: 0.7),
-                          Kiosk.sheet.withValues(alpha: 0.94),
+                          Kiosk.sheetTint.withValues(
+                            alpha: Kiosk.light ? 0.8 : 0.7,
+                          ),
+                          Kiosk.sheet.withValues(
+                            alpha: Kiosk.lite ? 0.98 : 0.94,
+                          ),
                         ],
                         stops: const [0, 0.5],
                       ),
                       border: Border(
-                        top: BorderSide(
-                          color: Colors.white.withValues(
-                            alpha: 0.22 * (1 - full),
-                          ),
-                        ),
+                        top: BorderSide(color: Kiosk.edge(0.22 * (1 - full))),
                       ),
                     ),
                     child: Padding(
@@ -991,7 +989,7 @@ class _BirdSheetState extends State<BirdSheet> {
                       key: const Key('back'),
                       size: 100,
                       onTap: () => Navigator.of(context).pop(),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_back_ios_new,
                         size: 40,
                         color: Kiosk.cream,
@@ -1165,10 +1163,7 @@ class _BirdCallState extends State<_BirdCall> {
                       height: 92,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.35),
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: Kiosk.edge(0.35), width: 1.5),
                       ),
                       child: Icon(
                         playing
@@ -1238,7 +1233,11 @@ class _FactsRow extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     title,
-                    style: Kiosk.sans(30, color: Kiosk.brandSubtitle),
+                    style: Kiosk.sans(
+                      30,
+                      color: Kiosk.brandSubtitle,
+                      weight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -1259,7 +1258,7 @@ class _FactsRow extends StatelessWidget {
       width: 1.5,
       height: 90,
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      color: Colors.white.withValues(alpha: 0.18),
+      color: Kiosk.edge(0.18),
     );
 
     return Glass(
@@ -1283,7 +1282,7 @@ class _FactsRow extends StatelessWidget {
           fact(
             Icons.straighten,
             c.t('Distance', 'અંતર'),
-            bird.distance.split('(').first.trim(),
+            bird.distance.of(gu).split('(').first.trim(),
           ),
         ],
       ),
@@ -1313,7 +1312,14 @@ class _DetailsCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Kiosk.sans(30, color: Kiosk.brandSubtitle)),
+                Text(
+                  title,
+                  style: Kiosk.sans(
+                    30,
+                    color: Kiosk.brandSubtitle,
+                    weight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 6),
                 Text(
                   value,
@@ -1336,27 +1342,27 @@ class _DetailsCard extends StatelessWidget {
           row(
             Icons.flight_takeoff,
             c.t('Starts migrating', 'સ્થળાંતર શરૂ'),
-            '${bird.startMonth} · ${bird.startLocation}',
+            '${bird.startMonth.of(c.gujarati)} · ${bird.startLocation.of(c.gujarati)}',
           ),
           row(
             Icons.restaurant_outlined,
             c.t('Eating habit', 'ખોરાક'),
-            bird.dietText,
+            bird.dietText.of(c.gujarati),
           ),
           row(
             Icons.shield_outlined,
             c.t('Extinction risk', 'લુપ્ત થવાનું જોખમ'),
-            bird.conservationText,
+            bird.conservationText.of(c.gujarati),
           ),
           row(
             Icons.trending_up,
             c.t('Population trend', 'વસ્તીનું વલણ'),
-            bird.trend,
+            bird.trend.of(c.gujarati),
           ),
           row(
             Icons.public,
             c.t('World population', 'વિશ્વની વસ્તી'),
-            bird.population,
+            bird.population.of(c.gujarati),
           ),
         ],
       ),
@@ -1378,7 +1384,7 @@ class _FunFact extends StatelessWidget {
       radius: 60,
       child: Row(
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(44, 0, 30, 0),
             child: Icon(Icons.lightbulb_outline, size: 60, color: Kiosk.cream),
           ),

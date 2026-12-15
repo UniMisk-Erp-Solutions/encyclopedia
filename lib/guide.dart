@@ -4,7 +4,6 @@
 // real thing (open a bird, go back); the rest move on with Next.
 
 import 'dart:math';
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
@@ -444,8 +443,8 @@ class _GuideLayerState extends State<GuideLayer>
             passThrough: step.passThrough,
             child: ClipPath(
               clipper: _HoleClipper(shape),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              child: Frosted(
+                sigma: 14,
                 child: ColoredBox(color: Colors.black.withValues(alpha: 0.5)),
               ),
             ),
@@ -648,7 +647,7 @@ class _GlowPainter extends CustomPainter {
     canvas.drawRRect(
       hole,
       Paint()
-        ..color = Kiosk.cream.withValues(alpha: 0.75 + 0.15 * pulse)
+        ..color = Kiosk.onPhoto.withValues(alpha: 0.75 + 0.15 * pulse)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4,
     );

@@ -323,6 +323,34 @@
 - **Purpose:** centred birds (margins trimmed), a more transparent home card, no cropped birds and no white borders on cards, the bird page and the Fun Facts thumbnail.
 - **Interacts with:** `lib/art.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/`.
 
+## [docs/gujarati-translation.md](docs/gujarati-translation.md)
+
+- **Covers:** the Gujarati text for every bird field.
+- **How it works:** `tool/gujarati.py` holds the translations; `tool/gen.py` writes `Label(English, Gujarati)` pairs into `lib/birds_data.dart`; the bird page shows the language chosen on the home page. `tool/xg.py` adds a Gujarati sheet to a copy of the final Excel file.
+- **Purpose:** the whole kiosk reads in Gujarati when that language is selected.
+- **Interacts with:** `lib/birds.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`.
+
+## [docs/light-theme.md](docs/light-theme.md)
+
+- **Covers:** the light theme.
+- **How it works:** the colours in `Kiosk` follow a `light` flag chosen by a Dark/Light card in the staff settings; the whole app rebuilds at once and a light hero photo replaces the sunset.
+- **Purpose:** a bright option for daytime kiosks with the same features.
+- **Interacts with:** `lib/theme.dart`, `lib/main.dart`, `lib/settings.dart`, `lib/kiosk_controller.dart`, `lib/art.dart`, `lib/bird_widgets.dart`.
+
+## [docs/theme-memory-and-shuffle.md](docs/theme-memory-and-shuffle.md)
+
+- **Covers:** saving the theme, the idle shuffle, light-theme borders and the badge move.
+- **How it works:** a native SharedPreferences channel stores the theme; the idle reset picks a new shuffle seed that `visibleBirds` uses, keeping built cards so nothing reloads.
+- **Purpose:** the kiosk restarts in the same look and the list stays fresh for each visitor.
+- **Interacts with:** `lib/prefs.dart`, `lib/kiosk_controller.dart`, `lib/birds.dart`, `lib/idle.dart`, `MainActivity.kt`.
+
+## [docs/low-end-mode.md](docs/low-end-mode.md)
+
+- **Covers:** the automatic low-memory mode.
+- **How it works:** the native side reports device memory; `Kiosk.lite` turns off blur (`Frosted`), shrinks card pictures and batches, and caps the image cache.
+- **Purpose:** smooth use on 4 GB kiosk phones.
+- **Interacts with:** `lib/theme.dart`, `lib/main.dart`, `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/prefs.dart`, `MainActivity.kt`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

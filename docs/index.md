@@ -19,5 +19,9 @@
 - [docs/final-bird-sheet-images-audio.md](final-bird-sheet-images-audio.md): The final 60-bird sheet with proof columns removed and image and audio columns added.
 - [docs/bird-data-conversion.md](bird-data-conversion.md): Moving the 60-bird Excel data, pictures and audio into the app, and how it stays fast.
 - [docs/bird-picture-cutouts.md](bird-picture-cutouts.md): Birds shown whole on a scene with no white outline, and the call button fix.
+- [docs/gujarati-translation.md](gujarati-translation.md): Gujarati versions of all 60 birds' data in the app and in a Gujarati Excel sheet.
+- [docs/light-theme.md](light-theme.md): The light theme and the Theme choice in staff settings.
+- [docs/theme-memory-and-shuffle.md](theme-memory-and-shuffle.md): Theme remembered between runs, shuffle after idle, green borders and badge position.
+- [docs/low-end-mode.md](low-end-mode.md): Lighter graphics (no blur, smaller pictures) on 4 GB phones.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

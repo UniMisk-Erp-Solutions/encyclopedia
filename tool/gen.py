@@ -1,8 +1,11 @@
 import json,re,sys,os
+sys.path.insert(0,'C:/Users/Salomi/encyclopedia/tool')
+import gujarati as G
 sys.stdout.reconfigure(encoding='utf-8')
 R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
 def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"
 def lab(s): return f"Label.same({q(s)})"
+def lab2(en,gu): return f"Label({q(en)}, {q(gu)})"
 def clean(s): return re.sub(r'\s*\(rough\)','',s or '').strip()
 def origins(loc):
     o=[]
@@ -35,23 +38,28 @@ for d in R:
     dist=re.sub(r"\s*\(.*","",clean(d.get(8,""))).strip()
     fun=(f"It travels {dist} to reach Nal Sarovar, leaving its home area around {clean(d[3]).replace('from ','')}." if status=="migratory" else "It stays at Nal Sarovar all year round.")
     out.append("  Bird(")
-    out.append(f"    name: {lab(d[1].strip())},")
+    name_gu=G.NAMES[n]; loc=d.get(7,'').strip(); loc_gu=G.LOCATIONS[loc]
+    sm=clean(d[3]); sm_gu=G.START_MONTH[sm]
+    dist_gu=G.distance(clean(d.get(8,'')))
+    dist_gu_short=re.sub(r"\s*\(.*","",dist_gu).strip()
+    fun_gu=G.fun_fact(status=="resident",dist_gu_short,sm_gu)
+    out.append(f"    name: {lab2(d[1].strip(),name_gu)},")
     out.append(f"    scientific: {q(d[2].strip())},")
     out.append(f"    status: Status.{status},")
     out.append(f"    origins: [{', '.join('Origin.'+x for x in origins(d.get(7,'')))}],")
     out.append(f"    seasons: [Season.{sea}],")
     out.append(f"    diet: Diet.{diet(dt)},")
     out.append(f"    conservation: Conservation.{cons(ct)},")
-    out.append(f"    about: {lab(d[9].strip())},")
-    out.append(f"    arrives: {lab(arr.strip())},")
-    out.append(f"    funFact: {lab(fun)},")
-    out.append(f"    startMonth: {q(clean(d[3]))},")
-    out.append(f"    startLocation: {q(d.get(7,'').strip())},")
-    out.append(f"    distance: {q(clean(d.get(8,'')))},")
-    out.append(f"    dietText: {q(dt)},")
-    out.append(f"    conservationText: {q(ct)},")
-    out.append(f"    trend: {q(trend)},")
-    out.append(f"    population: {q(pop)},")
+    out.append(f"    about: {lab2(d[9].strip(),G.about(d[9].strip(),name_gu,loc_gu))},")
+    out.append(f"    arrives: {lab2(arr.strip(),G.ARRIVES[arr.strip()])},")
+    out.append(f"    funFact: {lab2(fun,fun_gu)},")
+    out.append(f"    startMonth: {lab2(sm,sm_gu)},")
+    out.append(f"    startLocation: {lab2(loc,loc_gu)},")
+    out.append(f"    distance: {lab2(clean(d.get(8,'')),dist_gu)},")
+    out.append(f"    dietText: {lab2(dt,G.DIET[n])},")
+    out.append(f"    conservationText: {lab2(ct,G.CONSERVATION[ct])},")
+    out.append(f"    trend: {lab2(trend,G.TREND[trend])},")
+    out.append(f"    population: {lab2(pop,G.POPULATION[pop])},")
     out.append(f"    photo: {q(pic)},")
     if aud: out.append(f"    audio: {q(aud)},")
     out.append("  ),")
