@@ -11,6 +11,73 @@
 - **Interacts with:** summarises the feature documents below; update it when
   their behaviour or the setup changes.
 
+## [docs/staged-loading-and-smooth-rendering.md](docs/staged-loading-and-smooth-rendering.md)
+
+- **Covers:** how the home page loads in stages (first two rows of cards, then
+  the rest), what triggers the rest, the cheaper backdrop blur and cached
+  layers, files, limits and testing.
+- **How it works:** `KioskController.stagedBirds` returns the first
+  `columns × 2` birds until `loadRest()` runs. `loadRest()` is called by the
+  scroll listener in `HomeTab`, by `loadRestSoon()` when a bird sheet opens,
+  by search, filter, sort and the tour, or by a 3-second timer. New cards fade
+  in (`_FadeIn`). The idle reset restarts the staging. The backdrop photo
+  blurs in steps of 2 inside a `RepaintBoundary`, decoded at 1080 wide; card
+  pictures sit in `RepaintBoundary` widgets.
+- **Purpose:** quick first paint and smooth scrolling on a kiosk tablet that
+  runs everything on the device.
+- **Interacts with:** `lib/kiosk_controller.dart`, `lib/bird_widgets.dart`,
+  `lib/main.dart`, `lib/guide.dart`, `docs/idle-return-to-home.md` and
+  `test/widget_test.dart`.
+
+## [docs/idle-return-to-home.md](docs/idle-return-to-home.md)
+
+- **Covers:** the 10-minute inactivity reset: what is closed or cleared and
+  what is kept (language and column choice), what counts as activity, how
+  it works, files, testing, and how to try it with a shorter time.
+- **How it works:** `IdleReset` (`lib/idle.dart`) records the time of every
+  pointer event and of every controller change, and a timer checks it after
+  the timeout (also when the app returns to the foreground). On idle,
+  `_goHome()` in `lib/main.dart` ends the tour, hides the keyboard, pops
+  every route down to the home page and calls
+  `KioskController.resetToHome()`; `HomeTab` then scrolls to the top and
+  the search box empties.
+- **Purpose:** leave the kiosk ready for the next visitor.
+- **Interacts with:** `lib/main.dart`, `lib/idle.dart`,
+  `lib/kiosk_controller.dart`, `lib/guide.dart` (ends the tour, provides
+  the navigator key), `lib/bird_widgets.dart` (search box) and
+  `test/widget_test.dart`.
+
+## [docs/exit-application-button.md](docs/exit-application-button.md)
+
+- **Covers:** the Exit application button in the staff settings sheet: where
+  it is, what it does on Android and on desktop, its limits (no confirmation
+  step, device lock-down is separate, iOS cannot close apps) and testing.
+- **How it works:** `exitApplication()` in `lib/settings.dart` calls
+  `SystemNavigator.pop()` on Android and
+  `ServicesBinding.instance.exitApplication` elsewhere. The button
+  (`exit-app`) is an outlined soft-red `OutlinedButton.icon` under Done.
+- **Purpose:** give staff a way to close the kiosk app, behind the staff
+  password.
+- **Interacts with:** `lib/settings.dart`, `test/widget_test.dart`. It adds
+  to the sheet described in `docs/staff-settings-and-layout.md`.
+
+## [docs/bird-sheet-polish.md](docs/bird-sheet-polish.md)
+
+- **Covers:** four visual fixes in the bird detail sheet: the audio player's
+  caption removed; why long common names were clipped (a 2-line limit with
+  a tight 1.1 line height) and the fix; the About text changed to Inter
+  Light; and the Fun Facts thumbnail resized and inset so it stays inside
+  the card border. Also the bird picture now fades into the glass card at
+  its top and bottom (`ShaderMask`) instead of ending in a hard edge.
+- **How it works:** `_BirdCall` no longer has a caption or a controller.
+  The name `Text` has no `maxLines` and uses `Kiosk.serif(92, height:
+  1.2)`. The About text uses `Kiosk.sans(42, weight: FontWeight.w300)`. The
+  `_FunFact` thumbnail is a 200 × 168 `Container` with margins and a
+  40-radius `ClipRRect`.
+- **Purpose:** clean up the bird page.
+- **Interacts with:** `lib/bird_widgets.dart` only. It refines the sheet
+  described in `docs/bird-sheet-and-search-bar.md`.
+
 ## [docs/search-focus-and-icon-buttons.md](docs/search-focus-and-icon-buttons.md)
 
 - **Covers:** why the search bar took focus by itself (Flutter gives focus
@@ -34,12 +101,12 @@
 
 ## [docs/staff-settings-and-layout.md](docs/staff-settings-and-layout.md)
 
-- **Covers:** the hidden staff settings (5-second logo hold, password
+- **Covers:** the hidden staff settings (2-second logo hold; first 5 seconds, shortened on request, password
   sheet, settings sheet), the 2- or 3-column bird layout and compact cards,
   removing Explore on Map and the map page, and the fix for the guided
   tour's swipe-up step. It includes files, testing and limits (demo
   password kept in code; layout not saved across restarts).
-- **How it works:** `StaffHold` in `lib/settings.dart` starts a 5-second
+- **How it works:** `StaffHold` in `lib/settings.dart` starts a 2-second
   timer on pointer down over the header logo and opens
   `openStaffSettings`. That shows a glass password sheet (checked against
   `staffPassword`) and then a settings sheet that calls

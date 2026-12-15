@@ -1,5 +1,9 @@
 # Feature: Bird details sheet, search bar and no tab bar
 
+> **Update 2026-12-14 (latest):** the call caption was removed, the name no
+> longer has a 2-line limit, the About text is Inter Light, and the Fun
+> Facts picture is inset ([bird-sheet-polish.md](bird-sheet-polish.md)).
+>
 > **Update 2026-12-14 (later):** "Explore on Map" and the map page were
 > removed from the bird sheet
 > ([staff-settings-and-layout.md](staff-settings-and-layout.md)).

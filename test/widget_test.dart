@@ -71,6 +71,11 @@ void main() {
 
       await tester.pumpWidget(const KioskApp());
       expect(find.text('Explore the Birds'), findsOneWidget);
+      // Only the first two rows are built at first (4 cards in 2 columns).
+      expect(find.byType(BirdCard), findsNWidgets(4));
+      // The rest are added a few seconds later.
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(seconds: 1));
       expect(find.byType(BirdCard), findsNWidgets(8));
       expect(find.text('8 birds'), findsNothing);
       expect(find.byKey(const Key('search-field')), findsOneWidget);
@@ -134,12 +139,12 @@ void main() {
       await settle();
       expect(find.text('Welcome to Nal Sarovar'), findsNothing);
 
-      // Staff settings: hold the logo 5 s, wrong then right password,
+      // Staff settings: hold the logo 2 s, wrong then right password,
       // switch to 3 columns.
       final hold = await tester.startGesture(
         tester.getCenter(find.byKey(const Key('staff-hold'))),
       );
-      await tester.pump(const Duration(seconds: 5));
+      await tester.pump(const Duration(seconds: 2));
       await hold.up();
       await settle();
       expect(find.text('Staff settings'), findsOneWidget);
@@ -152,6 +157,7 @@ void main() {
       await settle();
       await tester.tap(find.byKey(const Key('layout-3')));
       await settle();
+      expect(find.byKey(const Key('exit-app')), findsOneWidget);
       await tester.tap(find.byKey(const Key('staff-done')));
       await settle();
       expect(find.byType(BirdCard), findsNWidgets(3));
@@ -162,4 +168,42 @@ void main() {
       expect(find.text('પક્ષીઓ જુઓ'), findsOneWidget);
     },
   );
+
+  testWidgets('returns to a clean home page after being idle', (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    await tester.pumpWidget(const KioskApp(idleTimeout: Duration(minutes: 10)));
+
+    // A search and a bird sheet are open.
+    await tester.enterText(find.byKey(const Key('search-field')), 'crane');
+    await settle();
+    await tester.tap(find.byType(BirdCard).first, warnIfMissed: false);
+    await settle();
+    expect(find.byType(BirdSheet), findsOneWidget);
+
+    // Nine quiet minutes change nothing.
+    await tester.pump(const Duration(minutes: 9));
+    expect(find.byType(BirdSheet), findsOneWidget);
+
+    // After ten, the sheet closes and the search is cleared.
+    await tester.pump(const Duration(minutes: 2));
+    await settle();
+    expect(find.byType(BirdSheet), findsNothing);
+    // Back to the first two rows; the rest follow after a moment.
+    expect(find.byType(BirdCard), findsNWidgets(4));
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(BirdCard), findsNWidgets(8));
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('search-field')),
+    );
+    expect(field.controller!.text, isEmpty);
+  });
 }

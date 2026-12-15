@@ -1,9 +1,11 @@
-// Hidden staff settings. Holding the bird logo in the header for 5 seconds
+// Hidden staff settings. Holding the bird logo in the header for 2 seconds
 // asks for the staff password, then opens the settings sheet (bird layout:
 // 2 or 3 cards per row).
 
 import 'dart:async';
+import 'dart:ui' show AppExitType;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +17,7 @@ import 'theme.dart';
 const staffPassword = '12345';
 
 /// How long the logo must be held to open staff settings.
-const staffHoldTime = Duration(seconds: 5);
+const staffHoldTime = Duration(seconds: 2);
 
 /// Wraps [child] (the logo) so that holding it for [staffHoldTime] opens the
 /// staff login. A normal tap does nothing, so visitors won't notice it.
@@ -220,6 +222,18 @@ class _StaffLoginState extends State<_StaffLogin> {
   }
 }
 
+const _danger = Color(0xFFF2A8A0);
+
+/// Closes the app. Android leaves the app's screen; desktop builds end the
+/// program.
+void exitApplication() {
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    SystemNavigator.pop();
+  } else {
+    ServicesBinding.instance.exitApplication(AppExitType.required);
+  }
+}
+
 class _StaffSettings extends StatelessWidget {
   const _StaffSettings({required this.controller});
 
@@ -288,6 +302,24 @@ class _StaffSettings extends StatelessWidget {
                   color: Kiosk.ink,
                   weight: FontWeight.w600,
                 ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            OutlinedButton.icon(
+              key: const Key('exit-app'),
+              onPressed: exitApplication,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _danger,
+                side: BorderSide(
+                  color: _danger.withValues(alpha: 0.6),
+                  width: 2,
+                ),
+                minimumSize: const Size.fromHeight(110),
+              ),
+              icon: const Icon(Icons.exit_to_app, size: 44),
+              label: Text(
+                c.t('Exit application', 'એપ્લિકેશન બંધ કરો'),
+                style: Kiosk.sans(38, color: _danger, weight: FontWeight.w600),
               ),
             ),
           ],

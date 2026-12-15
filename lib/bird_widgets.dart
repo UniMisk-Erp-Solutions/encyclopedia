@@ -22,7 +22,7 @@ class BirdSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
-    final shown = c.shownBirds;
+    final shown = c.stagedBirds;
     final filters = c.filter.count;
     // 2 or 3 cards per row, chosen in staff settings.
     final cols = c.columns;
@@ -135,11 +135,16 @@ class BirdSection extends StatelessWidget {
                         if (j > 0) SizedBox(width: gap),
                         Expanded(
                           child: i + j < shown.length
-                              ? BirdCard(
-                                  bird: shown[i + j],
-                                  controller: c,
-                                  first: i + j == 0,
-                                  compact: cols > 2,
+                              ? _FadeIn(
+                                  // The first cards show at once; later ones
+                                  // fade in when they are added.
+                                  enabled: i + j >= c.firstCards,
+                                  child: BirdCard(
+                                    bird: shown[i + j],
+                                    controller: c,
+                                    first: i + j == 0,
+                                    compact: cols > 2,
+                                  ),
                                 )
                               : const SizedBox(),
                         ),
@@ -151,6 +156,26 @@ class BirdSection extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Fades its child in the first time it is built.
+class _FadeIn extends StatelessWidget {
+  const _FadeIn({required this.enabled, required this.child});
+
+  final bool enabled;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeOut,
+      builder: (context, t, child) => Opacity(opacity: t, child: child),
+      child: child,
     );
   }
 }
@@ -168,6 +193,20 @@ class _SearchField extends StatefulWidget {
 class _SearchFieldState extends State<_SearchField> {
   late final _text = TextEditingController(text: widget.controller.query);
 
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_sync);
+  }
+
+  /// Keeps the box in step when the search is cleared from outside (the
+  /// idle reset).
+  void _sync() {
+    if (widget.controller.query != _text.text) {
+      _text.text = widget.controller.query;
+    }
+  }
+
   /// Can only take focus right after the visitor touches the search bar.
   /// Otherwise Flutter hands focus back to it whenever a sheet or the bird
   /// card closes, which opened the keyboard by itself.
@@ -178,6 +217,7 @@ class _SearchFieldState extends State<_SearchField> {
 
   @override
   void dispose() {
+    widget.controller.removeListener(_sync);
     _focus.dispose();
     _text.dispose();
     super.dispose();
@@ -322,7 +362,10 @@ class BirdCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                BirdPicture(look: bird.look, photo: bird.photo),
+                // Painted once and kept as a cached layer while scrolling.
+                RepaintBoundary(
+                  child: BirdPicture(look: bird.look, photo: bird.photo),
+                ),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -791,6 +834,8 @@ void openBirdSheet(
 ) {
   FocusScope.of(context).unfocus();
   Guide.instance.birdOpened();
+  // Once the sheet is up, add the rest of the birds behind it.
+  controller.loadRestSoon();
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -913,28 +958,26 @@ class _BirdSheetState extends State<BirdSheet> {
             Positioned(
               left: 0,
               right: 0,
-              top: 20,
-              height: 860,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  BirdPicture(look: bird.look, photo: bird.photo),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withValues(alpha: 0.25),
-                          Colors.transparent,
-                          Kiosk.sheet.withValues(alpha: 0.7),
-                          Kiosk.sheet,
-                        ],
-                        stops: const [0, 0.3, 0.75, 1],
-                      ),
-                    ),
-                  ),
-                ],
+              top: 0,
+              height: 880,
+              // The picture fades out at the top and bottom, so it melts
+              // into the glass card with no edge.
+              child: ShaderMask(
+                shaderCallback: (rect) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Color(0x99000000),
+                    Colors.black,
+                    Colors.black,
+                    Color(0x66000000),
+                    Colors.transparent,
+                  ],
+                  stops: [0, 0.12, 0.26, 0.52, 0.8, 1],
+                ).createShader(rect),
+                blendMode: BlendMode.dstIn,
+                child: BirdPicture(look: bird.look, photo: bird.photo),
               ),
             ),
             Positioned(
@@ -981,11 +1024,13 @@ class _BirdSheetState extends State<BirdSheet> {
                         const SizedBox(height: 26),
                         Text(
                           bird.name.of(gu),
-                          maxLines: 2,
+                          // No line limit: a limit clipped the bottom of
+                          // long names. Line height leaves room for g, p, y
+                          // and Gujarati marks.
                           style: Kiosk.serif(
-                            100,
+                            92,
                             weight: FontWeight.w500,
-                            height: 1.1,
+                            height: 1.2,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -1002,7 +1047,10 @@ class _BirdSheetState extends State<BirdSheet> {
                     ),
                   ),
                   const SizedBox(width: 24),
-                  _BirdCall(controller: c),
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 8),
+                    child: _BirdCall(),
+                  ),
                 ],
               ),
             ),
@@ -1034,7 +1082,12 @@ class _BirdSheetState extends State<BirdSheet> {
             const SizedBox(height: 24),
             Text(
               bird.about.of(gu),
-              style: Kiosk.sans(42, color: Kiosk.heroSubtitle, height: 1.5),
+              style: Kiosk.sans(
+                42,
+                color: Kiosk.heroSubtitle,
+                weight: FontWeight.w300,
+                height: 1.5,
+              ),
             ),
             const SizedBox(height: 48),
             _FunFact(bird: bird, controller: c),
@@ -1047,9 +1100,7 @@ class _BirdSheetState extends State<BirdSheet> {
 
 /// Play button and sound wave. Disabled until recordings are added.
 class _BirdCall extends StatelessWidget {
-  const _BirdCall({required this.controller});
-
-  final KioskController controller;
+  const _BirdCall();
 
   static const _bars = <double>[
     10,
@@ -1076,50 +1127,41 @@ class _BirdCall extends StatelessWidget {
   Widget build(BuildContext context) {
     return Opacity(
       opacity: 0.6,
-      child: Column(
-        children: [
-          Glass(
-            tint: 0.1,
-            padding: const EdgeInsets.fromLTRB(16, 16, 34, 16),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 92,
-                  height: 92,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.35),
-                      width: 1.5,
-                    ),
-                  ),
-                  child: const Icon(
-                    Icons.play_arrow_rounded,
-                    size: 56,
-                    color: Kiosk.cream,
-                  ),
+      child: Glass(
+        tint: 0.1,
+        padding: const EdgeInsets.fromLTRB(16, 16, 34, 16),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 92,
+              height: 92,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.35),
+                  width: 1.5,
                 ),
-                const SizedBox(width: 22),
-                for (final h in _bars)
-                  Container(
-                    width: 5,
-                    height: h,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      color: Kiosk.cream.withValues(alpha: 0.75),
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
-              ],
+              ),
+              child: const Icon(
+                Icons.play_arrow_rounded,
+                size: 56,
+                color: Kiosk.cream,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            controller.t('Call coming soon', 'અવાજ ટૂંક સમયમાં'),
-            style: Kiosk.sans(30, color: Kiosk.heroSubtitle),
-          ),
-        ],
+            const SizedBox(width: 22),
+            for (final h in _bars)
+              Container(
+                width: 5,
+                height: h,
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                decoration: BoxDecoration(
+                  color: Kiosk.cream.withValues(alpha: 0.75),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -1249,10 +1291,12 @@ class _FunFact extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 20),
-          // A small picture of the bird that fades into the glass.
-          SizedBox(
-            width: 220,
-            height: 200,
+          // A small picture of the bird that fades into the glass, kept
+          // inside the card's border.
+          Container(
+            width: 200,
+            height: 168,
+            margin: const EdgeInsets.fromLTRB(0, 18, 22, 18),
             child: ShaderMask(
               shaderCallback: (rect) => const LinearGradient(
                 colors: [Colors.transparent, Colors.white],
@@ -1260,9 +1304,7 @@ class _FunFact extends StatelessWidget {
               ).createShader(rect),
               blendMode: BlendMode.dstIn,
               child: ClipRRect(
-                borderRadius: const BorderRadius.horizontal(
-                  right: Radius.circular(60),
-                ),
+                borderRadius: BorderRadius.circular(40),
                 child: BirdPicture(look: bird.look, photo: bird.photo),
               ),
             ),

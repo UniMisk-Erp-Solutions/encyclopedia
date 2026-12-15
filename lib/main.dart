@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'art.dart';
 import 'bird_widgets.dart';
 import 'guide.dart';
+import 'idle.dart';
 import 'kiosk_controller.dart';
 import 'settings.dart';
 import 'theme.dart';
@@ -33,8 +34,34 @@ void main() {
 /// the real screen's shape, so the app fills the whole screen with no bars.
 const _canvasWidth = 1080.0;
 
-class KioskApp extends StatelessWidget {
-  const KioskApp({super.key});
+class KioskApp extends StatefulWidget {
+  const KioskApp({super.key, this.idleTimeout = defaultIdleTimeout});
+
+  /// How long with no touches before returning to the home page.
+  final Duration idleTimeout;
+
+  @override
+  State<KioskApp> createState() => _KioskAppState();
+}
+
+class _KioskAppState extends State<KioskApp> {
+  final _controller = KioskController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// Back to the home page from wherever the visitor left the app: the tour
+  /// and every sheet close, the keyboard hides, and search, filters and sort
+  /// are cleared.
+  void _goHome() {
+    Guide.instance.end();
+    FocusManager.instance.primaryFocus?.unfocus();
+    Guide.instance.navigatorKey.currentState?.popUntil((r) => r.isFirst);
+    _controller.resetToHome();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,35 +94,49 @@ class KioskApp extends StatelessWidget {
                 viewPadding: media.viewPadding / scale,
                 viewInsets: media.viewInsets / scale,
               ),
-              // The guided tour sits above every page and sheet.
-              child: Stack(
-                children: [
-                  child!,
-                  const Positioned.fill(child: GuideLayer()),
-                ],
+              // The guided tour sits above every page and sheet. IdleReset
+              // sees touches on all of them.
+              child: IdleReset(
+                timeout: widget.idleTimeout,
+                activity: _controller,
+                onIdle: _goHome,
+                child: Stack(
+                  children: [
+                    child!,
+                    const Positioned.fill(child: GuideLayer()),
+                  ],
+                ),
               ),
             ),
           ),
         );
       },
-      home: const KioskShell(),
+      home: KioskShell(controller: _controller),
     );
   }
 }
 
 /// The fixed photo with the home screen scrolling over it.
 class KioskShell extends StatefulWidget {
-  const KioskShell({super.key});
+  const KioskShell({super.key, required this.controller});
+
+  final KioskController controller;
 
   @override
   State<KioskShell> createState() => _KioskShellState();
 }
 
 class _KioskShellState extends State<KioskShell> {
-  final _controller = KioskController();
+  KioskController get _controller => widget.controller;
 
   /// How far the home screen is scrolled; blurs the photo.
   final _homeScroll = ValueNotifier<double>(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.startStaging();
+  }
 
   @override
   void didChangeDependencies() {
@@ -105,7 +146,6 @@ class _KioskShellState extends State<KioskShell> {
 
   @override
   void dispose() {
-    _controller.dispose();
     _homeScroll.dispose();
     super.dispose();
   }
@@ -146,13 +186,17 @@ class _Backdrop extends StatelessWidget {
     return ValueListenableBuilder<double>(
       valueListenable: scroll,
       builder: (context, offset, _) {
-        final blur = (offset / 22).clamp(0.0, 24.0);
+        // Blur grows in steps of 2, so the photo is re-blurred far less often
+        // while scrolling (and not at all once it is fully blurred).
+        final blur = ((offset / 22).clamp(0.0, 24.0) / 2).round() * 2.0;
         final dim = (offset / 900).clamp(0.0, 0.4);
         Widget photo = Image.asset(
           Kiosk.photo,
           fit: BoxFit.cover,
           alignment: const Alignment(0.25, -0.3),
           gaplessPlayback: true,
+          // Decode no wider than the screen needs.
+          cacheWidth: 1080,
         );
         if (blur > 0.5) {
           photo = ImageFiltered(
@@ -171,7 +215,7 @@ class _Backdrop extends StatelessWidget {
               right: 0,
               top: 0,
               height: photoHeight,
-              child: photo,
+              child: RepaintBoundary(child: photo),
             ),
             // Fade the bottom of the photo into the page colour.
             Positioned(
@@ -247,7 +291,7 @@ class _Header extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(60, top + 28, 60, 28),
       child: Row(
         children: [
-          // Hold for 5 seconds to open the staff settings.
+          // Hold for 2 seconds to open the staff settings.
           StaffHold(controller: c, child: const LogoBird(size: 110)),
           const SizedBox(width: 24),
           Column(
@@ -382,13 +426,31 @@ class _HomeTabState extends State<HomeTab> {
   void initState() {
     super.initState();
     widget.scroll.value = 0;
-    _scrollController.addListener(
-      () => widget.scroll.value = max(0, _scrollController.offset),
-    );
+    _scrollController.addListener(() {
+      final offset = max(0.0, _scrollController.offset);
+      widget.scroll.value = offset;
+      // The visitor has started scrolling: bring in the rest of the birds.
+      if (offset > 120 && !widget.controller.restLoaded) {
+        widget.controller.loadRest();
+      }
+    });
+    _seenResets = widget.controller.resets;
+    widget.controller.addListener(_onController);
+  }
+
+  int _seenResets = 0;
+
+  /// After the idle reset, scroll back up to the hero.
+  void _onController() {
+    final resets = widget.controller.resets;
+    if (resets == _seenResets) return;
+    _seenResets = resets;
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
   }
 
   @override
   void dispose() {
+    widget.controller.removeListener(_onController);
     _scrollController.dispose();
     super.dispose();
   }

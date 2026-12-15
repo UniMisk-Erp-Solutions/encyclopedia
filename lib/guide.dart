@@ -205,6 +205,7 @@ class Guide extends ChangeNotifier {
 
   void start(KioskController controller) {
     _controller = controller;
+    controller.loadRest(); // the tour points at the whole list
     _go(0);
   }
 

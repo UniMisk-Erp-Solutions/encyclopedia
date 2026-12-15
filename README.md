@@ -19,7 +19,9 @@ that slides up over the list, help, and a wetland map.
 | Search bar under the heading, with Sort and Filter beside it | Done |
 | Bird details sheet: slides up to about 68 %, drag up for full screen, back returns to the list | Done (8 birds, with season, origin, habitat, about and a fun fact) |
 | English / Gujarati switch | Done (header button) |
-| Staff settings: hold the logo 5 s, password (demo `12345`), choose 2 or 3 bird columns | Done (choice resets when the app restarts) |
+| Staged loading: the first 4 (2 columns) or 6 (3 columns) cards build first, the rest when a bird is opened, on scroll or after 3 s | Done |
+| Returns to a clean home page after 10 minutes with no touches (closes sheets and the tour, clears search and filters) | Done |
+| Staff settings: hold the logo 2 s, password (demo `12345`), choose 2 or 3 bird columns, Exit application | Done (choice resets when the app restarts) |
 | Wetland map | Removed from the app for now (`lib/wetland_map.dart` kept, unused) |
 | Bird photos on cards | Not done (painted placeholders; photo slot ready) |
 | Bird call audio | Not done (player is shown faded) |
@@ -40,7 +42,7 @@ done by the project owner. Not yet tested on the kiosk screen.
 4. **Bird details:** tapping a card slides a glass sheet up over the list.
    Drag it up for full screen; back (or dragging it down) returns to the list
    where you left it.
-5. **Staff settings (hidden):** hold the bird logo for 5 seconds, enter the
+5. **Staff settings (hidden):** hold the bird logo for 2 seconds, enter the
    password, and choose 2 or 3 bird cards per row.
 
 See [docs/glass-ui-photo-hero.md](docs/glass-ui-photo-hero.md) and
@@ -48,6 +50,7 @@ See [docs/glass-ui-photo-hero.md](docs/glass-ui-photo-hero.md) and
 [docs/guided-tour.md](docs/guided-tour.md) and
 [docs/staff-settings-and-layout.md](docs/staff-settings-and-layout.md) and
 [docs/search-focus-and-icon-buttons.md](docs/search-focus-and-icon-buttons.md).
+Idle behaviour: [docs/idle-return-to-home.md](docs/idle-return-to-home.md).
 
 Every screen is laid out 1080 units wide and its height follows the real
 screen, so it fills phones and the kiosk with no black bars.
@@ -114,6 +117,7 @@ The first Android build takes several minutes; later ones are faster.
 | `lib/bird_widgets.dart` | Bird section with search bar and 2/3-column grid, bird card, Filter and Help sheets, bird details sheet |
 | `lib/birds.dart` | Birds, filter values and the sort/filter logic |
 | `lib/art.dart` | Painted sunset, bird pictures, logo, binoculars icon |
+| `lib/idle.dart` | The 10-minute idle timer that returns to the home page |
 | `lib/settings.dart` | Hidden staff settings: logo hold, password, layout |
 | `lib/guide.dart` | Guided tour: steps, highlight, glow, hints |
 | `lib/theme.dart` | Colours, Google Fonts styles and the frosted-glass widgets |
@@ -168,6 +172,5 @@ flutter test
 - [ ] Bundle the Lora, Playfair Display, Inter and a Gujarati font in the app so
   the kiosk never needs internet for fonts.
 - [ ] Use a larger copy of the sunset photo (the current one is 895 × 1120).
-- [ ] Return to the home screen after a period of no touches.
 - [ ] Lock the device so visitors cannot leave the app.
 - [ ] Build and test a release version on the kiosk screen itself.

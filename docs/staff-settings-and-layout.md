@@ -29,10 +29,10 @@ From the owner's requests on 2026-12-14:
 **Opening it**
 
 - `StaffHold` (in `lib/settings.dart`) wraps the header logo. It uses a
-  `Listener`: pointer down starts a 5-second `Timer`, and lifting or
+  `Listener`: pointer down starts a 2-second `Timer`, and lifting or
   cancelling stops it.
 - A normal tap does nothing, so visitors won't notice it.
-- After 5 seconds the phone gives a short vibration and the password sheet
+- After 2 seconds the phone gives a short vibration and the password sheet
   opens.
 
 **Password sheet** (glass, like the other sheets)
@@ -101,10 +101,18 @@ From the owner's requests on 2026-12-14:
 | `lib/kiosk_controller.dart` | `columns`, `setColumns` |
 | `lib/bird_widgets.dart` | N-column grid; compact cards; Explore on Map and map page removed; whole-sheet tour target; `sheetExpanded` call; keyboard-aware glass sheets |
 | `lib/guide.dart` | `sheet` target replaces `sheetTop`/`sheetMap`; swipe step waits and is full height; `sheetExpanded()`; 11 steps |
-| `test/widget_test.dart` | Map steps removed; "Step 2 of 11"; staff settings test (5-second hold, wrong then right password, 3 columns) |
+| `test/widget_test.dart` | Map steps removed; "Step 2 of 11"; staff settings test (2-second hold, wrong then right password, 3 columns) |
 
 ## Testing
 
 - `flutter analyze`: no issues.
 - Built offline and installed on the Galaxy A50. The app was not opened; the
   owner tests it.
+
+## Changes
+
+- **2026-12-14:** the hold was first 5 seconds, as requested. The owner found
+  that too long, so `staffHoldTime` is now 2 seconds. Change that constant in
+  `lib/settings.dart` to adjust it.
+- **2026-12-15:** an **Exit application** button was added under Done; see
+  [exit-application-button.md](exit-application-button.md).
