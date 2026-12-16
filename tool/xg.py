@@ -5,7 +5,7 @@ from xml.sax.saxutils import escape
 sys.stdout.reconfigure(encoding='utf-8')
 D="C:/Users/Salomi/Downloads/Final Nal Sarovar/Final Nal Sarovar/"
 # SRC is the workbook made by tool/merge_details.py (English sheet with the new columns).
-SRC=sys.argv[1]; OUT=D+"Nal_Sarovar_60_FINAL_v3.xlsx"
+SRC=sys.argv[1]; OUT=D+"Nal_Sarovar_60_FINAL_v5.xlsx"
 DET={d['sr']:d for d in json.load(open('C:/Users/Salomi/encyclopedia/tool/details.json',encoding='utf-8'))}
 R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
 SEAS={'Late Summer':'ઉનાળાનો અંત','Autumn':'પાનખર','Summer':'ઉનાળો','Nomadic':'ભટકતું'}

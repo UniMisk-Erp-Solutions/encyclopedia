@@ -30,6 +30,7 @@ def diet(t):
     return 'insectivore'
 def cons(t):
     return {'LC':'leastConcern','NT':'nearThreatened','VU':'vulnerable'}[re.search(r'\((LC|NT|VU)\)',t).group(1)]
+PDFDATA=[]
 out=["// GENERATED from Nal_Sarovar_60_FINAL.xlsx. Do not edit by hand: change the sheet","// and run the conversion again (see docs/bird-data-conversion.md).","","import 'birds.dart';","","const birds = <Bird>["]
 for d in R:
     n=int(d[0]); arr=d.get(5,''); sea=season(arr)
@@ -62,6 +63,14 @@ for d in R:
     out.append(f"    trend: {lab2(trend,G.TREND[trend])},")
     out.append(f"    population: {lab2(G.pop_en(pop),G.pop_gu(pop))},")
     x=DET[n]
+    ST={'resident':('Resident','સ્થાનિક'),'migratory':('Migratory','સ્થળાંતરી')}[status]
+    PDFDATA.append({'n':n,'sci':d[2].strip(),'fields':{
+      'name':(d[1].strip(),name_gu),'status':ST,'arrives':(arr.strip(),G.ARRIVES[arr.strip()]),
+      'about':(G.clean_about(d[9].strip()),G.about(d[9].strip(),name_gu,loc_gu)),
+      'fun':(fun,fun_gu),'start':(f"{sm} · {loc}",f"{sm_gu} · {loc_gu}"),'distance':(clean(d.get(8,'')),dist_gu),
+      'diet':(dt,G.DIET[n]),'conservation':(ct,G.CONSERVATION[ct]),'trend':(trend,G.TREND[trend]),
+      'population':(G.pop_en(pop),G.pop_gu(pop)),'size':(x['height_en'],x['height_gu']),'weight':(x['weight_en'],x['weight_gu']),
+      'breeding':(x['breeding_en'],x['breeding_gu']),'mating':(x['mating_en'],x['mating_gu']),'habitat':(x['habitat_en'],x['habitat_gu'])}})
     out.append(f"    size: {lab2(x['height_en'],x['height_gu'])},")
     out.append(f"    weight: {lab2(x['weight_en'],x['weight_gu'])},")
     out.append(f"    breeding: {lab2(x['breeding_en'],x['breeding_gu'])},")
@@ -72,6 +81,7 @@ for d in R:
     out.append("  ),")
 out.append("];")
 open('C:/Users/Salomi/encyclopedia/lib/birds_data.dart','w',encoding='utf-8',newline='\n').write('\n'.join(out)+'\n')
+json.dump(PDFDATA,open('C:/Users/Salomi/encyclopedia/tool/pdf_data.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 import collections
 print(collections.Counter(origins(d.get(7,''))[0] for d in R), collections.Counter(season(d.get(5)) for d in R), collections.Counter(diet(d[11]) for d in R))
 for d in R[:60]:

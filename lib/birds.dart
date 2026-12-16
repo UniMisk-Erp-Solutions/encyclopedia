@@ -138,6 +138,10 @@ class Bird {
   /// Picture and bird call, under assets/. The call is missing for a few.
   final String photo;
   final String? audio;
+
+  /// The bird's number in the sheet, taken from its picture name.
+  int get number =>
+      int.parse(RegExp(r'(\d+)\.webp').firstMatch(photo)!.group(1)!);
 }
 
 /// The choices made in the Filter sheet. Within one group any ticked value

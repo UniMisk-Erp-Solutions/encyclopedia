@@ -25,5 +25,8 @@
 - [docs/low-end-mode.md](low-end-mode.md): Lighter graphics (no blur, smaller pictures) on 4 GB phones.
 - [docs/pinned-explore-bar-and-sheet-hint.md](pinned-explore-bar-and-sheet-hint.md): Pinned Explore bar, language and Home buttons, bird sheet arrow and solid top.
 - [docs/bird-size-habitat-and-clean-description.md](bird-size-habitat-and-clean-description.md): Size, weight, breeding, mating and habitat details in English and Gujarati, and descriptions without source notes.
+- [docs/bird-qr-card.md](bird-qr-card.md): QR card at the end of each bird page; scanning it puts the bird details on the visitor's phone.
+- [docs/bird-pdf-cards.md](bird-pdf-cards.md): One PDF per bird with all details and the picture, and how the QR code links to it.
+- [docs/bird-page-layout.md](bird-page-layout.md): New bird page layout: compact hero, two-column details cards and a QR download card.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

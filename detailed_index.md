@@ -365,6 +365,27 @@
 - **Purpose:** richer bird pages and a cleaner description for visitors.
 - **Interacts with:** `lib/birds.dart`, `lib/birds_data.dart`, `lib/bird_widgets.dart`, `tool/` scripts.
 
+## [docs/bird-qr-card.md](docs/bird-qr-card.md)
+
+- **Covers:** the "Take it with you" QR card on the bird page.
+- **How it works:** `_QrCard` builds a text of the bird's details in the current language and draws it as a QR with the `qr` package; no internet needed.
+- **Purpose:** lets visitors keep a bird's details on their phone.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/birds.dart`, `pubspec.yaml`.
+
+## [docs/bird-pdf-cards.md](docs/bird-pdf-cards.md)
+
+- **Covers:** the 60 bird PDFs and the QR link to them.
+- **How it works:** `tool/gen.py` writes `tool/pdf_data.json`; `tool/render_cards.ps1` draws the pages; `tool/make_pdfs.py` builds `N.pdf`; `lib/pdf_link.dart` holds the web address the QR points to.
+- **Purpose:** lets visitors keep a bird's full card on their phone.
+- **Interacts with:** `_QrCard` in `lib/bird_widgets.dart`, `Bird.number`, `assets/birds`.
+
+## [docs/bird-page-layout.md](docs/bird-page-layout.md)
+
+- **Covers:** the rearranged bird detail page.
+- **How it works:** `_content`, `_BirdCall`, `_DetailsCard` and `_QrCard` in `lib/bird_widgets.dart` lay out the same facts as a side-by-side hero, a three-stat strip, two-column detail cards, Fun Facts and a QR download card.
+- **Purpose:** a shorter page that needs less scrolling.
+- **Interacts with:** `lib/birds.dart`, `lib/pdf_link.dart`, `lib/theme.dart`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

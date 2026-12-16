@@ -1,0 +1,4202 @@
+[
+ {
+  "n": 1,
+  "sci": "Podiceps cristatus",
+  "fields": {
+   "name": [
+    "Great Crested Grebe",
+    "મોટી કલગીવાળી ડૂબકી"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Great Crested Grebe is recorded at Nal Sarovar in all months. It comes from colder parts of its Eurasian breeding range. It is an uncommon to common resident and local migrant.",
+    "મોટી કલગીવાળી ડૂબકી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન પ્રજનન વિસ્તારના ઠંડા ભાગો. તે ઓછાથી સામાન્ય સ્થાનિક પક્ષી અને સ્થાનિક સ્થળાંતરી છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "from August · Colder parts of its Eurasian breeding range",
+    "ઑગસ્ટથી · તેના યુરેશિયન પ્રજનન વિસ્તારના ઠંડા ભાગો"
+   ],
+   "distance": [
+    "about 3,400 km (rough, straight line)",
+    "લગભગ 3,400 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore (piscivore) – mainly fish caught by diving; also aquatic insects, crustaceans, molluscs, tadpoles.",
+    "માંસાહારી (મત્સ્યાહારી) – મુખ્યત્વે ડૂબકી મારીને પકડેલી માછલી; સાથે જળચર જીવજંતુ, કવચધારી જીવો, મૃદુકાય જીવો અને દેડકાંનાં બચ્ચાં."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 1,000,000–2,000,000",
+    "આશરે 10,00,000–20,00,000"
+   ],
+   "size": [
+    "Length 46–51 cm; wingspan 59–73 cm",
+    "લંબાઈ 46–51 સેમી; પાંખોનો ફેલાવો 59–73 સેમી"
+   ],
+   "weight": [
+    "0.9–1.5 kg",
+    "0.9–1.5 કિગ્રા"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Aug in Europe); some tropical birds breed almost all year",
+    "વસંત–ઉનાળો (યુરોપમાં આશરે એપ્રિલ–ઑગસ્ટ); કેટલાક ઉષ્ણકટિબંધીય પક્ષીઓ લગભગ આખું વર્ષ પ્રજનન કરે છે"
+   ],
+   "mating": [
+    "Courtship from late winter/early spring; famous mutual head-shaking 'weed dance'",
+    "શિયાળાના અંતથી/વસંતની શરૂઆતથી પ્રણયક્રીડા; બંને પક્ષીઓ સામસામે માથું હલાવે છે તે પ્રખ્યાત 'શેવાળ નૃત્ય'"
+   ],
+   "habitat": [
+    "Breeds on vegetated freshwater lakes; winters on lakes, reservoirs, coasts",
+    "વનસ્પતિવાળાં મીઠા પાણીનાં સરોવરોમાં પ્રજનન કરે છે; શિયાળામાં સરોવરો, જળાશયો અને દરિયાકાંઠે રહે છે"
+   ]
+  }
+ },
+ {
+  "n": 2,
+  "sci": "Pelecanus onocrotalus",
+  "fields": {
+   "name": [
+    "Great White Pelican",
+    "મોટો સફેદ પેલિકન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Great White Pelican is first seen at Nal Sarovar in September and is regular from October. It comes from Asian breeding colonies (north). It is a common winter visitor.",
+    "મોટો સફેદ પેલિકન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: એશિયાની પ્રજનન વસાહતો (ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,150 km to reach Nal Sarovar, leaving its home area around September-November.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર–નવેમ્બર."
+   ],
+   "start": [
+    "September-November · Asian breeding colonies (north)",
+    "સપ્ટેમ્બર–નવેમ્બર · એશિયાની પ્રજનન વસાહતો (ઉત્તર)"
+   ],
+   "distance": [
+    "about 3,150 km (rough, straight line)",
+    "લગભગ 3,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Piscivore – fish (roughly 1 kg/day), caught by group fishing in shallow water.",
+    "મત્સ્યાહારી – માછલી (રોજની લગભગ 1 કિલો), છીછરા પાણીમાં સમૂહમાં માછલી પકડીને."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 100,000–200,000",
+    "આશરે 1,00,000–2,00,000"
+   ],
+   "size": [
+    "Length 140–180 cm; wingspan 226–360 cm",
+    "લંબાઈ 140–180 સેમી; પાંખોનો ફેલાવો 226–360 સેમી"
+   ],
+   "weight": [
+    "Male 9–15 kg; female 5.4–9 kg",
+    "નર 9–15 કિગ્રા; માદા 5.4–9 કિગ્રા"
+   ],
+   "breeding": [
+    "Arrive at colonies late Mar–early Apr (Europe); breeding in spring–summer",
+    "વસાહતોમાં માર્ચના અંતથી એપ્રિલની શરૂઆતમાં પહોંચે છે (યુરોપમાં); વસંત–ઉનાળામાં પ્રજનન"
+   ],
+   "mating": [
+    "Pairs form at the colony on arrival in spring",
+    "વસંતમાં વસાહતમાં પહોંચતાં જ જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Shallow lakes, swamps, deltas, lagoons and marshes with dense reed beds",
+    "છીછરાં સરોવરો, ભેજવાળી જમીન, નદીમુખ પ્રદેશો, ખાડીઓ અને ગીચ બરુના ઝુંડવાળાં કળણ"
+   ]
+  }
+ },
+ {
+  "n": 3,
+  "sci": "Pelecanus crispus",
+  "fields": {
+   "name": [
+    "Dalmatian Pelican",
+    "ડાલ્મેશિયન પેલિકન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Dalmatian Pelican is first seen at Nal Sarovar in October and is regular from November. It comes from Southern Russia. It is a common to uncommon winter visitor.",
+    "ડાલ્મેશિયન પેલિકન નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,200 km to reach Nal Sarovar, leaving its home area around mid-October-November.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,200 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑક્ટોબરથી નવેમ્બર."
+   ],
+   "start": [
+    "mid-October-November · Southern Russia",
+    "મધ્ય ઑક્ટોબરથી નવેમ્બર · દક્ષિણ રશિયા"
+   ],
+   "distance": [
+    "about 3,200 km (rough, straight line)",
+    "લગભગ 3,200 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Piscivore – fish (carp, mullet etc.); occasionally crustaceans and small waterbirds.",
+    "મત્સ્યાહારી – માછલી (કાર્પ, મલેટ વગેરે); ક્યારેક કવચધારી જીવો અને નાનાં જળપક્ષીઓ."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "10,000–20,000 individuals (approx. 3,000–5,000 breeding pairs)",
+    "10,000–20,000 પક્ષીઓ (આશરે 3,000–5,000 પ્રજનન જોડી)"
+   ],
+   "size": [
+    "Length 160–180 cm; wingspan 2.7–3.2 m",
+    "લંબાઈ 160–180 સેમી; પાંખોનો ફેલાવો 2.7–3.2 મી"
+   ],
+   "weight": [
+    "About 5.8–15 kg",
+    "આશરે 5.8–15 કિગ્રા"
+   ],
+   "breeding": [
+    "Late winter–spring (about Feb–Jun)",
+    "શિયાળાના અંતમાં–વસંત (આશરે ફેબ્રુઆરી–જૂન)"
+   ],
+   "mating": [
+    "Courtship at the colony in late winter/early spring",
+    "શિયાળાના અંતમાં/વસંતની શરૂઆતમાં વસાહતમાં પ્રણયક્રીડા"
+   ],
+   "habitat": [
+    "Swamps, shallow lakes, deltas, reed beds; breeds on islands and floating vegetation",
+    "ભેજવાળી જમીન, છીછરાં સરોવરો, નદીમુખ પ્રદેશો, બરુના ઝુંડ; ટાપુઓ અને તરતી વનસ્પતિ પર પ્રજનન કરે છે"
+   ]
+  }
+ },
+ {
+  "n": 4,
+  "sci": "Ciconia ciconia",
+  "fields": {
+   "name": [
+    "White Stork",
+    "સફેદ ઢોંક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "September",
+    "સપ્ટેમ્બર"
+   ],
+   "about": [
+    "White Stork is first seen at Nal Sarovar in September and is regular from September. It comes from Turkestan (Central Asia). It is an uncommon to rare winter visitor.",
+    "સફેદ ઢોંક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તુર્કસ્તાન (મધ્ય એશિયા). તે ઓછું જોવા મળતું થી દુર્લભ શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,150 km to reach Nal Sarovar, leaving its home area around September-October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર–ઑક્ટોબર."
+   ],
+   "start": [
+    "September-October · Turkestan (Central Asia)",
+    "સપ્ટેમ્બર–ઑક્ટોબર · તુર્કસ્તાન (મધ્ય એશિયા)"
+   ],
+   "distance": [
+    "about 2,150 km (rough, straight line)",
+    "લગભગ 2,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore/generalist – insects (grasshoppers, beetles), earthworms, frogs, reptiles, small mammals, fish.",
+    "સર્વભક્ષી/બધું ખાનાર – જીવજંતુ (તીડ, ભૃંગ), અળસિયાં, દેડકા, સરીસૃપ, નાનાં સસ્તન પ્રાણીઓ, માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 700,000+",
+    "આશરે 7,00,000+"
+   ],
+   "size": [
+    "Length 100–115 cm; standing height 100–125 cm; wingspan 155–215 cm",
+    "લંબાઈ 100–115 સેમી; ઊભી ઊંચાઈ 100–125 સેમી; પાંખોનો ફેલાવો 155–215 સેમી"
+   ],
+   "weight": [
+    "2.3–4.5 kg",
+    "2.3–4.5 કિગ્રા"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Aug); ~4 eggs, hatch in 33–34 days",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–ઑગસ્ટ); આશરે 4 ઈંડાં, 33–34 દિવસમાં સેવાય છે"
+   ],
+   "mating": [
+    "Pairs re-unite at the nest on arrival in spring; bill-clattering display; monogamous",
+    "વસંતમાં પાછા ફરતાં જોડીઓ માળા પર ફરી ભેગી થાય છે; ચાંચ ખટખટાવવાનું પ્રદર્શન; એક જ સાથી સાથે રહે છે"
+   ],
+   "habitat": [
+    "Open farmland, wet meadows, marshes, wetlands",
+    "ખુલ્લાં ખેતરો, ભીનાં ઘાસનાં મેદાનો, કળણ, ભેજવાળી જમીન"
+   ]
+  }
+ },
+ {
+  "n": 5,
+  "sci": "Phoenicopterus roseus",
+  "fields": {
+   "name": [
+    "Greater Flamingo",
+    "મોટો સુરખાબ"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Greater Flamingo is recorded at Nal Sarovar in all months. It comes from Great Rann of Kutch (Gujarat); also Central Asia (Kazakhstan). It is a common resident.",
+    "મોટો સુરખાબ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છનું મોટું રણ (ગુજરાત); સાથે મધ્ય એશિયા (કઝાખસ્તાન). તે સામાન્ય સ્થાનિક પક્ષી છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "September-October · Great Rann of Kutch (Gujarat); also Central Asia (Kazakhstan)",
+    "સપ્ટેમ્બર–ઑક્ટોબર · કચ્છનું મોટું રણ (ગુજરાત); સાથે મધ્ય એશિયા (કઝાખસ્તાન)"
+   ],
+   "distance": [
+    "~200 km (within Gujarat)",
+    "~200 કિમી (ગુજરાતની અંદર)"
+   ],
+   "diet": [
+    "Filter feeder – brine shrimp, small crustaceans, molluscs, insect larvae, algae, seeds.",
+    "ગાળીને ખાનાર – બ્રાઇન શ્રિમ્પ, નાના કવચધારી જીવો, મૃદુકાય જીવો, જીવજંતુની ઇયળો, શેવાળ, બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 550,000–680,000",
+    "આશરે 5,50,000–6,80,000"
+   ],
+   "size": [
+    "Height 110–150 cm",
+    "ઊંચાઈ 110–150 સેમી"
+   ],
+   "weight": [
+    "2–4 kg",
+    "2–4 કિગ્રા"
+   ],
+   "breeding": [
+    "Irregular, triggered by rain/water levels; Gujarat/Rann of Kutch colonies mainly in the monsoon season (about Aug–Oct); Mediterranean about Mar–Jun",
+    "અનિયમિત, વરસાદ/પાણીના સ્તરથી શરૂ થાય છે; ગુજરાત/કચ્છનું રણની વસાહતોમાં મુખ્યત્વે ચોમાસામાં (આશરે ઑગસ્ટ–ઑક્ટોબર); ભૂમધ્ય પ્રદેશમાં આશરે માર્ચ–જૂન"
+   ],
+   "mating": [
+    "Group courtship 'marching' displays before nesting",
+    "માળો બાંધતા પહેલાં ટોળામાં 'કૂચ' કરવાનું પ્રણય પ્રદર્શન"
+   ],
+   "habitat": [
+    "Shallow saline/alkaline lagoons, salt pans, mudflats, estuaries",
+    "છીછરાં ખારાં/ક્ષારવાળાં સરોવરો, મીઠાના અગરો, કાદવવાળાં મેદાનો, નદીમુખ પ્રદેશો"
+   ]
+  }
+ },
+ {
+  "n": 6,
+  "sci": "Phoeniconaias minor",
+  "fields": {
+   "name": [
+    "Lesser Flamingo",
+    "નાનો સુરખાબ"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Lesser Flamingo is recorded at Nal Sarovar in all months. It comes from Rann of Kutch region salt pans (Gujarat). It is a common resident.",
+    "નાનો સુરખાબ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત). તે સામાન્ય સ્થાનિક પક્ષી છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "Nomadic - no fixed month · Rann of Kutch region salt pans (Gujarat)",
+    "ભટકતું – કોઈ નક્કી મહિનો નથી · કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત)"
+   ],
+   "distance": [
+    "~200 km (within Gujarat)",
+    "~200 કિમી (ગુજરાતની અંદર)"
+   ],
+   "diet": [
+    "Filter feeder – mainly blue-green algae (Spirulina) and diatoms.",
+    "ગાળીને ખાનાર – મુખ્યત્વે નીલ-હરિત શેવાળ (સ્પિરુલિના) અને ડાયટમ."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000,000–3,000,000",
+    "આશરે 20,00,000–30,00,000"
+   ],
+   "size": [
+    "Height 80–90 cm; length 90–105 cm",
+    "ઊંચાઈ 80–90 સેમી; લંબાઈ 90–105 સેમી"
+   ],
+   "weight": [
+    "1.2–2.7 kg",
+    "1.2–2.7 કિગ્રા"
+   ],
+   "breeding": [
+    "Irregular; mainly at Lake Natron (Africa); in India breeds in some years when the Rann of Kutch floods (monsoon)",
+    "અનિયમિત; મુખ્યત્વે નેટ્રોન સરોવર (આફ્રિકા) પર; ભારતમાં કેટલાંક વર્ષોમાં જ્યારે કચ્છનું રણ પાણીથી ભરાય (ચોમાસું) ત્યારે પ્રજનન કરે છે"
+   ],
+   "mating": [
+    "Group courtship displays at the breeding colony",
+    "પ્રજનન વસાહતમાં ટોળામાં પ્રણય પ્રદર્શન"
+   ],
+   "habitat": [
+    "Very alkaline/saline lakes where Spirulina grows",
+    "ખૂબ ક્ષારવાળાં/ખારાં સરોવરો, જ્યાં સ્પિરુલિના ઊગે છે"
+   ]
+  }
+ },
+ {
+  "n": 7,
+  "sci": "Anser anser",
+  "fields": {
+   "name": [
+    "Greylag Goose",
+    "ગ્રેલેગ હંસ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Greylag Goose is first seen at Nal Sarovar in October and is regular from November. It comes from Northern part of its Asian range. It is a common to uncommon winter visitor.",
+    "ગ્રેલેગ હંસ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના એશિયાઈ વિસ્તારનો ઉત્તર ભાગ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,250 km to reach Nal Sarovar, leaving its home area around September-October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,250 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર–ઑક્ટોબર."
+   ],
+   "start": [
+    "September-October · Northern part of its Asian range",
+    "સપ્ટેમ્બર–ઑક્ટોબર · તેના એશિયાઈ વિસ્તારનો ઉત્તર ભાગ"
+   ],
+   "distance": [
+    "about 3,250 km (rough, straight line)",
+    "લગભગ 3,250 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Herbivore – grasses, sedges, roots, grain, aquatic plants; grazes on crop fields.",
+    "શાકાહારી – ઘાસ, સેજ, મૂળ, અનાજ, જળચર વનસ્પતિ; ખેતરોના પાકમાં ચરે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 1,500,000+",
+    "આશરે 15,00,000+"
+   ],
+   "size": [
+    "Length 74–91 cm",
+    "લંબાઈ 74–91 સેમી"
+   ],
+   "weight": [
+    "2.16–4.56 kg (average 3.3 kg)",
+    "2.16–4.56 કિગ્રા (સરેરાશ 3.3 કિગ્રા)"
+   ],
+   "breeding": [
+    "Spring (nests about Mar–May)",
+    "વસંત (આશરે માર્ચ–મે દરમિયાન માળા બાંધે છે)"
+   ],
+   "mating": [
+    "Pairs mate for life; pair bonds renewed in winter flocks, courtship late winter",
+    "જોડીઓ આજીવન સાથી રહે છે; શિયાળામાં ટોળાંમાં જોડીનો સંબંધ નવેસરથી મજબૂત થાય છે, પ્રણયક્રીડા શિયાળાના અંતમાં"
+   ],
+   "habitat": [
+    "Moorland, marshes, lake margins, coastal islands; winters on estuaries, marshes, flooded fields",
+    "ઘાસિયાં ઊંચાણવાળાં મેદાનો, કળણ, સરોવરોના કિનારા, દરિયાકાંઠાના ટાપુઓ; શિયાળામાં નદીમુખ પ્રદેશો, કળણ અને પાણીથી ભરાયેલાં ખેતરોમાં રહે છે"
+   ]
+  }
+ },
+ {
+  "n": 8,
+  "sci": "Tadorna ferruginea",
+  "fields": {
+   "name": [
+    "Ruddy Shelduck",
+    "ચકવો"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Ruddy Shelduck is first seen at Nal Sarovar in October and is regular from November. It comes from Central Asia and SE Europe. It is a common to uncommon winter visitor.",
+    "ચકવો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,800 km to reach Nal Sarovar, leaving its home area around September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,800 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર."
+   ],
+   "start": [
+    "September · Central Asia and SE Europe",
+    "સપ્ટેમ્બર · મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપ"
+   ],
+   "distance": [
+    "about 2,800 km (rough, straight line)",
+    "લગભગ 2,800 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – grass, seeds, grain, aquatic plants plus insects, molluscs, crustaceans, small fish.",
+    "સર્વભક્ષી – ઘાસ, બીજ, અનાજ, જળચર વનસ્પતિ ઉપરાંત જીવજંતુ, મૃદુકાય જીવો, કવચધારી જીવો, નાની માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (declining in Europe)",
+    "સ્થિર (યુરોપમાં ઘટતી)"
+   ],
+   "population": [
+    "approx. 100,000–200,000",
+    "આશરે 1,00,000–2,00,000"
+   ],
+   "size": [
+    "Length 58–70 cm; wingspan 110–135 cm",
+    "લંબાઈ 58–70 સેમી; પાંખોનો ફેલાવો 110–135 સેમી"
+   ],
+   "weight": [
+    "About 0.9–1.6 kg",
+    "આશરે 0.9–1.6 કિગ્રા"
+   ],
+   "breeding": [
+    "Arrive breeding areas Mar–Apr; lays about Apr–Jun",
+    "માર્ચ–એપ્રિલમાં પ્રજનન વિસ્તારોમાં આવે છે; આશરે એપ્રિલ–જૂનમાં ઈંડાં મૂકે છે"
+   ],
+   "mating": [
+    "Lasting pair bond; courtship on arrival at breeding sites",
+    "કાયમી જોડી; પ્રજનન સ્થળે પહોંચતાં પ્રણયક્રીડા"
+   ],
+   "habitat": [
+    "Lakes, reservoirs, rivers; up to 5,000 m altitude in Central Asia",
+    "સરોવરો, જળાશયો, નદીઓ; મધ્ય એશિયામાં 5,000 મીટર સુધીની ઊંચાઈ સુધી"
+   ]
+  }
+ },
+ {
+  "n": 9,
+  "sci": "Anas acuta",
+  "fields": {
+   "name": [
+    "Northern Pintail",
+    "નોર્ધર્ન પિનટેલ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Northern Pintail is first seen at Nal Sarovar in October and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a common winter visitor.",
+    "નોર્ધર્ન પિનટેલ બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,150 km to reach Nal Sarovar, leaving its home area around end August-September (peak October).",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી સપ્ટેમ્બર (ટોચ ઑક્ટોબરમાં)."
+   ],
+   "start": [
+    "end August-September (peak October) · Northern Europe and Palearctic Asia",
+    "ઑગસ્ટના અંતથી સપ્ટેમ્બર (ટોચ ઑક્ટોબરમાં) · ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા"
+   ],
+   "distance": [
+    "about 4,150 km (rough, straight line)",
+    "લગભગ 4,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – seeds, grain, aquatic plants, aquatic insects, crustaceans, molluscs; dabbles/up-ends.",
+    "સર્વભક્ષી – બીજ, અનાજ, જળચર વનસ્પતિ, જળચર જીવજંતુ, કવચધારી જીવો, મૃદુકાય જીવો; પાણીમાં ઊંધા થઈને ખોરાક શોધે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 4,800,000–4,900,000",
+    "આશરે 48,00,000–49,00,000"
+   ],
+   "size": [
+    "Male 59–76 cm; female 51–64 cm; wingspan 80–95 cm",
+    "નર 59–76 સેમી; માદા 51–64 સેમી; પાંખોનો ફેલાવો 80–95 સેમી"
+   ],
+   "weight": [
+    "Male 450–1,360 g; female 454–1,135 g",
+    "નર 450–1,360 ગ્રામ; માદા 454–1,135 ગ્રામ"
+   ],
+   "breeding": [
+    "April–June (among the earliest ducks to breed)",
+    "એપ્રિલ–જૂન (પ્રજનન કરનાર સૌથી વહેલી બતકોમાંની એક)"
+   ],
+   "mating": [
+    "Pairs form during migration or even on wintering grounds",
+    "સ્થળાંતર દરમિયાન અથવા શિયાળુ રહેઠાણોમાં પણ જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Open wetlands",
+    "ખુલ્લી ભેજવાળી જમીન"
+   ]
+  }
+ },
+ {
+  "n": 10,
+  "sci": "Anas crecca",
+  "fields": {
+   "name": [
+    "Eurasian Teal",
+    "યુરેશિયન ટીલ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Eurasian Teal is first seen at Nal Sarovar in September and is regular from October. It comes from Siberia / northern Palearctic. It is a common winter visitor.",
+    "યુરેશિયન ટીલ બતક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા / ઉત્તર પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,150 km to reach Nal Sarovar, leaving its home area around end August (peak late Sep-early Oct).",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતમાં (ટોચ સપ્ટેમ્બરના અંતથી ઑક્ટોબરની શરૂઆત)."
+   ],
+   "start": [
+    "end August (peak late Sep-early Oct) · Siberia / northern Palearctic",
+    "ઑગસ્ટના અંતમાં (ટોચ સપ્ટેમ્બરના અંતથી ઑક્ટોબરની શરૂઆત) · સાઇબિરીયા / ઉત્તર પેલેઆર્કટિક"
+   ],
+   "distance": [
+    "about 4,150 km (rough, straight line)",
+    "લગભગ 4,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – seeds and aquatic plants; insects, molluscs and crustaceans in breeding season.",
+    "સર્વભક્ષી – બીજ અને જળચર વનસ્પતિ; પ્રજનન ઋતુમાં જીવજંતુ, મૃદુકાય અને કવચધારી જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 3,000,000–4,000,000",
+    "આશરે 30,00,000–40,00,000"
+   ],
+   "size": [
+    "Length 34–43 cm; wingspan 53–59 cm",
+    "લંબાઈ 34–43 સેમી; પાંખોનો ફેલાવો 53–59 સેમી"
+   ],
+   "weight": [
+    "About 340–360 g",
+    "આશરે 340–360 ગ્રામ"
+   ],
+   "breeding": [
+    "Starts some weeks after arrival (~March); laying Apr–May, May in the far north",
+    "આવ્યાના થોડા અઠવાડિયા પછી શરૂ થાય છે (આશરે માર્ચ); એપ્રિલ–મેમાં ઈંડાં મૂકે છે, દૂર ઉત્તરમાં મે મહિનામાં"
+   ],
+   "mating": [
+    "Pairs form in winter quarters and arrive together",
+    "શિયાળુ રહેઠાણોમાં જોડીઓ બને છે અને સાથે જ આવે છે"
+   ],
+   "habitat": [
+    "Sheltered wetlands, marshes, bog pools",
+    "આશ્રયવાળી ભેજવાળી જમીન, કળણ, દલદલનાં તળાવો"
+   ]
+  }
+ },
+ {
+  "n": 11,
+  "sci": "Spatula clypeata",
+  "fields": {
+   "name": [
+    "Northern Shoveler",
+    "ચમચાચાંચ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Northern Shoveler is first seen at Nal Sarovar in August and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a very common winter visitor.",
+    "ચમચાચાંચ બતક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,950 km to reach Nal Sarovar, leaving its home area around mid-September-October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,950 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય સપ્ટેમ્બરથી ઑક્ટોબર."
+   ],
+   "start": [
+    "mid-September-October · Northern Europe and Palearctic Asia",
+    "મધ્ય સપ્ટેમ્બરથી ઑક્ટોબર · ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા"
+   ],
+   "distance": [
+    "about 3,950 km (rough, straight line)",
+    "લગભગ 3,950 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore/filter feeder – plankton, small crustaceans, molluscs, seeds (spoon-shaped bill).",
+    "સર્વભક્ષી/ગાળીને ખાનાર – પ્લાન્કટન, નાના કવચધારી જીવો, મૃદુકાય જીવો, બીજ (ચમચા જેવી ચાંચ)."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable to increasing",
+    "સ્થિરથી વધતી"
+   ],
+   "population": [
+    "5,000,000+",
+    "50,00,000+"
+   ],
+   "size": [
+    "Length 44–52 cm; wingspan 70–84 cm",
+    "લંબાઈ 44–52 સેમી; પાંખોનો ફેલાવો 70–84 સેમી"
+   ],
+   "weight": [
+    "500–800 g",
+    "500–800 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–early summer (about Apr–Jun)",
+    "વસંત–ઉનાળાની શરૂઆત (આશરે એપ્રિલ–જૂન)"
+   ],
+   "mating": [
+    "Pairs form in winter/during spring migration",
+    "શિયાળામાં/વસંતના સ્થળાંતર દરમિયાન જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Open wetlands: wet grassland and marshes with some emergent plants",
+    "ખુલ્લી ભેજવાળી જમીન: ભીનાં ઘાસનાં મેદાનો અને પાણીની બહાર ઊગતી થોડી વનસ્પતિવાળાં કળણ"
+   ]
+  }
+ },
+ {
+  "n": 12,
+  "sci": "Spatula querquedula",
+  "fields": {
+   "name": [
+    "Garganey",
+    "ગાર્ગની બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Garganey is first seen at Nal Sarovar in July and is regular from August. It comes from Europe and Palearctic Asia. It is a common winter visitor.",
+    "ગાર્ગની બતક નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,700 km to reach Nal Sarovar, leaving its home area around mid-August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,700 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑગસ્ટથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "mid-August-September · Europe and Palearctic Asia",
+    "મધ્ય ઑગસ્ટથી સપ્ટેમ્બર · યુરોપ અને પેલેઆર્કટિક એશિયા"
+   ],
+   "distance": [
+    "about 3,700 km (rough, straight line)",
+    "લગભગ 3,700 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – aquatic insects, molluscs, crustaceans, tadpoles, seeds and plant matter.",
+    "સર્વભક્ષી – જળચર જીવજંતુ, મૃદુકાય જીવો, કવચધારી જીવો, દેડકાંનાં બચ્ચાં, બીજ અને વનસ્પતિ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000,000",
+    "આશરે 20,00,000"
+   ],
+   "size": [
+    "Length ~41 cm; wingspan 58–69 cm",
+    "લંબાઈ ~41 સેમી; પાંખોનો ફેલાવો 58–69 સેમી"
+   ],
+   "weight": [
+    "300–440 g",
+    "300–440 ગ્રામ"
+   ],
+   "breeding": [
+    "Late spring–early summer (about Apr–Jun); strictly migratory",
+    "વસંતના અંતમાં–ઉનાળાની શરૂઆત (આશરે એપ્રિલ–જૂન); સંપૂર્ણપણે સ્થળાંતરી પક્ષી"
+   ],
+   "mating": [
+    "Pairs form in winter quarters/spring migration",
+    "શિયાળુ રહેઠાણોમાં/વસંતના સ્થળાંતર દરમિયાન જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Grassland beside shallow marshes and steppe lakes",
+    "છીછરાં કળણ અને ઘાસનાં મેદાનોનાં સરોવરોની બાજુનાં ઘાસિયાં મેદાનો"
+   ]
+  }
+ },
+ {
+  "n": 13,
+  "sci": "Mareca penelope",
+  "fields": {
+   "name": [
+    "Eurasian Wigeon",
+    "યુરેશિયન વિજન બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Eurasian Wigeon is first seen at Nal Sarovar in October and is regular from October. It comes from Far north of Europe and Palearctic Asia. It is a common winter visitor.",
+    "યુરેશિયન વિજન બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયાનો દૂર ઉત્તર. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,500 km to reach Nal Sarovar, leaving its home area around mid-August (peak Sep-early Oct).",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,500 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑગસ્ટ (ટોચ સપ્ટેમ્બરથી ઑક્ટોબરની શરૂઆત)."
+   ],
+   "start": [
+    "mid-August (peak Sep-early Oct) · Far north of Europe and Palearctic Asia",
+    "મધ્ય ઑગસ્ટ (ટોચ સપ્ટેમ્બરથી ઑક્ટોબરની શરૂઆત) · યુરોપ અને પેલેઆર્કટિક એશિયાનો દૂર ઉત્તર"
+   ],
+   "distance": [
+    "about 4,500 km (rough, straight line)",
+    "લગભગ 4,500 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Herbivore – grazes grass and eelgrass, aquatic plants, algae; some seeds.",
+    "શાકાહારી – ઘાસ અને ઈલગ્રાસ ચરે છે, જળચર વનસ્પતિ, શેવાળ; થોડાં બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 3,000,000–4,000,000",
+    "આશરે 30,00,000–40,00,000"
+   ],
+   "size": [
+    "Length 42–52 cm; wingspan 71–80 cm",
+    "લંબાઈ 42–52 સેમી; પાંખોનો ફેલાવો 71–80 સેમી"
+   ],
+   "weight": [
+    "500–1,073 g",
+    "500–1,073 ગ્રામ"
+   ],
+   "breeding": [
+    "Late spring–summer (about May–Jul)",
+    "વસંતના અંતમાં–ઉનાળો (આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Pairs form in winter flocks",
+    "શિયાળામાં ટોળાંમાં જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Breeds on northern lakes, bogs, moorland; winters on marshes, estuaries, wet grassland",
+    "ઉત્તરનાં સરોવરો, દલદલ અને ઘાસિયાં ઊંચાણવાળાં મેદાનોમાં પ્રજનન કરે છે; શિયાળામાં કળણ, નદીમુખ પ્રદેશો અને ભીનાં ઘાસનાં મેદાનોમાં રહે છે"
+   ]
+  }
+ },
+ {
+  "n": 14,
+  "sci": "Mareca strepera",
+  "fields": {
+   "name": [
+    "Gadwall",
+    "ગેડવાલ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Gadwall is first seen at Nal Sarovar in September and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a common winter visitor.",
+    "ગેડવાલ બતક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,300 km to reach Nal Sarovar, leaving its home area around September-October (south mid-August).",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,300 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર–ઑક્ટોબર (મધ્ય ઑગસ્ટથી દક્ષિણ તરફ)."
+   ],
+   "start": [
+    "September-October (south from mid-August) · Northern Europe and Palearctic Asia",
+    "સપ્ટેમ્બર–ઑક્ટોબર (મધ્ય ઑગસ્ટથી દક્ષિણ તરફ) · ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા"
+   ],
+   "distance": [
+    "about 3,300 km (rough, straight line)",
+    "લગભગ 3,300 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Mainly herbivore – submerged aquatic plants and algae; some seeds and insects.",
+    "મુખ્યત્વે શાકાહારી – પાણીમાં ડૂબેલી જળચર વનસ્પતિ અને શેવાળ; થોડાં બીજ અને જીવજંતુ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 3,000,000–5,000,000",
+    "આશરે 30,00,000–50,00,000"
+   ],
+   "size": [
+    "Length 47–58 cm; wingspan 78–85 cm",
+    "લંબાઈ 47–58 સેમી; પાંખોનો ફેલાવો 78–85 સેમી"
+   ],
+   "weight": [
+    "Male avg 990 g; female avg 850 g",
+    "નર સરેરાશ 990 ગ્રામ; માદા સરેરાશ 850 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer; clutch of 7–12 eggs",
+    "વસંત–ઉનાળો; 7–12 ઈંડાંનો એક સમૂહ"
+   ],
+   "mating": [
+    "Pair formation begins during autumn migration or on breeding grounds",
+    "પાનખરના સ્થળાંતર દરમિયાન અથવા પ્રજનન સ્થળોએ જોડીઓ બનવાની શરૂઆત થાય છે"
+   ],
+   "habitat": [
+    "Marshes and lakes with plenty of vegetation",
+    "પુષ્કળ વનસ્પતિવાળાં કળણ અને સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 15,
+  "sci": "Aythya ferina",
+  "fields": {
+   "name": [
+    "Common Pochard",
+    "સામાન્ય પોચાર્ડ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Common Pochard is first seen at Nal Sarovar in October and is regular from November. It comes from Steppes of Siberia and Scandinavia. It is a common winter visitor.",
+    "સામાન્ય પોચાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા અને સ્કેન્ડિનેવિયાના ઘાસના મેદાનો. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,650 km to reach Nal Sarovar, leaving its home area around September (peak end Sep-October).",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,650 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર (ટોચ સપ્ટેમ્બરના અંતથી ઑક્ટોબર)."
+   ],
+   "start": [
+    "September (peak end Sep-October) · Steppes of Siberia and Scandinavia",
+    "સપ્ટેમ્બર (ટોચ સપ્ટેમ્બરના અંતથી ઑક્ટોબર) · સાઇબિરીયા અને સ્કેન્ડિનેવિયાના ઘાસના મેદાનો"
+   ],
+   "distance": [
+    "about 3,650 km (rough, straight line)",
+    "લગભગ 3,650 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – dives for aquatic plants, roots, seeds; also molluscs, crustaceans, insects, small fish.",
+    "સર્વભક્ષી – જળચર વનસ્પતિ, મૂળ, બીજ માટે ડૂબકી મારે છે; સાથે મૃદુકાય, કવચધારી જીવો, જીવજંતુ, નાની માછલી."
+   ],
+   "conservation": [
+    "Vulnerable (VU) – high risk of extinction in the wild",
+    "સંવેદનશીલ (VU) – જંગલમાં લુપ્ત થવાનું ઊંચું જોખમ"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 900,000–1,500,000",
+    "આશરે 9,00,000–15,00,000"
+   ],
+   "size": [
+    "Length 42–49 cm; wingspan 72–82 cm",
+    "લંબાઈ 42–49 સેમી; પાંખોનો ફેલાવો 72–82 સેમી"
+   ],
+   "weight": [
+    "467–1,240 g",
+    "467–1,240 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about May–Jul)",
+    "વસંત–ઉનાળો (આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Male courtship displays (soft whistle) from winter to spring",
+    "શિયાળાથી વસંત સુધી નર પક્ષીનું પ્રણય પ્રદર્શન (ધીમી સીટી)"
+   ],
+   "habitat": [
+    "Breeds on lakes with dense reed margins; winters on lakes and reservoirs",
+    "ગીચ બરુના કિનારાવાળાં સરોવરોમાં પ્રજનન કરે છે; શિયાળામાં સરોવરો અને જળાશયોમાં રહે છે"
+   ]
+  }
+ },
+ {
+  "n": 16,
+  "sci": "Aythya fuligula",
+  "fields": {
+   "name": [
+    "Tufted Duck",
+    "કલગીવાળી બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Tufted Duck is first seen at Nal Sarovar in November and is regular from November. It comes from Temperate and northern Eurasia. It is a common winter visitor.",
+    "કલગીવાળી બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ અને ઉત્તર યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,150 km to reach Nal Sarovar, leaving its home area around mid/end September-November.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય/અંત સપ્ટેમ્બરથી નવેમ્બર."
+   ],
+   "start": [
+    "mid/end September-November · Temperate and northern Eurasia",
+    "મધ્ય/અંત સપ્ટેમ્બરથી નવેમ્બર · સમશીતોષ્ણ અને ઉત્તર યુરેશિયા"
+   ],
+   "distance": [
+    "about 4,150 km (rough, straight line)",
+    "લગભગ 4,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – dives for molluscs, crustaceans, insects, plant material and seeds.",
+    "સર્વભક્ષી – મૃદુકાય જીવો, કવચધારી જીવો, જીવજંતુ, વનસ્પતિ અને બીજ માટે ડૂબકી મારે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000,000",
+    "આશરે 20,00,000"
+   ],
+   "size": [
+    "Length ~40–47 cm; wingspan ~67–73 cm",
+    "લંબાઈ ~40–47 સેમી; પાંખોનો ફેલાવો ~67–73 સેમી"
+   ],
+   "weight": [
+    "About 450–1,000 g",
+    "આશરે 450–1,000 ગ્રામ"
+   ],
+   "breeding": [
+    "Mid-May to end of July (northern Europe)",
+    "મધ્ય મેથી જુલાઈના અંત સુધી (ઉત્તર યુરોપ)"
+   ],
+   "mating": [
+    "Pairs form in winter and spring",
+    "શિયાળા અને વસંતમાં જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Marshes and lakes with plenty of vegetation",
+    "ભરપૂર વનસ્પતિવાળી ભેજવાળી જમીન અને સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 17,
+  "sci": "Aythya nyroca",
+  "fields": {
+   "name": [
+    "Ferruginous Duck",
+    "કાટરંગી બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Ferruginous Duck is first seen at Nal Sarovar in October and is regular from October. It comes from Eastern (Asian) part of its range. It is an uncommon winter visitor.",
+    "કાટરંગી બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના વિસ્તારનો પૂર્વ (એશિયાઈ) ભાગ. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,900 km to reach Nal Sarovar, leaving its home area around late September (to mid-November).",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,900 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બરના અંતમાં (મધ્ય નવેમ્બર સુધી)."
+   ],
+   "start": [
+    "late September (to mid-November) · Eastern (Asian) part of its range",
+    "સપ્ટેમ્બરના અંતમાં (મધ્ય નવેમ્બર સુધી) · તેના વિસ્તારનો પૂર્વ (એશિયાઈ) ભાગ"
+   ],
+   "distance": [
+    "about 2,900 km (rough, straight line)",
+    "લગભગ 2,900 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – aquatic plants and seeds, insects, molluscs, crustaceans, small fish.",
+    "સર્વભક્ષી – જળચર વનસ્પતિ અને બીજ, જીવજંતુ, મૃદુકાય જીવો, કવચધારી જીવો, નાની માછલી."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 100,000–250,000",
+    "આશરે 1,00,000–2,50,000"
+   ],
+   "size": [
+    "Length ~38–42 cm; wingspan ~63–67 cm",
+    "લંબાઈ ~38–42 સેમી; પાંખોનો ફેલાવો ~63–67 સેમી"
+   ],
+   "weight": [
+    "About 450–750 g",
+    "આશરે 450–750 ગ્રામ"
+   ],
+   "breeding": [
+    "Eggs from end of April/early May",
+    "એપ્રિલના અંતથી/મે મહિનાની શરૂઆતથી ઈંડાં મૂકે છે"
+   ],
+   "mating": [
+    "Pairs form from January onwards; male raises tail in courtship",
+    "જાન્યુઆરીથી જોડીઓ બને છે; પ્રણયમાં નર પોતાની પૂંછડી ઊંચી કરે છે"
+   ],
+   "habitat": [
+    "Shallow fresh water with rich submerged/floating plants and dense emergent edges; sometimes brackish pools",
+    "છીછરું મીઠું પાણી, જેમાં પાણીમાં ડૂબેલી/તરતી વનસ્પતિ ભરપૂર હોય અને કિનારે ઘટ્ટ ઊગતી વનસ્પતિ હોય; ક્યારેક ખારાશવાળાં તળાવો"
+   ]
+  }
+ },
+ {
+  "n": 18,
+  "sci": "Netta rufina",
+  "fields": {
+   "name": [
+    "Red-crested Pochard",
+    "લાલ કલગીવાળી પોચાર્ડ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Red-crested Pochard is first seen at Nal Sarovar in November and is regular from November. It comes from Black Sea to Central Asia and Mongolia. It is an uncommon / rare winter visitor.",
+    "લાલ કલગીવાળી પોચાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કાળા સમુદ્રથી મધ્ય એશિયા અને મંગોલિયા સુધી. તે ઓછું જોવા મળતું / દુર્લભ શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,900 km to reach Nal Sarovar, leaving its home area around September-November.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,900 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર–નવેમ્બર."
+   ],
+   "start": [
+    "September-November · Black Sea to Central Asia and Mongolia",
+    "સપ્ટેમ્બર–નવેમ્બર · કાળા સમુદ્રથી મધ્ય એશિયા અને મંગોલિયા સુધી"
+   ],
+   "distance": [
+    "about 2,900 km (rough, straight line)",
+    "લગભગ 2,900 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Mainly herbivore – aquatic plants (e.g. stoneworts), roots, seeds; some insects.",
+    "મુખ્યત્વે શાકાહારી – જળચર વનસ્પતિ (જેમ કે સ્ટોનવોર્ટ), મૂળ, બીજ; થોડાં જીવજંતુ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 200,000–400,000",
+    "આશરે 2,00,000–4,00,000"
+   ],
+   "size": [
+    "Length ~54–58 cm; wingspan ~85–90 cm",
+    "લંબાઈ ~54–58 સેમી; પાંખોનો ફેલાવો ~85–90 સેમી"
+   ],
+   "weight": [
+    "About 0.9–1.3 kg",
+    "આશરે 0.9–1.3 કિગ્રા"
+   ],
+   "breeding": [
+    "Spring–early summer (about Apr–Jun)",
+    "વસંત–ઉનાળાની શરૂઆત (આશરે એપ્રિલ–જૂન)"
+   ],
+   "mating": [
+    "Pairs form in winter quarters/spring",
+    "શિયાળાના રહેઠાણમાં/વસંતમાં જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Lowland marshes and lakes; steppe and semi-desert lakes",
+    "નીચાણવાળી ભેજવાળી જમીન અને સરોવરો; ઘાસના મેદાનો અને અર્ધ-રણના સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 19,
+  "sci": "Anas platyrhynchos",
+  "fields": {
+   "name": [
+    "Mallard",
+    "મલાર્ડ બતક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "December",
+    "ડિસેમ્બર"
+   ],
+   "about": [
+    "Mallard is first seen at Nal Sarovar in November and is regular from December. It comes from Northern parts of Eurasia. It is an uncommon winter visitor.",
+    "મલાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરેશિયાના ઉત્તરીય ભાગો. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,900 km to reach Nal Sarovar, leaving its home area around late August-November.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,900 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી નવેમ્બર."
+   ],
+   "start": [
+    "late August-November · Northern parts of Eurasia",
+    "ઑગસ્ટના અંતથી નવેમ્બર · યુરેશિયાના ઉત્તરીય ભાગો"
+   ],
+   "distance": [
+    "about 3,900 km (rough, straight line)",
+    "લગભગ 3,900 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – seeds, grain, aquatic plants, insects, worms, snails, crustaceans.",
+    "સર્વભક્ષી – બીજ, અનાજ, જળચર વનસ્પતિ, જીવજંતુ, કૃમિ, ગોકળગાય, કવચધારી જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing (slowly)",
+    "ઘટતી (ધીમે ધીમે)"
+   ],
+   "population": [
+    "17,000,000+ mature individuals (2025)",
+    "1,70,00,000+ પુખ્ત પક્ષીઓ (2025)"
+   ],
+   "size": [
+    "Length 50–65 cm; wingspan 81–98 cm",
+    "લંબાઈ 50–65 સેમી; પાંખોનો ફેલાવો 81–98 સેમી"
+   ],
+   "weight": [
+    "0.7–1.6 kg",
+    "0.7–1.6 કિગ્રા"
+   ],
+   "breeding": [
+    "Mainly spring (about Mar–Jun)",
+    "મુખ્યત્વે વસંત (આશરે માર્ચ–જૂન)"
+   ],
+   "mating": [
+    "Pairs form in autumn/winter; courtship from autumn onwards",
+    "પાનખર/શિયાળામાં જોડીઓ બને છે; પ્રણય પાનખરથી શરૂ થાય છે"
+   ],
+   "habitat": [
+    "Wetlands: ponds, lakes, marshes, rivers, urban waters",
+    "ભીની જમીનો: તળાવો, સરોવરો, કળણ, નદીઓ, શહેરી જળાશયો"
+   ]
+  }
+ },
+ {
+  "n": 20,
+  "sci": "Grus grus",
+  "fields": {
+   "name": [
+    "Common Crane",
+    "સામાન્ય કુંજ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Common Crane is first seen at Nal Sarovar in September and is regular from October. It comes from South-western Siberia (55-58 N). It is a common winter visitor.",
+    "સામાન્ય કુંજ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (55–58 ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels 14,873 km to reach Nal Sarovar, leaving its home area around Late Sept - mid Oct.",
+    "તે નળ સરોવર પહોંચવા 14,873 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બરના અંતથી મધ્ય ઑક્ટોબર."
+   ],
+   "start": [
+    "Late Sept - mid Oct · South-western Siberia (55-58 N)",
+    "સપ્ટેમ્બરના અંતથી મધ્ય ઑક્ટોબર · દક્ષિણ-પશ્ચિમ સાઇબિરીયા (55–58 ઉત્તર)"
+   ],
+   "distance": [
+    "14,873 km (measured)",
+    "14,873 કિમી (માપેલું)"
+   ],
+   "diet": [
+    "Omnivore – grain (maize, wheat), tubers, seeds, berries, insects, worms, small vertebrates.",
+    "સર્વભક્ષી – અનાજ (મકાઈ, ઘઉં), કંદ, બીજ, બેરી, જીવજંતુ, કૃમિ, નાનાં પૃષ્ઠવંશી પ્રાણીઓ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 500,000–700,000",
+    "આશરે 5,00,000–7,00,000"
+   ],
+   "size": [
+    "Length 100–130 cm; wingspan 180–240 cm",
+    "લંબાઈ 100–130 સેમી; પાંખોનો ફેલાવો 180–240 સેમી"
+   ],
+   "weight": [
+    "3–6.1 kg (nominate race avg 5.4 kg)",
+    "3–6.1 કિગ્રા (મુખ્ય ઉપજાતિ સરેરાશ 5.4 કિગ્રા)"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jun)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જૂન)"
+   ],
+   "mating": [
+    "Lifelong pairs; dancing displays in spring",
+    "આજીવન જોડી; વસંતમાં નૃત્ય પ્રદર્શન"
+   ],
+   "habitat": [
+    "Breeds in boggy forest clearings, marshes, wet meadows (even steppe near water); winters in wetlands and cropland",
+    "જંગલના કળણવાળા ખુલ્લા ભાગો, ભેજવાળી જમીન, ભીનાં ઘાસિયાં મેદાનો (પાણી પાસેના ઘાસના મેદાનમાં પણ) માં પ્રજનન કરે છે; શિયાળામાં ભીની જમીનો અને ખેતરોમાં રહે છે"
+   ]
+  }
+ },
+ {
+  "n": 21,
+  "sci": "Grus virgo",
+  "fields": {
+   "name": [
+    "Demoiselle Crane",
+    "કરકરા કુંજ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Demoiselle Crane is first seen at Nal Sarovar in September and is regular from November. It comes from Kazakhstan (GPS-tagged birds flew to India). It is a common winter visitor.",
+    "કરકરા કુંજ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels 7,757 km to reach Nal Sarovar, leaving its home area around August.",
+    "તે નળ સરોવર પહોંચવા 7,757 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ."
+   ],
+   "start": [
+    "August · Kazakhstan (GPS-tagged birds flew to India)",
+    "ઑગસ્ટ · કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં)"
+   ],
+   "distance": [
+    "7,757 km (measured)",
+    "7,757 કિમી (માપેલું)"
+   ],
+   "diet": [
+    "Omnivore – seeds, grain, shoots, insects, small reptiles and amphibians.",
+    "સર્વભક્ષી – બીજ, અનાજ, કૂંપળો, જીવજંતુ, નાનાં સરીસૃપ અને ઉભયજીવી પ્રાણીઓ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 200,000–250,000",
+    "આશરે 2,00,000–2,50,000"
+   ],
+   "size": [
+    "Length 85–100 cm; height 76 cm; wingspan 155–180 cm",
+    "લંબાઈ 85–100 સેમી; ઊંચાઈ 76 સેમી; પાંખોનો ફેલાવો 155–180 સેમી"
+   ],
+   "weight": [
+    "2–3 kg",
+    "2–3 કિગ્રા"
+   ],
+   "breeding": [
+    "Eggs laid April–May",
+    "એપ્રિલ–મેમાં ઈંડાં મૂકે છે"
+   ],
+   "mating": [
+    "Pairs for life; dance displays",
+    "આજીવન જોડી; નૃત્ય પ્રદર્શન"
+   ],
+   "habitat": [
+    "Open steppe and semi-desert with sparse vegetation, usually near water",
+    "ઓછી વનસ્પતિવાળાં ખુલ્લાં ઘાસના મેદાનો અને અર્ધ-રણ, સામાન્ય રીતે પાણી પાસે"
+   ]
+  }
+ },
+ {
+  "n": 22,
+  "sci": "Fulica atra",
+  "fields": {
+   "name": [
+    "Eurasian Coot",
+    "યુરેશિયન જળમુરઘી"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Eurasian Coot is recorded at Nal Sarovar in all months. It comes from colder parts of Asia. It is a common resident.",
+    "યુરેશિયન જળમુરઘી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: એશિયાના ઠંડા ભાગો. તે સામાન્ય સ્થાનિક પક્ષી છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "September-October · Colder parts of Asia",
+    "સપ્ટેમ્બર–ઑક્ટોબર · એશિયાના ઠંડા ભાગો"
+   ],
+   "distance": [
+    "about 3,300 km (rough, straight line)",
+    "લગભગ 3,300 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – mainly aquatic plants and algae; also invertebrates, small fish, eggs.",
+    "સર્વભક્ષી – મુખ્યત્વે જળચર વનસ્પતિ અને શેવાળ; સાથે અપૃષ્ઠવંશી જીવો, નાની માછલી, ઈંડાં."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 3,000,000–6,000,000",
+    "આશરે 30,00,000–60,00,000"
+   ],
+   "size": [
+    "Length 36–38 cm; wingspan 70–80 cm",
+    "લંબાઈ 36–38 સેમી; પાંખોનો ફેલાવો 70–80 સેમી"
+   ],
+   "weight": [
+    "Male ~890 g; female ~750 g",
+    "નર ~890 ગ્રામ; માદા ~750 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about Mar/Apr–Aug)",
+    "વસંત–ઉનાળો (આશરે માર્ચ/એપ્રિલ–ઑગસ્ટ)"
+   ],
+   "mating": [
+    "Territorial; pairs form in early spring",
+    "પોતાનો વિસ્તાર સાચવે છે; વસંતની શરૂઆતમાં જોડીઓ બને છે"
+   ],
+   "habitat": [
+    "Freshwater lakes, ponds, slow rivers with reeds; also urban parks",
+    "બરુવાળા મીઠા પાણીના સરોવરો, તળાવો અને ધીમી નદીઓ; શહેરી બગીચાઓમાં પણ"
+   ]
+  }
+ },
+ {
+  "n": 23,
+  "sci": "Zapornia pusilla",
+  "fields": {
+   "name": [
+    "Baillon's Crake",
+    "બેલોનની જળકૂકડી"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "December",
+    "ડિસેમ્બર"
+   ],
+   "about": [
+    "Baillon's Crake is first seen at Nal Sarovar in October and is regular from December. It comes from Eastern Europe across Asia. It is a common to uncommon winter visitor.",
+    "બેલોનની જળકૂકડી નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપથી આખા એશિયામાં. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,550 km to reach Nal Sarovar, leaving its home area around mid-August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,550 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑગસ્ટથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "mid-August-September · Eastern Europe across Asia",
+    "મધ્ય ઑગસ્ટથી સપ્ટેમ્બર · પૂર્વ યુરોપથી આખા એશિયામાં"
+   ],
+   "distance": [
+    "about 3,550 km (rough, straight line)",
+    "લગભગ 3,550 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – aquatic insects and larvae, snails, small crustaceans, seeds, plant shoots.",
+    "સર્વભક્ષી – જળચર જીવજંતુ અને તેની ઇયળો, ગોકળગાય, નાના કવચધારી જીવો, બીજ, વનસ્પતિની કૂંપળો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (uncertain)",
+    "સ્થિર (અનિશ્ચિત)"
+   ],
+   "population": [
+    "approx. 4,000–9,000 (Europe only, 2016)",
+    "આશરે 4,000–9,000 (ફક્ત યુરોપમાં, 2016)"
+   ],
+   "size": [
+    "Length ~15–19 cm",
+    "લંબાઈ ~15–19 સેમી"
+   ],
+   "weight": [
+    "About 20–60 g",
+    "આશરે 20–60 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about May–Jul in Eurasia)",
+    "વસંત–ઉનાળો (યુરેશિયામાં આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું (તપાસેલા સ્ત્રોતોમાં ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Sedge beds, swamps, reed-fringed marshes",
+    "સેજ ઘાસના પટ્ટા, કળણ, બરુથી ઘેરાયેલી ભેજવાળી જમીન"
+   ]
+  }
+ },
+ {
+  "n": 24,
+  "sci": "Vanellus leucurus",
+  "fields": {
+   "name": [
+    "White-tailed Lapwing",
+    "સફેદ પૂંછડીવાળી ટીટોડી"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "White-tailed Lapwing is first seen at Nal Sarovar in September and is regular from October. It comes from Russia. It is a common to uncommon winter visitor.",
+    "સફેદ પૂંછડીવાળી ટીટોડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,200 km to reach Nal Sarovar, leaving its home area around late July-August.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,200 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈના અંતથી ઑગસ્ટ."
+   ],
+   "start": [
+    "late July-August · Russia",
+    "જુલાઈના અંતથી ઑગસ્ટ · રશિયા"
+   ],
+   "distance": [
+    "about 3,200 km (rough, straight line)",
+    "લગભગ 3,200 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – beetles, flies, bugs and other invertebrates in shallow wet mud.",
+    "કીટભક્ષી – છીછરા ભીના કાદવમાં ભૃંગ, માખીઓ, અન્ય કીટકો અને અપૃષ્ઠવંશી જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (uncertain)",
+    "સ્થિર (અનિશ્ચિત)"
+   ],
+   "population": [
+    "approx. 10,000–90,000",
+    "આશરે 10,000–90,000"
+   ],
+   "size": [
+    "Length ~27–29 cm",
+    "લંબાઈ ~27–29 સેમી"
+   ],
+   "weight": [
+    "About 130–200 g",
+    "આશરે 130–200 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–early summer (about Apr–Jun)",
+    "વસંત–ઉનાળાની શરૂઆત (આશરે એપ્રિલ–જૂન)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું (તપાસેલા સ્ત્રોતોમાં ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Inland marshes, shallow pools, wet meadows; breeds semi-colonially",
+    "અંદરના ભાગની ભેજવાળી જમીન, છીછરાં ખાબોચિયાં, ભીનાં ઘાસિયાં મેદાનો; અર્ધ-સમૂહમાં પ્રજનન કરે છે"
+   ]
+  }
+ },
+ {
+  "n": 25,
+  "sci": "Charadrius hiaticula",
+  "fields": {
+   "name": [
+    "Common Ringed Plover",
+    "સામાન્ય રિંગ્ડ પ્લોવર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Common Ringed Plover is first seen at Nal Sarovar in November and is regular from November. It comes from Northern Eurasia. It is a rare to uncommon winter visitor.",
+    "સામાન્ય રિંગ્ડ પ્લોવર નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા. તે દુર્લભથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,050 km to reach Nal Sarovar, leaving its home area around mid-August-mid-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,050 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑગસ્ટથી મધ્ય સપ્ટેમ્બર."
+   ],
+   "start": [
+    "mid-August-mid-September · Northern Eurasia",
+    "મધ્ય ઑગસ્ટથી મધ્ય સપ્ટેમ્બર · ઉત્તર યુરેશિયા"
+   ],
+   "distance": [
+    "about 5,050 km (rough, straight line)",
+    "લગભગ 5,050 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore/invertebrate feeder – marine worms, insects, crustaceans, molluscs on shores.",
+    "કીટભક્ષી/અપૃષ્ઠવંશી જીવો ખાનાર – કિનારે દરિયાઈ કૃમિ, જીવજંતુ, કવચધારી જીવો, મૃદુકાય જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 500,000–1,000,000",
+    "આશરે 5,00,000–10,00,000"
+   ],
+   "size": [
+    "Length 17–19.5 cm; wingspan 35–41 cm",
+    "લંબાઈ 17–19.5 સેમી; પાંખોનો ફેલાવો 35–41 સેમી"
+   ],
+   "weight": [
+    "About 55–80 g",
+    "આશરે 55–80 ગ્રામ"
+   ],
+   "breeding": [
+    "Egg-laying generally begins in May (varies by region)",
+    "ઈંડાં મૂકવાની શરૂઆત સામાન્ય રીતે મેમાં થાય છે (પ્રદેશ પ્રમાણે બદલાય છે)"
+   ],
+   "mating": [
+    "Territorial; solitary nesters",
+    "પોતાનો વિસ્તાર સાચવે છે; એકલા માળો બાંધે છે"
+   ],
+   "habitat": [
+    "Beaches, shingle, flats, low coastal plains, sparse uplands",
+    "દરિયાકિનારા, કાંકરાવાળી જમીન, કાદવિયા સપાટ પટ્ટા, નીચાણવાળાં દરિયાકાંઠાનાં મેદાનો, છૂટીછવાઈ વનસ્પતિવાળા ઊંચાણના પ્રદેશો"
+   ]
+  }
+ },
+ {
+  "n": 26,
+  "sci": "Pluvialis fulva",
+  "fields": {
+   "name": [
+    "Pacific Golden Plover",
+    "પેસિફિક સોનેરી પ્લોવર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "September",
+    "સપ્ટેમ્બર"
+   ],
+   "about": [
+    "Pacific Golden Plover is first seen at Nal Sarovar in September and is regular from September. It comes from Siberia (and Alaska). It is an uncommon winter visitor.",
+    "પેસિફિક સોનેરી પ્લોવર નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા (અને અલાસ્કા). તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,950 km to reach Nal Sarovar, leaving its home area around August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,950 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–સપ્ટેમ્બર."
+   ],
+   "start": [
+    "August-September · Siberia (and Alaska)",
+    "ઑગસ્ટ–સપ્ટેમ્બર · સાઇબિરીયા (અને અલાસ્કા)"
+   ],
+   "distance": [
+    "about 5,950 km (rough, straight line)",
+    "લગભગ 5,950 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – insects, worms, crustaceans, molluscs, small berries and seeds.",
+    "સર્વભક્ષી – જીવજંતુ, કૃમિ, કવચધારી જીવો, મૃદુકાય જીવો, નાનાં બેરી અને બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 100,000–900,000",
+    "આશરે 1,00,000–9,00,000"
+   ],
+   "size": [
+    "Length ~25 cm; wingspan ~61 cm",
+    "લંબાઈ ~25 સેમી; પાંખોનો ફેલાવો ~61 સેમી"
+   ],
+   "weight": [
+    "135 g (lean) to ~200 g (before migration)",
+    "135 ગ્રામ (દુબળું) થી ~200 ગ્રામ (સ્થળાંતર પહેલાં)"
+   ],
+   "breeding": [
+    "May–July in Alaska and Siberia",
+    "અલાસ્કા અને સાઇબેરિયામાં મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship on Arctic breeding grounds after arrival",
+    "આર્કટિકના પ્રજનન વિસ્તારમાં આવ્યા પછી પ્રણય"
+   ],
+   "habitat": [
+    "Dry open tundra when breeding; mudflats, coastal grassland, fields in winter",
+    "પ્રજનન સમયે સૂકું ખુલ્લું ટુંડ્ર; શિયાળામાં કાદવિયા સપાટ પટ્ટા, દરિયાકાંઠાનાં ઘાસિયાં મેદાનો અને ખેતરો"
+   ]
+  }
+ },
+ {
+  "n": 27,
+  "sci": "Recurvirostra avosetta",
+  "fields": {
+   "name": [
+    "Pied Avocet",
+    "પાઇડ એવોસેટ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Pied Avocet is first seen at Nal Sarovar in August and is regular from November. It comes from Central Asia. It is a common winter visitor.",
+    "પાઇડ એવોસેટ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,050 km to reach Nal Sarovar, leaving its home area around August-October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,050 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–ઑક્ટોબર."
+   ],
+   "start": [
+    "August-October · Central Asia",
+    "ઑગસ્ટ–ઑક્ટોબર · મધ્ય એશિયા"
+   ],
+   "distance": [
+    "about 3,050 km (rough, straight line)",
+    "લગભગ 3,050 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – aquatic invertebrates (crustaceans, insects, worms) caught by sweeping upturned bill.",
+    "માંસાહારી – ઉપર વળેલી ચાંચ ફેરવીને પકડેલા જળચર અપૃષ્ઠવંશી જીવો (કવચધારી, જીવજંતુ, કૃમિ)."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 200,000–400,000",
+    "આશરે 2,00,000–4,00,000"
+   ],
+   "size": [
+    "Length 42–46 cm; wingspan 67–77 cm",
+    "લંબાઈ 42–46 સેમી; પાંખોનો ફેલાવો 67–77 સેમી"
+   ],
+   "weight": [
+    "267–382 g (avg 325 g)",
+    "267–382 ગ્રામ (સરેરાશ 325 ગ્રામ)"
+   ],
+   "breeding": [
+    "Spring (about Apr–Jun)",
+    "વસંત (આશરે એપ્રિલ–જૂન)"
+   ],
+   "mating": [
+    "Courtship and pair formation on arrival at colonies",
+    "વસાહતોમાં આવ્યા પછી પ્રણય અને જોડી બનવું"
+   ],
+   "habitat": [
+    "Coastal lagoons, marshes, mudflats, saline lakes",
+    "દરિયાકાંઠાના ખારા પાણીના સરોવરો, ભેજવાળી જમીન, કાદવિયા સપાટ પટ્ટા, ખારા સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 28,
+  "sci": "Gallinago gallinago",
+  "fields": {
+   "name": [
+    "Common Snipe",
+    "સામાન્ય સ્નાઇપ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Common Snipe is first seen at Nal Sarovar in September and is regular from October. It comes from Northern Asia. It is a common winter visitor.",
+    "સામાન્ય સ્નાઇપ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,350 km to reach Nal Sarovar, leaving its home area around July-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,350 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈ–સપ્ટેમ્બર."
+   ],
+   "start": [
+    "July-September · Northern Asia",
+    "જુલાઈ–સપ્ટેમ્બર · ઉત્તર એશિયા"
+   ],
+   "distance": [
+    "about 4,350 km (rough, straight line)",
+    "લગભગ 4,350 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – earthworms, insect larvae, crustaceans, some seeds; probes soft mud.",
+    "કીટભક્ષી – અળસિયાં, જીવજંતુની ઇયળો, કવચધારી જીવો, થોડાં બીજ; નરમ કાદવમાં ચાંચ ઉતારીને શોધે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000,000+",
+    "આશરે 20,00,000+"
+   ],
+   "size": [
+    "Length 25–27 cm; wingspan 44–47 cm",
+    "લંબાઈ 25–27 સેમી; પાંખોનો ફેલાવો 44–47 સેમી"
+   ],
+   "weight": [
+    "80–140 g (up to 180 g before migration)",
+    "80–140 ગ્રામ (180 ગ્રામ સ્થળાંતર પહેલાં સુધી)"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Aerial 'drumming' display by males",
+    "નર હવામાં 'ડ્રમિંગ' (ગડગડાટ) પ્રદર્શન કરે છે"
+   ],
+   "habitat": [
+    "Marshes, bogs, tundra, wet meadows",
+    "કળણ, પીટની ભીની જમીન, ટુંડ્ર, ભીનાં ઘાસિયાં મેદાનો"
+   ]
+  }
+ },
+ {
+  "n": 29,
+  "sci": "Actitis hypoleucos",
+  "fields": {
+   "name": [
+    "Common Sandpiper",
+    "સામાન્ય સેન્ડપાઇપર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "July",
+    "જુલાઈ"
+   ],
+   "about": [
+    "Common Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Temperate Europe and Asia. It is a common winter visitor.",
+    "સામાન્ય સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,950 km to reach Nal Sarovar, leaving its home area around mid-July (most August-September).",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,950 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય જુલાઈ (મોટા ભાગનાં ઑગસ્ટ–સપ્ટેમ્બર)."
+   ],
+   "start": [
+    "mid-July (most August-September) · Temperate Europe and Asia",
+    "મધ્ય જુલાઈ (મોટા ભાગનાં ઑગસ્ટ–સપ્ટેમ્બર) · સમશીતોષ્ણ યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 3,950 km (rough, straight line)",
+    "લગભગ 3,950 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – insects, small crustaceans, molluscs, worms at the water's edge.",
+    "કીટભક્ષી – પાણીના કિનારે જીવજંતુ, નાના કવચધારી જીવો, મૃદુકાય જીવો, કૃમિ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 1,000,000–3,000,000",
+    "આશરે 10,00,000–30,00,000"
+   ],
+   "size": [
+    "Length 18–20 cm; wingspan 32–35 cm",
+    "લંબાઈ 18–20 સેમી; પાંખોનો ફેલાવો 32–35 સેમી"
+   ],
+   "weight": [
+    "About 40–60 g",
+    "આશરે 40–60 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship displays on arrival at breeding sites",
+    "પ્રજનન સ્થળે આવ્યા પછી પ્રણય પ્રદર્શન"
+   ],
+   "habitat": [
+    "Rivers, streams, lake shores; coasts in winter",
+    "નદીઓ, ઝરણાં, સરોવરના કિનારા; શિયાળામાં દરિયાકિનારા"
+   ]
+  }
+ },
+ {
+  "n": 30,
+  "sci": "Calidris ferruginea",
+  "fields": {
+   "name": [
+    "Curlew Sandpiper",
+    "કર્લ્યુ સેન્ડપાઇપર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "July",
+    "જુલાઈ"
+   ],
+   "about": [
+    "Curlew Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Siberian Arctic. It is a common winter visitor.",
+    "કર્લ્યુ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયાનો આર્કટિક પ્રદેશ. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,950 km to reach Nal Sarovar, leaving its home area around August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,950 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–સપ્ટેમ્બર."
+   ],
+   "start": [
+    "August-September · Siberian Arctic",
+    "ઑગસ્ટ–સપ્ટેમ્બર · સાઇબિરીયાનો આર્કટિક પ્રદેશ"
+   ],
+   "distance": [
+    "about 5,950 km (rough, straight line)",
+    "લગભગ 5,950 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Invertebrate feeder – worms, molluscs, crustaceans, insect larvae; probes mudflats.",
+    "અપૃષ્ઠવંશી જીવો ખાનાર – કૃમિ, મૃદુકાય જીવો, કવચધારી જીવો, જીવજંતુની ઇયળો; કાદવિયા મેદાનમાં ચાંચ ઉતારીને શોધે છે."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing (30–49% in 15 years)",
+    "ઘટતી (15 વર્ષમાં 30–49%)"
+   ],
+   "population": [
+    "700,000–1,200,000 (420,000–960,000 mature)",
+    "7,00,000–12,00,000 (4,20,000–9,60,000 પુખ્ત)"
+   ],
+   "size": [
+    "Length 18–23 cm; wingspan 38–46 cm",
+    "લંબાઈ 18–23 સેમી; પાંખોનો ફેલાવો 38–46 સેમી"
+   ],
+   "weight": [
+    "44–117 g",
+    "44–117 ગ્રામ"
+   ],
+   "breeding": [
+    "June–August in the Siberian Arctic (eggs about end of June)",
+    "સાઇબેરિયન આર્કટિકમાં જૂન–ઑગસ્ટ (ઈંડાં આશરે જૂનના અંતમાં)"
+   ],
+   "mating": [
+    "Male builds a 'faux nest' on the ground to present to the female",
+    "નર જમીન પર 'ખોટો માળો' બનાવીને માદાને ભેટ આપે છે"
+   ],
+   "habitat": [
+    "Arctic bogs and coastal lowlands; tidal mudflats and saltpans in winter",
+    "આર્કટિકની ભીની પીટ જમીન અને દરિયાકાંઠાનાં નીચાણવાળાં મેદાનો; શિયાળામાં ભરતીના કાદવિયા પટ્ટા અને મીઠાના અગરો"
+   ]
+  }
+ },
+ {
+  "n": 31,
+  "sci": "Tringa glareola",
+  "fields": {
+   "name": [
+    "Wood Sandpiper",
+    "વુડ સેન્ડપાઇપર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Wood Sandpiper is first seen at Nal Sarovar in July and is regular from August. It comes from Subarctic Eurasia. It is a common winter visitor.",
+    "વુડ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,600 km to reach Nal Sarovar, leaving its home area around July.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,600 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈ."
+   ],
+   "start": [
+    "July · Subarctic Eurasia",
+    "જુલાઈ · ઉપ-આર્કટિક યુરેશિયા"
+   ],
+   "distance": [
+    "about 4,600 km (rough, straight line)",
+    "લગભગ 4,600 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – aquatic insects and larvae, worms, small crustaceans, snails.",
+    "કીટભક્ષી – જળચર જીવજંતુ અને ઇયળો, કૃમિ, નાના કવચધારી જીવો, ગોકળગાય."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 3,000,000+",
+    "આશરે 30,00,000+"
+   ],
+   "size": [
+    "Length ~19–21 cm; wingspan ~32–35 cm",
+    "લંબાઈ ~19–21 સેમી; પાંખોનો ફેલાવો ~32–35 સેમી"
+   ],
+   "weight": [
+    "About 50–70 g",
+    "આશરે 50–70 ગ્રામ"
+   ],
+   "breeding": [
+    "Late spring–summer (about May–Jul)",
+    "વસંતના અંતથી ઉનાળા સુધી (આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Boggy marshes, wet taiga/tundra; fresh wetlands and paddies in winter",
+    "પાણીથી ભરેલાં કળણવાળાં ભેજવાળાં સ્થળો, ભીનાં તાઈગા/ટુંડ્રા; શિયાળામાં મીઠા પાણીની ભીની જમીનો અને ડાંગરનાં ખેતરો"
+   ]
+  }
+ },
+ {
+  "n": 32,
+  "sci": "Tringa stagnatilis",
+  "fields": {
+   "name": [
+    "Marsh Sandpiper",
+    "માર્શ સેન્ડપાઇપર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "July",
+    "જુલાઈ"
+   ],
+   "about": [
+    "Marsh Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Palearctic (Europe to Asia). It is a common winter visitor.",
+    "માર્શ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પેલેઆર્કટિક (યુરોપથી એશિયા). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,400 km to reach Nal Sarovar, leaving its home area around mid-July (young first half August).",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,400 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય જુલાઈ (બચ્ચાં ઑગસ્ટના પહેલા અર્ધમાં)."
+   ],
+   "start": [
+    "mid-July (young first half August) · Palearctic (Europe to Asia)",
+    "મધ્ય જુલાઈ (બચ્ચાં ઑગસ્ટના પહેલા અર્ધમાં) · પેલેઆર્કટિક (યુરોપથી એશિયા)"
+   ],
+   "distance": [
+    "about 3,400 km (rough, straight line)",
+    "લગભગ 3,400 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – aquatic insects, crustaceans, worms, small molluscs, tadpoles, small fish.",
+    "માંસાહારી – જળચર જીવજંતુ, કવચધારી જીવો, કૃમિ, નાના મૃદુકાય જીવો, દેડકાંનાં બચ્ચાં, નાની માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (uncertain)",
+    "સ્થિર (અનિશ્ચિત)"
+   ],
+   "population": [
+    "approx. 100,000–900,000",
+    "આશરે 1,00,000–9,00,000"
+   ],
+   "size": [
+    "Length 22–26 cm; wingspan 55–59 cm",
+    "લંબાઈ 22–26 સેમી; પાંખોનો ફેલાવો 55–59 સેમી"
+   ],
+   "weight": [
+    "45–120 g",
+    "45–120 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Open grassy steppe and taiga wetlands",
+    "ખુલ્લાં ઘાસિયાં મેદાનો (સ્ટેપ) અને તાઈગાની ભીની જમીનો"
+   ]
+  }
+ },
+ {
+  "n": 33,
+  "sci": "Calidris minuta",
+  "fields": {
+   "name": [
+    "Little Stint",
+    "નાનો સ્ટિન્ટ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Little Stint is first seen at Nal Sarovar in July and is regular from August. It comes from Arctic Europe and Asia. It is a common winter visitor.",
+    "નાનો સ્ટિન્ટ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,600 km to reach Nal Sarovar, leaving its home area around early-mid July (passage late July-August).",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,600 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈની શરૂઆતથી મધ્ય (માર્ગી પસાર થવું જુલાઈના અંતથી ઑગસ્ટ)."
+   ],
+   "start": [
+    "early-mid July (passage late July-August) · Arctic Europe and Asia",
+    "જુલાઈની શરૂઆતથી મધ્ય (માર્ગી પસાર થવું જુલાઈના અંતથી ઑગસ્ટ) · આર્કટિક યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 5,600 km (rough, straight line)",
+    "લગભગ 5,600 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – small invertebrates (flies, beetles, crustaceans, worms) picked from mud.",
+    "કીટભક્ષી – કાદવમાંથી વીણેલા નાના અપૃષ્ઠવંશી જીવો (માખીઓ, ભૃંગ, કવચધારી જીવો, કૃમિ)."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 1,000,000+",
+    "આશરે 10,00,000+"
+   ],
+   "size": [
+    "Length ~12–14 cm; wingspan ~28–31 cm",
+    "લંબાઈ ~12–14 સેમી; પાંખોનો ફેલાવો ~28–31 સેમી"
+   ],
+   "weight": [
+    "About 20–40 g",
+    "આશરે 20–40 ગ્રામ"
+   ],
+   "breeding": [
+    "June–July in the Arctic",
+    "આર્કટિકમાં જૂન–જુલાઈ"
+   ],
+   "mating": [
+    "Polygamous; males and females may incubate separate clutches",
+    "એક કરતાં વધુ સાથી સાથે જોડી બનાવે છે; નર અને માદા અલગ અલગ ઈંડાંના સમૂહને સેવી શકે છે"
+   ],
+   "habitat": [
+    "Grassy Arctic tundra, low-lying areas near wetlands",
+    "ઘાસવાળું આર્કટિક ટુંડ્રા, ભેજવાળી જમીનોની નજીકના નીચાણવાળા વિસ્તારો"
+   ]
+  }
+ },
+ {
+  "n": 34,
+  "sci": "Calidris temminckii",
+  "fields": {
+   "name": [
+    "Temminck's Stint",
+    "ટેમિન્કનો સ્ટિન્ટ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Temminck's Stint is first seen at Nal Sarovar in August and is regular from October. It comes from Arctic northern Europe and Asia. It is a common winter visitor.",
+    "ટેમિન્કનો સ્ટિન્ટ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક ઉત્તર યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,100 km to reach Nal Sarovar, leaving its home area around mid-July-August.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,100 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય જુલાઈથી ઑગસ્ટ."
+   ],
+   "start": [
+    "mid-July-August · Arctic northern Europe and Asia",
+    "મધ્ય જુલાઈથી ઑગસ્ટ · આર્કટિક ઉત્તર યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 5,100 km (rough, straight line)",
+    "લગભગ 5,100 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – flies, beetles, midge larvae, other small aquatic invertebrates; some seeds.",
+    "કીટભક્ષી – માખીઓ, ભૃંગ, મચ્છર જેવા કીટકોની ઇયળો, અન્ય નાના જળચર અપૃષ્ઠવંશી જીવો; થોડાં બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 100,000–900,000",
+    "આશરે 1,00,000–9,00,000"
+   ],
+   "size": [
+    "Length 13.5–15 cm",
+    "લંબાઈ 13.5–15 સેમી"
+   ],
+   "weight": [
+    "About 20–30 g",
+    "આશરે 20–30 ગ્રામ"
+   ],
+   "breeding": [
+    "About late May/June–July",
+    "આશરે મેના અંત/જૂનથી જુલાઈ"
+   ],
+   "mating": [
+    "Males hold small territories and mate with a female, then another (successive polygamy)",
+    "નર નાના વિસ્તાર પર કબજો રાખે છે અને એક માદા સાથે સંવનન કરે છે, પછી બીજી સાથે (ક્રમિક બહુપત્નીત્વ)"
+   ],
+   "habitat": [
+    "Bogs and marshes in Arctic/taiga",
+    "આર્કટિક/તાઈગાનાં કળણ અને ભેજવાળાં સ્થળો"
+   ]
+  }
+ },
+ {
+  "n": 35,
+  "sci": "Calidris alpina",
+  "fields": {
+   "name": [
+    "Dunlin",
+    "ડનલિન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Dunlin is first seen at Nal Sarovar in August and is regular from August. It comes from Far northern Europe and Asia. It is a common winter visitor.",
+    "ડનલિન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દૂર ઉત્તરનું યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,500 km to reach Nal Sarovar, leaving its home area around August-September (adults July).",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,500 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–સપ્ટેમ્બર (પુખ્ત પક્ષીઓ જુલાઈથી)."
+   ],
+   "start": [
+    "August-September (adults from July) · Far northern Europe and Asia",
+    "ઑગસ્ટ–સપ્ટેમ્બર (પુખ્ત પક્ષીઓ જુલાઈથી) · દૂર ઉત્તરનું યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 5,500 km (rough, straight line)",
+    "લગભગ 5,500 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Invertebrate feeder – worms, molluscs, crustaceans, insect larvae from mudflats.",
+    "અપૃષ્ઠવંશી જીવો ખાનાર – કાદવિયા મેદાનમાંથી કૃમિ, મૃદુકાય જીવો, કવચધારી જીવો, જીવજંતુની ઇયળો."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000,000–4,000,000",
+    "આશરે 20,00,000–40,00,000"
+   ],
+   "size": [
+    "Length 16–21 cm; wingspan 32–43 cm",
+    "લંબાઈ 16–21 સેમી; પાંખોનો ફેલાવો 32–43 સેમી"
+   ],
+   "weight": [
+    "34–77 g",
+    "34–77 ગ્રામ"
+   ],
+   "breeding": [
+    "Late spring–summer (about May–Jul) in Arctic/subarctic",
+    "આર્કટિક/ઉપ-આર્કટિકમાં વસંતના અંતથી ઉનાળા સુધી (આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Arctic/subarctic tundra, wet meadows, moorland; estuaries and mudflats in winter",
+    "આર્કટિક/ઉપ-આર્કટિક ટુંડ્રા, ભીનાં ઘાસિયાં મેદાનો, ઉજ્જડ ઘાસિયાં પઠારો; શિયાળામાં નદીમુખ અને કાદવવાળા કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 36,
+  "sci": "Calidris pugnax",
+  "fields": {
+   "name": [
+    "Ruff",
+    "રફ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Ruff is first seen at Nal Sarovar in July and is regular from August. It comes from colder northern Eurasia. It is a very common winter visitor.",
+    "રફ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયાના ઠંડા ભાગો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,050 km to reach Nal Sarovar, leaving its home area around June-July.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,050 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જૂન–જુલાઈ."
+   ],
+   "start": [
+    "June-July · Colder northern Eurasia",
+    "જૂન–જુલાઈ · ઉત્તર યુરેશિયાના ઠંડા ભાગો"
+   ],
+   "distance": [
+    "about 5,050 km (rough, straight line)",
+    "લગભગ 5,050 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – insects, larvae, worms, crustaceans, molluscs; seeds and rice grain in winter.",
+    "સર્વભક્ષી – જીવજંતુ, ઇયળો, કૃમિ, કવચધારી જીવો, મૃદુકાય જીવો; શિયાળામાં બીજ અને ડાંગરના દાણા."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 1,000,000–2,000,000",
+    "આશરે 10,00,000–20,00,000"
+   ],
+   "size": [
+    "Male 29–32 cm; female 22–26 cm; wingspan 54–60 / 46–49 cm",
+    "નર 29–32 સેમી; માદા 22–26 સેમી; પાંખોનો ફેલાવો 54–60 / 46–49 સેમી"
+   ],
+   "weight": [
+    "Male 130–254 g; female 70–170 g",
+    "નર 130–254 ગ્રામ; માદા 70–170 ગ્રામ"
+   ],
+   "breeding": [
+    "May–June (display plumage in the May–June season)",
+    "મે–જૂન (મે–જૂનની ઋતુમાં શણગારેલાં પ્રદર્શન-પીંછાં)"
+   ],
+   "mating": [
+    "Lek mating: males display on leks; female raises the young alone",
+    "લેક પદ્ધતિથી સંવનન: નર લેક (સંવનન-મેદાન) પર પ્રદર્શન કરે છે; માદા એકલી બચ્ચાંનો ઉછેર કરે છે"
+   ],
+   "habitat": [
+    "Marshes and wet meadows",
+    "ભેજવાળાં સ્થળો અને ભીનાં ઘાસિયાં મેદાનો"
+   ]
+  }
+ },
+ {
+  "n": 37,
+  "sci": "Tringa erythropus",
+  "fields": {
+   "name": [
+    "Spotted Redshank",
+    "ટપકાંવાળો રેડશેંક"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "No clear winter arrival",
+    "શિયાળામાં આગમન સ્પષ્ટ નથી"
+   ],
+   "about": [
+    "Spotted Redshank has no clear winter arrival at Nal Sarovar. It comes from Arctic Palearctic (Lapland to Chukotka). It is a common winter visitor.",
+    "ટપકાંવાળો રેડશેંક માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: આર્કટિક પેલેઆર્કટિક (લેપલેન્ડથી ચુકોટકા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "late June-July · Arctic Palearctic (Lapland to Chukotka)",
+    "જૂનના અંતથી જુલાઈ · આર્કટિક પેલેઆર્કટિક (લેપલેન્ડથી ચુકોટકા સુધી)"
+   ],
+   "distance": [
+    "about 5,050 km (rough, straight line)",
+    "લગભગ 5,050 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – aquatic insects, crustaceans, small fish and tadpoles; wades and swims.",
+    "માંસાહારી – જળચર જીવજંતુ, કવચધારી જીવો, નાની માછલી અને દેડકાંનાં બચ્ચાં; પાણીમાં ચાલે અને તરે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 100,000–500,000",
+    "આશરે 1,00,000–5,00,000"
+   ],
+   "size": [
+    "Length 29–31 cm; wingspan 61–67 cm",
+    "લંબાઈ 29–31 સેમી; પાંખોનો ફેલાવો 61–67 સેમી"
+   ],
+   "weight": [
+    "121–205 g",
+    "121–205 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship on Arctic breeding grounds",
+    "આર્કટિકનાં પ્રજનન-ક્ષેત્રોમાં પ્રેમલીલા"
+   ],
+   "habitat": [
+    "Open boggy taiga/tundra; wetlands and coasts in winter",
+    "ખુલ્લાં કળણવાળાં તાઈગા/ટુંડ્રા; શિયાળામાં ભેજવાળી જમીનો અને દરિયાકિનારા"
+   ]
+  }
+ },
+ {
+  "n": 38,
+  "sci": "Tringa nebularia",
+  "fields": {
+   "name": [
+    "Common Greenshank",
+    "સામાન્ય ગ્રીનશેંક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Common Greenshank is first seen at Nal Sarovar in August and is regular from August. It comes from Subarctic Europe and Asia. It is a common winter visitor.",
+    "સામાન્ય ગ્રીનશેંક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,350 km to reach Nal Sarovar, leaving its home area around July.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,350 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈ."
+   ],
+   "start": [
+    "July · Subarctic Europe and Asia",
+    "જુલાઈ · ઉપ-આર્કટિક યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 4,350 km (rough, straight line)",
+    "લગભગ 4,350 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – small fish, crustaceans, insects, worms, molluscs, tadpoles.",
+    "માંસાહારી – નાની માછલી, કવચધારી જીવો, જીવજંતુ, કૃમિ, મૃદુકાય જીવો, દેડકાંનાં બચ્ચાં."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 200,000–500,000",
+    "આશરે 2,00,000–5,00,000"
+   ],
+   "size": [
+    "Length ~30–35 cm; wingspan ~55–65 cm",
+    "લંબાઈ ~30–35 સેમી; પાંખોનો ફેલાવો ~55–65 સેમી"
+   ],
+   "weight": [
+    "About 140–270 g",
+    "આશરે 140–270 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Subarctic bogs and moors; dry ground near marshy areas",
+    "ઉપ-આર્કટિક કળણ અને ઉજ્જડ મેદાનો; ભેજવાળા વિસ્તારોની નજીકની સૂકી જમીન"
+   ]
+  }
+ },
+ {
+  "n": 39,
+  "sci": "Tringa totanus",
+  "fields": {
+   "name": [
+    "Common Redshank",
+    "સામાન્ય રેડશેંક"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Common Redshank is first seen at Nal Sarovar in August and is regular from November. It comes from Qinghai-Tibet Plateau (tracked birds). It is a common winter visitor.",
+    "સામાન્ય રેડશેંક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કિંઘાઈ-તિબેટ ઉચ્ચપ્રદેશ (ટ્રેક કરાયેલાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,300 km to reach Nal Sarovar, leaving its home area around August (range July - early September).",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,300 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ (જુલાઈથી સપ્ટેમ્બરની શરૂઆત સુધી)."
+   ],
+   "start": [
+    "August (range July - early September) · Qinghai-Tibet Plateau (tracked birds)",
+    "ઑગસ્ટ (જુલાઈથી સપ્ટેમ્બરની શરૂઆત સુધી) · કિંઘાઈ-તિબેટ ઉચ્ચપ્રદેશ (ટ્રેક કરાયેલાં પક્ષીઓ)"
+   ],
+   "distance": [
+    "about 2,300 km (rough, straight line)",
+    "લગભગ 2,300 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Invertebrate feeder – worms, crustaceans, molluscs, insects; probes mud.",
+    "અપૃષ્ઠવંશી જીવો ખાનાર – કૃમિ, કવચધારી જીવો, મૃદુકાય જીવો, જીવજંતુ; કાદવમાં ચાંચ ઉતારીને શોધે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 500,000–1,500,000",
+    "આશરે 5,00,000–15,00,000"
+   ],
+   "size": [
+    "Length ~27–29 cm; wingspan ~59–66 cm",
+    "લંબાઈ ~27–29 સેમી; પાંખોનો ફેલાવો ~59–66 સેમી"
+   ],
+   "weight": [
+    "About 85–155 g",
+    "આશરે 85–155 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Damp meadows to saltmarsh; mudflats in winter",
+    "ભેજવાળાં ઘાસિયાં મેદાનોથી લઈને ખારી ભેજવાળી જમીન સુધી; શિયાળામાં કાદવવાળા કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 40,
+  "sci": "Limosa limosa",
+  "fields": {
+   "name": [
+    "Black-tailed Godwit",
+    "કાળી પૂંછડીવાળો ગોડવિટ"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Black-tailed Godwit is recorded at Nal Sarovar in all months. It comes from South-western Siberia (one tagged bird). It is a common winter visitor.",
+    "કાળી પૂંછડીવાળો ગોડવિટ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "July · South-western Siberia (one tagged bird)",
+    "જુલાઈ · દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી)"
+   ],
+   "distance": [
+    "4,200 km (measured)",
+    "4,200 કિમી (માપેલું)"
+   ],
+   "diet": [
+    "Insectivore/invertebrate feeder – insect larvae, worms, molluscs; seeds and rice grain in winter.",
+    "કીટભક્ષી/અપૃષ્ઠવંશી જીવો ખાનાર – જીવજંતુની ઇયળો, કૃમિ, મૃદુકાય જીવો; શિયાળામાં બીજ અને ડાંગરના દાણા."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing (~25% in 3 generations)",
+    "ઘટતી (3 પેઢીમાં ~25%)"
+   ],
+   "population": [
+    "450,000–585,000 mature (2025); approx. 634,000–805,000 total",
+    "4,50,000–5,85,000 પુખ્ત (2025); આશરે 6,34,000–8,05,000 કુલ"
+   ],
+   "size": [
+    "Length ~40–44 cm; wingspan ~70–82 cm",
+    "લંબાઈ ~40–44 સેમી; પાંખોનો ફેલાવો ~70–82 સેમી"
+   ],
+   "weight": [
+    "Male ~280 g; female ~340 g",
+    "નર ~280 ગ્રામ; માદા ~340 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (eggs from about late April)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલના અંતથી ઈંડાં મૂકે છે)"
+   ],
+   "mating": [
+    "Courtship territory display flights; scrapes made away from it",
+    "પ્રેમલીલા માટે પોતાના વિસ્તારમાં પ્રદર્શન-ઉડાન; માળાનો ખાડો તેનાથી દૂર બનાવે છે"
+   ],
+   "habitat": [
+    "Wet meadows, grassland, marshes; estuaries and mudflats after breeding",
+    "ભીનાં ઘાસિયાં મેદાનો, ઘાસની જમીન, ભેજવાળાં સ્થળો; પ્રજનન પછી નદીમુખ અને કાદવવાળા કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 41,
+  "sci": "Numenius arquata",
+  "fields": {
+   "name": [
+    "Eurasian Curlew",
+    "યુરેશિયન કર્લ્યુ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Eurasian Curlew is first seen at Nal Sarovar in July and is regular from August. It comes from West and central Siberia, Kazakhstan. It is a common winter visitor.",
+    "યુરેશિયન કર્લ્યુ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પશ્ચિમ અને મધ્ય સાઇબિરીયા, કઝાખસ્તાન. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,850 km to reach Nal Sarovar, leaving its home area around July-August.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,850 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈ–ઑગસ્ટ."
+   ],
+   "start": [
+    "July-August · West and central Siberia, Kazakhstan",
+    "જુલાઈ–ઑગસ્ટ · પશ્ચિમ અને મધ્ય સાઇબિરીયા, કઝાખસ્તાન"
+   ],
+   "distance": [
+    "about 3,850 km (rough, straight line)",
+    "લગભગ 3,850 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – worms, crabs, shrimps, molluscs, insects; sometimes berries.",
+    "માંસાહારી – કૃમિ, કરચલા, ઝીંગા, મૃદુકાય જીવો, જીવજંતુ; ક્યારેક બેરી."
+   ],
+   "conservation": [
+    "Near Threatened (NT) – close to qualifying as threatened",
+    "જોખમની નજીક (NT) – જોખમગ્રસ્ત ગણાવાની નજીક"
+   ],
+   "trend": [
+    "Decreasing (rapid)",
+    "ઘટતી (ઝડપથી)"
+   ],
+   "population": [
+    "approx. 900,000–1,500,000",
+    "આશરે 9,00,000–15,00,000"
+   ],
+   "size": [
+    "Length 50–60 cm; wingspan 89–106 cm",
+    "લંબાઈ 50–60 સેમી; પાંખોનો ફેલાવો 89–106 સેમી"
+   ],
+   "weight": [
+    "410–1,360 g",
+    "410–1,360 ગ્રામ"
+   ],
+   "breeding": [
+    "Eggs laid in April or May",
+    "ઈંડાં એપ્રિલ અથવા મે મહિનામાં મૂકે છે"
+   ],
+   "mating": [
+    "Courtship song-flights in spring",
+    "વસંતમાં પ્રેમલીલા માટે ગાતાં ગાતાં ઉડાન"
+   ],
+   "habitat": [
+    "Moorland, meadows, marshes; coasts and mudflats in winter",
+    "ઉજ્જડ મેદાનો, ઘાસિયાં મેદાનો, ભેજવાળાં સ્થળો; શિયાળામાં દરિયાકિનારા અને કાદવવાળા કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 42,
+  "sci": "Arenaria interpres",
+  "fields": {
+   "name": [
+    "Ruddy Turnstone",
+    "રડી ટર્નસ્ટોન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Ruddy Turnstone is first seen at Nal Sarovar in August and is regular from August. It comes from Northern Eurasia (to NE Siberia). It is a common winter visitor.",
+    "રડી ટર્નસ્ટોન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા (ઈશાન સાઇબિરીયા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,950 km to reach Nal Sarovar, leaving its home area around late July-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,950 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈના અંતથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "late July-September · Northern Eurasia (to NE Siberia)",
+    "જુલાઈના અંતથી સપ્ટેમ્બર · ઉત્તર યુરેશિયા (ઈશાન સાઇબિરીયા સુધી)"
+   ],
+   "distance": [
+    "about 5,950 km (rough, straight line)",
+    "લગભગ 5,950 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – turns over stones/seaweed for crustaceans, molluscs, insects; eggs, carrion.",
+    "સર્વભક્ષી – કવચધારી જીવો, મૃદુકાય જીવો, જીવજંતુ માટે પથ્થર/દરિયાઈ શેવાળ ઉથલાવે છે; ઈંડાં, મરેલા પ્રાણીઓનું માંસ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 450,000",
+    "આશરે 4,50,000"
+   ],
+   "size": [
+    "Length 22–24 cm; wingspan ~50–57 cm",
+    "લંબાઈ 22–24 સેમી; પાંખોનો ફેલાવો ~50–57 સેમી"
+   ],
+   "weight": [
+    "About 85–150 g",
+    "આશરે 85–150 ગ્રામ"
+   ],
+   "breeding": [
+    "Late May–July in the Arctic",
+    "આર્કટિકમાં મેના અંતથી જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Rocky and tundra coasts when breeding; rocky and sandy shores in winter worldwide",
+    "પ્રજનન સમયે ખડકાળ અને ટુંડ્રાના દરિયાકિનારા; શિયાળામાં વિશ્વભરના ખડકાળ અને રેતાળ કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 43,
+  "sci": "Chroicocephalus ridibundus",
+  "fields": {
+   "name": [
+    "Black-headed Gull",
+    "કાળા માથાવાળો ગલ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Black-headed Gull is first seen at Nal Sarovar in October and is regular from October. It comes from Europe and Asia (Palearctic). It is a common winter visitor.",
+    "કાળા માથાવાળો ગલ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (પેલેઆર્કટિક). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,850 km to reach Nal Sarovar, leaving its home area around August (northern birds Sep-Oct).",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,850 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ (ઉત્તરનાં પક્ષીઓ સપ્ટેમ્બર–ઑક્ટોબર)."
+   ],
+   "start": [
+    "August (northern birds Sep-Oct) · Europe and Asia (Palearctic)",
+    "ઑગસ્ટ (ઉત્તરનાં પક્ષીઓ સપ્ટેમ્બર–ઑક્ટોબર) · યુરોપ અને એશિયા (પેલેઆર્કટિક)"
+   ],
+   "distance": [
+    "about 3,850 km (rough, straight line)",
+    "લગભગ 3,850 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore/scavenger – insects, earthworms, small fish, crustaceans; scraps and grain.",
+    "સર્વભક્ષી/મડદાખોર – જીવજંતુ, અળસિયાં, નાની માછલી, કવચધારી જીવો; વધેલું ખાવાનું અને અનાજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "2,000,000–3,000,000 breeding pairs",
+    "20,00,000–30,00,000 પ્રજનન જોડી"
+   ],
+   "size": [
+    "Length 34–39 cm; wingspan 100–110 cm",
+    "લંબાઈ 34–39 સેમી; પાંખોનો ફેલાવો 100–110 સેમી"
+   ],
+   "weight": [
+    "166–400 g",
+    "166–400 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship at colonies; monogamous pairs",
+    "વસાહતોમાં પ્રેમલીલા; એક જ સાથી સાથે રહેતી જોડીઓ"
+   ],
+   "habitat": [
+    "Reed beds, marshes, lake islands; coasts, estuaries, fields, towns in winter",
+    "બરુનાં ઝુંડ, ભેજવાળાં સ્થળો, સરોવરના ટાપુઓ; શિયાળામાં દરિયાકિનારા, નદીમુખ, ખેતરો, શહેરો"
+   ]
+  }
+ },
+ {
+  "n": 44,
+  "sci": "Chroicocephalus brunnicephalus",
+  "fields": {
+   "name": [
+    "Brown-headed Gull",
+    "ભૂરા માથાવાળો ગલ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Brown-headed Gull is first seen at Nal Sarovar in October and is regular from November. It comes from Tibetan Plateau (tagged birds). It is a common winter visitor.",
+    "ભૂરા માથાવાળો ગલ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels 3,000 km to reach Nal Sarovar, leaving its home area around October.",
+    "તે નળ સરોવર પહોંચવા 3,000 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑક્ટોબર."
+   ],
+   "start": [
+    "October · Tibetan Plateau (tagged birds)",
+    "ઑક્ટોબર · તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ)"
+   ],
+   "distance": [
+    "3,000 km (measured)",
+    "3,000 કિમી (માપેલું)"
+   ],
+   "diet": [
+    "Omnivore – fish, insects, crustaceans, molluscs; scraps and carrion.",
+    "સર્વભક્ષી – માછલી, જીવજંતુ, કવચધારી જીવો, મૃદુકાય જીવો; વધેલું ખાવાનું અને મરેલા પ્રાણીઓનું માંસ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (uncertain)",
+    "સ્થિર (અનિશ્ચિત)"
+   ],
+   "population": [
+    "approx. 100,000+",
+    "આશરે 1,00,000+"
+   ],
+   "size": [
+    "Length ~41–46 cm",
+    "લંબાઈ ~41–46 સેમી"
+   ],
+   "weight": [
+    "About 500–700 g",
+    "આશરે 500–700 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July (high plateaus of Central Asia)",
+    "આશરે મે–જુલાઈ (મધ્ય એશિયાનાં ઊંચાં પઠારો)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "High-plateau lakes of Central Asia; coasts and large inland lakes in winter",
+    "મધ્ય એશિયાનાં ઊંચાં પઠારોનાં સરોવરો; શિયાળામાં દરિયાકિનારા અને મોટાં અંદરનાં સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 45,
+  "sci": "Larus fuscus",
+  "fields": {
+   "name": [
+    "Lesser Black-backed Gull",
+    "નાનો કાળી પીઠવાળો ગલ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Lesser Black-backed Gull is first seen at Nal Sarovar in November and is regular from November. It comes from Northern Russia tundra. It is a common winter visitor.",
+    "નાનો કાળી પીઠવાળો ગલ નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર રશિયાનું ટુન્ડ્રા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 5,250 km to reach Nal Sarovar, leaving its home area around September, peak October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 5,250 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: સપ્ટેમ્બર, ટોચ ઑક્ટોબરમાં."
+   ],
+   "start": [
+    "September, peak October · Northern Russia tundra",
+    "સપ્ટેમ્બર, ટોચ ઑક્ટોબરમાં · ઉત્તર રશિયાનું ટુન્ડ્રા"
+   ],
+   "distance": [
+    "about 5,250 km (rough, straight line)",
+    "લગભગ 5,250 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore/scavenger – fish, crustaceans, molluscs, insects, eggs, chicks, refuse.",
+    "સર્વભક્ષી/મડદાખોર – માછલી, કવચધારી જીવો, મૃદુકાય જીવો, જીવજંતુ, ઈંડાં, બચ્ચાં, કચરો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 1,000,000",
+    "આશરે 10,00,000"
+   ],
+   "size": [
+    "Length 51–64 cm; wingspan 124–150 cm",
+    "લંબાઈ 51–64 સેમી; પાંખોનો ફેલાવો 124–150 સેમી"
+   ],
+   "weight": [
+    "452–1,100 g (male avg 824 g; female 708 g)",
+    "452–1,100 ગ્રામ (નર સરેરાશ 824 ગ્રામ; માદા 708 ગ્રામ)"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship at colonies",
+    "વસાહતોમાં પ્રેમલીલા"
+   ],
+   "habitat": [
+    "Coasts, islands, lakes; increasingly urban rooftops",
+    "દરિયાકિનારા, ટાપુઓ, સરોવરો; હવે વધુને વધુ શહેરોનાં છાપરાં પર પણ"
+   ]
+  }
+ },
+ {
+  "n": 46,
+  "sci": "Chlidonias leucopterus",
+  "fields": {
+   "name": [
+    "White-winged Tern",
+    "સફેદ પાંખવાળી ટર્ન"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "No clear winter arrival",
+    "શિયાળામાં આગમન સ્પષ્ટ નથી"
+   ],
+   "about": [
+    "White-winged Tern has no clear winter arrival at Nal Sarovar. It comes from SE Europe to Central Asia. It is an uncommon passage migrant / winter visitor.",
+    "સફેદ પાંખવાળી ટર્ન માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા. તે ઓછું જોવા મળતું માર્ગી સ્થળાંતરી / શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "August · SE Europe to Central Asia",
+    "ઑગસ્ટ · દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા"
+   ],
+   "distance": [
+    "about 3,350 km (rough, straight line)",
+    "લગભગ 3,350 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – flying insects taken over water; also tadpoles and small fish.",
+    "કીટભક્ષી – પાણી ઉપર ઊડતા જીવજંતુ; સાથે દેડકાંનાં બચ્ચાં અને નાની માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable (uncertain)",
+    "સ્થિર (અનિશ્ચિત)"
+   ],
+   "population": [
+    "approx. 1,000,000+",
+    "આશરે 10,00,000+"
+   ],
+   "size": [
+    "Length ~20–23 cm; wingspan ~63–67 cm",
+    "લંબાઈ ~20–23 સેમી; પાંખોનો ફેલાવો ~63–67 સેમી"
+   ],
+   "weight": [
+    "About 45–80 g",
+    "આશરે 45–80 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Freshwater marshes from SE Europe to Central Asia and Russian Far East",
+    "દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા અને રશિયાના દૂર પૂર્વ સુધીની મીઠા પાણીની ભેજવાળી જમીનો"
+   ]
+  }
+ },
+ {
+  "n": 47,
+  "sci": "Gelochelidon nilotica",
+  "fields": {
+   "name": [
+    "Gull-billed Tern",
+    "ગલ-ચાંચવાળી ટર્ન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Gull-billed Tern is first seen at Nal Sarovar in August and is regular from August. It comes from Southern Europe and temperate Asia. It is a common winter visitor.",
+    "ગલ-ચાંચવાળી ટર્ન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ યુરોપ અને સમશીતોષ્ણ એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,900 km to reach Nal Sarovar, leaving its home area around August.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,900 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ."
+   ],
+   "start": [
+    "August · Southern Europe and temperate Asia",
+    "ઑગસ્ટ · દક્ષિણ યુરોપ અને સમશીતોષ્ણ એશિયા"
+   ],
+   "distance": [
+    "about 2,900 km (rough, straight line)",
+    "લગભગ 2,900 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – insects (caught in air), lizards, frogs, crabs, small fish, rodents; rarely dives.",
+    "માંસાહારી – જીવજંતુ (હવામાં પકડેલાં), ગરોળી, દેડકા, કરચલા, નાની માછલી, ઉંદર; ભાગ્યે જ ડૂબકી મારે છે."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 100,000+",
+    "આશરે 1,00,000+"
+   ],
+   "size": [
+    "Length 33–42 cm; wingspan 76–91 cm",
+    "લંબાઈ 33–42 સેમી; પાંખોનો ફેલાવો 76–91 સેમી"
+   ],
+   "weight": [
+    "150–292 g",
+    "150–292 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Lagoons, marshes, coastal and inland wetlands",
+    "ખારા પાણીના લગૂન, ભેજવાળી જમીનો, દરિયાકિનારાના તથા અંદરના વિસ્તારોના જળપ્લાવિત પ્રદેશો"
+   ]
+  }
+ },
+ {
+  "n": 48,
+  "sci": "Hydroprogne caspia",
+  "fields": {
+   "name": [
+    "Caspian Tern",
+    "કેસ્પિયન ટર્ન"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Caspian Tern is recorded at Nal Sarovar in all months. It comes from Europe and Asia (large lakes, coasts). It is a common resident.",
+    "કેસ્પિયન ટર્ન નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (મોટાં સરોવરો, દરિયાકિનારા). તે સામાન્ય સ્થાનિક પક્ષી છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "August · Europe and Asia (large lakes, coasts)",
+    "ઑગસ્ટ · યુરોપ અને એશિયા (મોટાં સરોવરો, દરિયાકિનારા)"
+   ],
+   "distance": [
+    "about 3,350 km (rough, straight line)",
+    "લગભગ 3,350 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Piscivore – fish caught by plunge-diving.",
+    "મત્સ્યાહારી – ઊંચેથી ઝંપલાવીને પકડેલી માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable to increasing",
+    "સ્થિરથી વધતી"
+   ],
+   "population": [
+    "approx. 50,000 breeding pairs",
+    "આશરે 50,000 પ્રજનન જોડી"
+   ],
+   "size": [
+    "Length 48–60 cm; wingspan 127–145 cm",
+    "લંબાઈ 48–60 સેમી; પાંખોનો ફેલાવો 127–145 સેમી"
+   ],
+   "weight": [
+    "530–782 g",
+    "530–782 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring and summer",
+    "વસંત અને ઉનાળો"
+   ],
+   "mating": [
+    "Courtship in colonies with fish-offering displays",
+    "વસાહતોમાં પ્રણય, જેમાં નર માછલી ભેટ ધરીને માદાને રીઝવે છે"
+   ],
+   "habitat": [
+    "Large lakes and sea coasts",
+    "મોટાં સરોવરો અને દરિયાકિનારા"
+   ]
+  }
+ },
+ {
+  "n": 49,
+  "sci": "Motacilla alba",
+  "fields": {
+   "name": [
+    "White Wagtail",
+    "સફેદ ખંજન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "White Wagtail is first seen at Nal Sarovar in October and is regular from October. It comes from Northern and central Asia. It is a common winter visitor.",
+    "સફેદ ખંજન નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર અને મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,900 km to reach Nal Sarovar, leaving its home area around late August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,900 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "late August-September · Northern and central Asia",
+    "ઑગસ્ટના અંતથી સપ્ટેમ્બર · ઉત્તર અને મધ્ય એશિયા"
+   ],
+   "distance": [
+    "about 3,900 km (rough, straight line)",
+    "લગભગ 3,900 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – insects and spiders caught on the ground; some seeds.",
+    "કીટભક્ષી – જમીન પર પકડેલાં જીવજંતુ અને કરોળિયા; થોડાં બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "130,000,000–230,000,000",
+    "13,00,00,000–23,00,00,000"
+   ],
+   "size": [
+    "Length 16.5–19 cm (up to 21 cm)",
+    "લંબાઈ 16.5–19 સેમી (21 સેમી સુધી)"
+   ],
+   "weight": [
+    "Average 25 g",
+    "સરેરાશ 25 ગ્રામ"
+   ],
+   "breeding": [
+    "April–August (later further north)",
+    "એપ્રિલ–ઑગસ્ટ (વધુ ઉત્તરમાં મોડું)"
+   ],
+   "mating": [
+    "Courtship at start of season; male starts nest-building",
+    "સિઝનની શરૂઆતમાં પ્રણય; નર માળો બાંધવાનું શરૂ કરે છે"
+   ],
+   "habitat": [
+    "Open country near habitation and water",
+    "વસ્તી અને પાણીની નજીકના ખુલ્લા પ્રદેશો"
+   ]
+  }
+ },
+ {
+  "n": 50,
+  "sci": "Motacilla cinerea",
+  "fields": {
+   "name": [
+    "Grey Wagtail",
+    "રાખોડી ખંજન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "September",
+    "સપ્ટેમ્બર"
+   ],
+   "about": [
+    "Grey Wagtail is first seen at Nal Sarovar in September and is regular from September. It comes from Urals, Tien Shan and Himalaya. It is an uncommon winter visitor.",
+    "રાખોડી ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરલ, તિયેન શાન અને હિમાલય. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,150 km to reach Nal Sarovar, leaving its home area around August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–સપ્ટેમ્બર."
+   ],
+   "start": [
+    "August-September · Urals, Tien Shan and Himalaya",
+    "ઑગસ્ટ–સપ્ટેમ્બર · યુરલ, તિયેન શાન અને હિમાલય"
+   ],
+   "distance": [
+    "about 2,150 km (rough, straight line)",
+    "લગભગ 2,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – riverside/aquatic insects, larvae, small molluscs.",
+    "કીટભક્ષી – નદીકિનારાના/જળચર જીવજંતુ, ઇયળો, નાના મૃદુકાય જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 1,000,000+",
+    "આશરે 10,00,000+"
+   ],
+   "size": [
+    "Length 18–19 cm",
+    "લંબાઈ 18–19 સેમી"
+   ],
+   "weight": [
+    "About 16–22 g",
+    "આશરે 16–22 ગ્રામ"
+   ],
+   "breeding": [
+    "April–July",
+    "એપ્રિલ–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship at start of season",
+    "સિઝનની શરૂઆતમાં પ્રણય"
+   ],
+   "habitat": [
+    "Fast-running streams and rivers when breeding; lakes, coasts at other times",
+    "પ્રજનન સમયે ઝડપથી વહેતાં ઝરણાં અને નદીઓ; બાકીના સમયે સરોવરો અને દરિયાકિનારા"
+   ]
+  }
+ },
+ {
+  "n": 51,
+  "sci": "Motacilla citreola",
+  "fields": {
+   "name": [
+    "Citrine Wagtail",
+    "સિટ્રિન ખંજન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Citrine Wagtail is first seen at Nal Sarovar in September and is regular from October. It comes from Central Palearctic. It is a common winter visitor.",
+    "સિટ્રિન ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,150 km to reach Nal Sarovar, leaving its home area around August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,150 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ–સપ્ટેમ્બર."
+   ],
+   "start": [
+    "August-September · Central Palearctic",
+    "ઑગસ્ટ–સપ્ટેમ્બર · મધ્ય પેલેઆર્કટિક"
+   ],
+   "distance": [
+    "about 4,150 km (rough, straight line)",
+    "લગભગ 4,150 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – flies, beetles, other insects, spiders; some seeds.",
+    "કીટભક્ષી – માખીઓ, ભૃંગ, અન્ય જીવજંતુ, કરોળિયા; થોડાં બીજ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 1,000,000+",
+    "આશરે 10,00,000+"
+   ],
+   "size": [
+    "Length 15.5–17 cm",
+    "લંબાઈ 15.5–17 સેમી"
+   ],
+   "weight": [
+    "About 15–25 g",
+    "આશરે 15–25 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July (central Palearctic)",
+    "આશરે મે–જુલાઈ (મધ્ય પેલિયાર્કટિક પ્રદેશ)"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Wet meadows, bogs and tundra",
+    "ભીનાં ઘાસનાં મેદાનો, કળણ અને ટુંડ્ર પ્રદેશ"
+   ]
+  }
+ },
+ {
+  "n": 52,
+  "sci": "Motacilla flava",
+  "fields": {
+   "name": [
+    "Western Yellow Wagtail",
+    "પશ્ચિમી પીળું ખંજન"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "September",
+    "સપ્ટેમ્બર"
+   ],
+   "about": [
+    "Western Yellow Wagtail is first seen at Nal Sarovar in September and is regular from September. It comes from Temperate Europe and Asia. It is a common winter visitor.",
+    "પશ્ચિમી પીળું ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,700 km to reach Nal Sarovar, leaving its home area around late July-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,700 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈના અંતથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "late July-September · Temperate Europe and Asia",
+    "જુલાઈના અંતથી સપ્ટેમ્બર · સમશીતોષ્ણ યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 3,700 km (rough, straight line)",
+    "લગભગ 3,700 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – flies, beetles and other insects (often stirred up by cattle), spiders.",
+    "કીટભક્ષી – માખીઓ, ભૃંગ અને અન્ય જીવજંતુ (ઘણી વાર ઢોરથી ઉડાડાયેલા), કરોળિયા."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing (locally)",
+    "ઘટતી (સ્થાનિક સ્તરે)"
+   ],
+   "population": [
+    "approx. 10,000,000–90,000,000",
+    "આશરે 1,00,00,000–9,00,00,000"
+   ],
+   "size": [
+    "Length 15–16 cm",
+    "લંબાઈ 15–16 સેમી"
+   ],
+   "weight": [
+    "About 15–20 g",
+    "આશરે 15–20 ગ્રામ"
+   ],
+   "breeding": [
+    "About Apr/May–July",
+    "આશરે એપ્રિલ/મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Meadows, wet grassland, marshes",
+    "ઘાસનાં મેદાનો, ભીનાં ઘાસિયાં મેદાનો અને ભેજવાળી જમીનો"
+   ]
+  }
+ },
+ {
+  "n": 53,
+  "sci": "Circus aeruginosus",
+  "fields": {
+   "name": [
+    "Western Marsh Harrier",
+    "પશ્ચિમી માર્શ હેરિયર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Western Marsh Harrier is first seen at Nal Sarovar in August and is regular from August. It comes from Europe to Central Asia. It is a common winter visitor.",
+    "પશ્ચિમી માર્શ હેરિયર નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપથી મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,550 km to reach Nal Sarovar, leaving its home area around late August-October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,550 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી ઑક્ટોબર."
+   ],
+   "start": [
+    "late August-October · Europe to Central Asia",
+    "ઑગસ્ટના અંતથી ઑક્ટોબર · યુરોપથી મધ્ય એશિયા"
+   ],
+   "distance": [
+    "about 3,550 km (rough, straight line)",
+    "લગભગ 3,550 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – small mammals, waterbirds and chicks, eggs, frogs, insects, carrion.",
+    "માંસાહારી – નાનાં સસ્તન પ્રાણીઓ, જળપક્ષીઓ અને તેમનાં બચ્ચાં, ઈંડાં, દેડકા, જીવજંતુ, મરેલા પ્રાણીઓનું માંસ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Increasing",
+    "વધતી"
+   ],
+   "population": [
+    "approx. 100,000+",
+    "આશરે 1,00,000+"
+   ],
+   "size": [
+    "Length 48–56 cm; wingspan 115–130 cm",
+    "લંબાઈ 48–56 સેમી; પાંખોનો ફેલાવો 115–130 સેમી"
+   ],
+   "weight": [
+    "400–650 g",
+    "400–650 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring–summer (about Apr–Jul)",
+    "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)"
+   ],
+   "mating": [
+    "Aerial courtship display and food passes",
+    "હવામાં પ્રણયનું પ્રદર્શન અને એકબીજાને ખોરાક આપવાની ક્રિયા"
+   ],
+   "habitat": [
+    "Reed beds, marshes and wetlands; sometimes arable fields",
+    "બરુના ઝુંડ, ભેજવાળી જમીનો અને જળપ્લાવિત પ્રદેશો; ક્યારેક ખેડાણનાં ખેતરો"
+   ]
+  }
+ },
+ {
+  "n": 54,
+  "sci": "Pastor roseus",
+  "fields": {
+   "name": [
+    "Rosy Starling",
+    "ગુલાબી મેના"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Rosy Starling is first seen at Nal Sarovar in July and is regular from August. It comes from Steppes of Central Asia and South-east Europe. It is a very common winter visitor.",
+    "ગુલાબી મેના નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપના ઘાસના મેદાનો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,800 km to reach Nal Sarovar, leaving its home area around late July-August.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,800 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જુલાઈના અંતથી ઑગસ્ટ."
+   ],
+   "start": [
+    "late July-August · Steppes of Central Asia and South-east Europe",
+    "જુલાઈના અંતથી ઑગસ્ટ · મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપના ઘાસના મેદાનો"
+   ],
+   "distance": [
+    "about 2,800 km (rough, straight line)",
+    "લગભગ 2,800 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Omnivore – locusts, grasshoppers and other insects; fruit (mulberry), seeds, nectar.",
+    "સર્વભક્ષી – તીડ, ખડમાકડી અને અન્ય જીવજંતુ; ફળ (શેતૂર), બીજ, ફૂલનો રસ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 100,000+",
+    "આશરે 1,00,000+"
+   ],
+   "size": [
+    "Length 19–22 cm",
+    "લંબાઈ 19–22 સેમી"
+   ],
+   "weight": [
+    "60–88 g",
+    "60–88 ગ્રામ"
+   ],
+   "breeding": [
+    "May–June (very short season timed to grasshopper peak)",
+    "મે–જૂન (તીડના ટોચના સમય સાથે બંધબેસતી ખૂબ ટૂંકી સિઝન)"
+   ],
+   "mating": [
+    "Courtship at the colony",
+    "વસાહતમાં પ્રણય"
+   ],
+   "habitat": [
+    "Steppes, semi-deserts and deserts; farmland and orchards in winter",
+    "ઘાસનાં વિશાળ મેદાનો, અર્ધ-રણ અને રણ પ્રદેશો; શિયાળામાં ખેતરો અને બગીચા"
+   ]
+  }
+ },
+ {
+  "n": 55,
+  "sci": "Chlidonias hybrida",
+  "fields": {
+   "name": [
+    "Whiskered Tern",
+    "મૂછાળી ટર્ન"
+   ],
+   "status": [
+    "Resident",
+    "સ્થાનિક"
+   ],
+   "arrives": [
+    "Present all year",
+    "આખું વર્ષ હાજર"
+   ],
+   "about": [
+    "Whiskered Tern is recorded at Nal Sarovar in all months. It comes from Europe and Asia. It is a common winter visitor.",
+    "મૂછાળી ટર્ન નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It stays at Nal Sarovar all year round.",
+    "તે આખું વર્ષ નળ સરોવરમાં રહે છે."
+   ],
+   "start": [
+    "August · Europe and Asia",
+    "ઑગસ્ટ · યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 3,100 km (rough, straight line)",
+    "લગભગ 3,100 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore/carnivore – insects, tadpoles, frogs, small fish picked from the surface.",
+    "કીટભક્ષી/માંસાહારી – સપાટી પરથી ઉપાડેલાં જીવજંતુ, દેડકાંનાં બચ્ચાં, દેડકા, નાની માછલી."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing (locally)",
+    "ઘટતી (સ્થાનિક સ્તરે)"
+   ],
+   "population": [
+    "approx. 100,000+",
+    "આશરે 1,00,000+"
+   ],
+   "size": [
+    "Length ~23–25 cm; wingspan ~74–78 cm",
+    "લંબાઈ ~23–25 સેમી; પાંખોનો ફેલાવો ~74–78 સેમી"
+   ],
+   "weight": [
+    "About 80–120 g",
+    "આશરે 80–120 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–July",
+    "આશરે મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Inland marshes and shallow lakes",
+    "અંદરના વિસ્તારોની ભેજવાળી જમીનો અને છીછરાં સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 56,
+  "sci": "Hirundo rustica",
+  "fields": {
+   "name": [
+    "Barn Swallow",
+    "બાર્ન અબાબીલ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "August",
+    "ઑગસ્ટ"
+   ],
+   "about": [
+    "Barn Swallow is first seen at Nal Sarovar in July and is regular from August. It comes from Europe and Asia. It is a common winter migrant.",
+    "બાર્ન અબાબીલ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ સ્થળાંતરી છે."
+   ],
+   "fun": [
+    "It travels about 3,700 km to reach Nal Sarovar, leaving its home area around mid August-September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,700 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: મધ્ય ઑગસ્ટથી સપ્ટેમ્બર."
+   ],
+   "start": [
+    "mid August-September · Europe and Asia",
+    "મધ્ય ઑગસ્ટથી સપ્ટેમ્બર · યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 3,700 km (rough, straight line)",
+    "લગભગ 3,700 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – flying insects caught on the wing.",
+    "કીટભક્ષી – ઊડતાં ઊડતાં પકડેલા જીવજંતુ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 190,000,000",
+    "આશરે 19,00,00,000"
+   ],
+   "size": [
+    "Length 17–19 cm (incl. tail); wingspan 32–34.5 cm",
+    "લંબાઈ 17–19 સેમી (પૂંછડી સહિત); પાંખોનો ફેલાવો 32–34.5 સેમી"
+   ],
+   "weight": [
+    "16–22 g",
+    "16–22 ગ્રામ"
+   ],
+   "breeding": [
+    "About April–August; often 2 broods",
+    "આશરે એપ્રિલ–ઑગસ્ટ; ઘણી વાર 2 વખત બચ્ચાં ઉછેરે છે"
+   ],
+   "mating": [
+    "Courtship at start of season; pairs often re-unite",
+    "સિઝનની શરૂઆતમાં પ્રણય; જોડીઓ ઘણી વાર ફરી એકબીજા સાથે જોડાય છે"
+   ],
+   "habitat": [
+    "Open country: farmland, villages, near water",
+    "ખુલ્લા પ્રદેશો: ખેતરો, ગામડાં અને પાણીની નજીક"
+   ]
+  }
+ },
+ {
+  "n": 57,
+  "sci": "Clanga clanga",
+  "fields": {
+   "name": [
+    "Greater Spotted Eagle",
+    "મોટું ટપકાંવાળું ગરુડ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "October",
+    "ઑક્ટોબર"
+   ],
+   "about": [
+    "Greater Spotted Eagle is first seen at Nal Sarovar in September and is regular from October. It comes from Eastern Europe, Russia and Central Asia. It is a common to uncommon winter visitor.",
+    "મોટું ટપકાંવાળું ગરુડ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપ, રશિયા અને મધ્ય એશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,700 km to reach Nal Sarovar, leaving its home area around Late Aug - October.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,700 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી ઑક્ટોબર."
+   ],
+   "start": [
+    "Late Aug - October · Eastern Europe, Russia and Central Asia",
+    "ઑગસ્ટના અંતથી ઑક્ટોબર · પૂર્વ યુરોપ, રશિયા અને મધ્ય એશિયા"
+   ],
+   "distance": [
+    "about 3,700 km (rough, straight line)",
+    "લગભગ 3,700 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – small mammals, waterfowl and other birds, frogs, reptiles, carrion.",
+    "માંસાહારી – નાનાં સસ્તન પ્રાણીઓ, જળપક્ષીઓ અને અન્ય પક્ષીઓ, દેડકા, સરીસૃપ, મરેલા પ્રાણીઓનું માંસ."
+   ],
+   "conservation": [
+    "Vulnerable (VU) – high risk of extinction in the wild",
+    "સંવેદનશીલ (VU) – જંગલમાં લુપ્ત થવાનું ઊંચું જોખમ"
+   ],
+   "trend": [
+    "Decreasing",
+    "ઘટતી"
+   ],
+   "population": [
+    "approx. 2,000–5,000 mature individuals",
+    "આશરે 2,000–5,000 પુખ્ત પક્ષીઓ"
+   ],
+   "size": [
+    "Length 59–74 cm; wingspan 155–185 cm",
+    "લંબાઈ 59–74 સેમી; પાંખોનો ફેલાવો 155–185 સેમી"
+   ],
+   "weight": [
+    "Male 1,537–2,000 g; female 1,820–3,250 g",
+    "નર 1,537–2,000 ગ્રામ; માદા 1,820–3,250 ગ્રામ"
+   ],
+   "breeding": [
+    "Spring (about Mar–Jul)",
+    "વસંત (આશરે માર્ચ–જુલાઈ)"
+   ],
+   "mating": [
+    "Courtship flights in spring",
+    "વસંતમાં પ્રણય માટેની ઉડાનો"
+   ],
+   "habitat": [
+    "Wet woodland, floodplains, bogs, lakes surrounded by woodland",
+    "ભેજવાળાં જંગલો, નદીના પૂરના મેદાનો, કળણ અને જંગલોથી ઘેરાયેલાં સરોવરો"
+   ]
+  }
+ },
+ {
+  "n": 58,
+  "sci": "Tringa ochropus",
+  "fields": {
+   "name": [
+    "Green Sandpiper",
+    "લીલો સેન્ડપાઇપર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "July",
+    "જુલાઈ"
+   ],
+   "about": [
+    "Green Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Subarctic Europe and Asia. It is a common winter visitor.",
+    "લીલો સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 4,400 km to reach Nal Sarovar, leaving its home area around late June-July.",
+    "તે નળ સરોવર પહોંચવા લગભગ 4,400 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: જૂનના અંતથી જુલાઈ."
+   ],
+   "start": [
+    "late June-July · Subarctic Europe and Asia",
+    "જૂનના અંતથી જુલાઈ · ઉપ-આર્કટિક યુરોપ અને એશિયા"
+   ],
+   "distance": [
+    "about 4,400 km (rough, straight line)",
+    "લગભગ 4,400 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Insectivore – aquatic insects and larvae, worms, small crustaceans, snails.",
+    "કીટભક્ષી – જળચર જીવજંતુ અને ઇયળો, કૃમિ, નાના કવચધારી જીવો, ગોકળગાય."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 300,000–1,000,000",
+    "આશરે 3,00,000–10,00,000"
+   ],
+   "size": [
+    "Length ~21–24 cm; wingspan ~41–46 cm",
+    "લંબાઈ ~21–24 સેમી; પાંખોનો ફેલાવો ~41–46 સેમી"
+   ],
+   "weight": [
+    "About 60–95 g",
+    "આશરે 60–95 ગ્રામ"
+   ],
+   "breeding": [
+    "About Apr/May–July",
+    "આશરે એપ્રિલ/મે–જુલાઈ"
+   ],
+   "mating": [
+    "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+    "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)"
+   ],
+   "habitat": [
+    "Forested swamps and wooded taiga bogs; fresh water margins in winter",
+    "જંગલોના કળણ અને જંગલવાળા ટાઇગા પ્રદેશના દલદલ; શિયાળામાં મીઠા પાણીના કિનારા"
+   ]
+  }
+ },
+ {
+  "n": 59,
+  "sci": "Anser indicus",
+  "fields": {
+   "name": [
+    "Bar-headed Goose",
+    "પટ્ટીદાર હંસ"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "November",
+    "નવેમ્બર"
+   ],
+   "about": [
+    "Bar-headed Goose is first seen at Nal Sarovar in November and is regular from November. It comes from Central Asia (high mountain lakes). It is a common to uncommon winter visitor.",
+    "પટ્ટીદાર હંસ નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા (ઊંચા પર્વતીય સરોવરો). તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 2,200 km to reach Nal Sarovar, leaving its home area around late August-early September.",
+    "તે નળ સરોવર પહોંચવા લગભગ 2,200 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટના અંતથી સપ્ટેમ્બરની શરૂઆત."
+   ],
+   "start": [
+    "late August-early September · Central Asia (high mountain lakes)",
+    "ઑગસ્ટના અંતથી સપ્ટેમ્બરની શરૂઆત · મધ્ય એશિયા (ઊંચા પર્વતીય સરોવરો)"
+   ],
+   "distance": [
+    "about 2,200 km (rough, straight line)",
+    "લગભગ 2,200 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Herbivore – grasses, sedges, barley, wheat, rice and other crops; some invertebrates.",
+    "શાકાહારી – ઘાસ, સેજ, જવ, ઘઉં, ડાંગર અને અન્ય પાક; થોડા અપૃષ્ઠવંશી જીવો."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable to increasing",
+    "સ્થિરથી વધતી"
+   ],
+   "population": [
+    "approx. 50,000–60,000",
+    "આશરે 50,000–60,000"
+   ],
+   "size": [
+    "Length 71–76 cm",
+    "લંબાઈ 71–76 સેમી"
+   ],
+   "weight": [
+    "1.87–3.2 kg",
+    "1.87–3.2 કિગ્રા"
+   ],
+   "breeding": [
+    "Summer on the Tibetan Plateau (about May–Jul)",
+    "તિબેટના ઉચ્ચપ્રદેશ પર ઉનાળામાં (આશરે મે–જુલાઈ)"
+   ],
+   "mating": [
+    "Pairs form in winter/spring; breed in colonies",
+    "જોડીઓ શિયાળા/વસંતમાં બને છે; વસાહતોમાં પ્રજનન કરે છે"
+   ],
+   "habitat": [
+    "High-altitude lakes of Central Asia; winters in South Asian wetlands and crop fields",
+    "મધ્ય એશિયાનાં ઊંચાઈ પરનાં સરોવરો; શિયાળામાં દક્ષિણ એશિયાની ભેજવાળી જમીનો અને ખેતરો"
+   ]
+  }
+ },
+ {
+  "n": 60,
+  "sci": "Circus pygargus",
+  "fields": {
+   "name": [
+    "Montagu's Harrier",
+    "મોન્ટેગુનો હેરિયર"
+   ],
+   "status": [
+    "Migratory",
+    "સ્થળાંતરી"
+   ],
+   "arrives": [
+    "September",
+    "સપ્ટેમ્બર"
+   ],
+   "about": [
+    "Montagu's Harrier is first seen at Nal Sarovar in August and is regular from September. It comes from Eastern part of its Eurasian range. It is a common winter visitor.",
+    "મોન્ટેગુનો હેરિયર નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન વિસ્તારનો પૂર્વ ભાગ. તે સામાન્ય શિયાળુ મહેમાન છે."
+   ],
+   "fun": [
+    "It travels about 3,300 km to reach Nal Sarovar, leaving its home area around August - mid Oct.",
+    "તે નળ સરોવર પહોંચવા લગભગ 3,300 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટથી મધ્ય ઑક્ટોબર."
+   ],
+   "start": [
+    "August - mid Oct · Eastern part of its Eurasian range",
+    "ઑગસ્ટથી મધ્ય ઑક્ટોબર · તેના યુરેશિયન વિસ્તારનો પૂર્વ ભાગ"
+   ],
+   "distance": [
+    "about 3,300 km (rough, straight line)",
+    "લગભગ 3,300 કિમી (અંદાજિત, સીધી રેખામાં)"
+   ],
+   "diet": [
+    "Carnivore – small mammals (voles), small birds, lizards, large insects.",
+    "માંસાહારી – નાનાં સસ્તન પ્રાણીઓ (ઉંદર જેવા), નાનાં પક્ષીઓ, ગરોળી, મોટા જીવજંતુ."
+   ],
+   "conservation": [
+    "Least Concern (LC) – very low extinction risk",
+    "ઓછી ચિંતા (LC) – લુપ્ત થવાનું જોખમ ખૂબ ઓછું"
+   ],
+   "trend": [
+    "Stable",
+    "સ્થિર"
+   ],
+   "population": [
+    "approx. 150,000–200,000 individuals",
+    "આશરે 1,50,000–2,00,000 પક્ષીઓ"
+   ],
+   "size": [
+    "Length 43–47 cm; wingspan 97–115 cm",
+    "લંબાઈ 43–47 સેમી; પાંખોનો ફેલાવો 97–115 સેમી"
+   ],
+   "weight": [
+    "Male avg 265 g; female avg 345 g",
+    "નર સરેરાશ 265 ગ્રામ; માદા સરેરાશ 345 ગ્રામ"
+   ],
+   "breeding": [
+    "About May–August",
+    "આશરે મે–ઑગસ્ટ"
+   ],
+   "mating": [
+    "Aerial 'sky-dance' display by males",
+    "નર દ્વારા હવામાં 'સ્કાય-ડાન્સ' પ્રદર્શન"
+   ],
+   "habitat": [
+    "Open lowlands: river valleys, plains, wetlands, farmland",
+    "ખુલ્લાં નીચાણવાળાં મેદાનો: નદીની ખીણો, સપાટ પ્રદેશો, ભેજવાળી જમીનો અને ખેતરો"
+   ]
+  }
+ }
+]

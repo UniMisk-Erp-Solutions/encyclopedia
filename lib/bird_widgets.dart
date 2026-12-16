@@ -1,14 +1,18 @@
 // The "Explore the Birds" section (heading, search bar, Sort, Filter, card
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
+import 'dart:convert' show utf8;
+
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
+import 'package:qr/qr.dart';
 
 import 'art.dart';
 import 'bird_audio.dart';
 import 'birds.dart';
 import 'guide.dart';
 import 'kiosk_controller.dart';
+import 'pdf_link.dart';
 import 'theme.dart';
 
 /// Heading with the language and Home buttons, then the search bar with Sort
@@ -1383,83 +1387,69 @@ class _BirdSheetState extends State<BirdSheet> {
     return [
       const SizedBox(height: 28),
       Center(child: sheetHandle()),
-      // Picture with the buttons, badge, name and bird call over it.
-      SizedBox(
-        height: 960,
-        child: Stack(
+      // Room for the back button at the top left.
+      const SizedBox(height: 150),
+      // Name and call on the left, the bird on the right.
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 58),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0,
-              height: 880,
-              // The scene fades out at the top and bottom, so it melts into
-              // the glass card with no edge; the bird itself stays whole.
-              child: BirdPicture(
-                photo: bird.photo,
-                cacheWidth: 1080,
-                width: 0.92,
-                height: 0.58,
-                lift: -0.25,
-                fade: true,
-              ),
-            ),
-            Positioned(
-              left: 58,
-              right: 58,
-              bottom: 0,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        GlassPill(
-                          icon: migratory
-                              ? Icons.flight_takeoff
-                              : Icons.home_outlined,
-                          label: bird.status.label.of(gu),
-                          fontSize: 32,
-                          height: 76,
-                        ),
-                        const SizedBox(height: 26),
-                        Text(
-                          bird.name.of(gu),
-                          // No line limit: a limit clipped the bottom of
-                          // long names. Line height leaves room for g, p, y
-                          // and Gujarati marks.
-                          style: Kiosk.serif(
-                            92,
-                            weight: FontWeight.w500,
-                            height: 1.2,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          bird.scientific,
-                          style: Kiosk.sans(
-                            44,
-                            color: Kiosk.heroSubtitle,
-                            style: FontStyle.italic,
-                            height: 1.3,
-                          ),
-                        ),
-                      ],
+                  GlassPill(
+                    icon: migratory
+                        ? Icons.flight_takeoff
+                        : Icons.home_outlined,
+                    label: bird.status.label.of(gu),
+                    fontSize: 30,
+                    height: 70,
+                  ),
+                  const SizedBox(height: 26),
+                  Text(
+                    bird.name.of(gu),
+                    // No line limit: a limit clipped the bottom of long
+                    // names. Line height leaves room for g, p, y and
+                    // Gujarati marks.
+                    style: Kiosk.serif(
+                      76,
+                      weight: FontWeight.w600,
+                      height: 1.2,
                     ),
                   ),
-                  const SizedBox(width: 24),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _BirdCall(bird: bird, controller: c),
+                  const SizedBox(height: 10),
+                  Text(
+                    bird.scientific,
+                    style: Kiosk.sans(
+                      38,
+                      color: Kiosk.heroSubtitle,
+                      style: FontStyle.italic,
+                      height: 1.3,
+                    ),
                   ),
+                  const SizedBox(height: 30),
+                  _BirdCall(bird: bird, controller: c),
                 ],
+              ),
+            ),
+            const SizedBox(width: 20),
+            SizedBox(
+              width: 440,
+              height: 400,
+              child: Image.asset(
+                bird.photo,
+                fit: BoxFit.contain,
+                cacheWidth: 880,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
           ],
         ),
       ),
-      const SizedBox(height: 48),
+      const SizedBox(height: 44),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 58),
         child: _FactsRow(bird: bird, controller: c),
@@ -1495,6 +1485,8 @@ class _BirdSheetState extends State<BirdSheet> {
             _DetailsCard(bird: bird, controller: c),
             const SizedBox(height: 48),
             _FunFact(bird: bird, controller: c),
+            const SizedBox(height: 48),
+            _QrCard(bird: bird, controller: c),
           ],
         ),
       ),
@@ -1554,57 +1546,53 @@ class _BirdCallState extends State<_BirdCall> {
           key: const Key('bird-call'),
           behavior: HitTestBehavior.opaque,
           onTap: () => BirdAudio.instance.toggle(audio),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Glass(
-                tint: 0.1,
-                padding: const EdgeInsets.fromLTRB(16, 16, 34, 16),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 92,
-                      height: 92,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Kiosk.edge(0.35), width: 1.5),
-                      ),
-                      child: Icon(
-                        playing
-                            ? Icons.pause_rounded
-                            : Icons.play_arrow_rounded,
-                        size: 56,
-                        color: Kiosk.cream,
-                      ),
-                    ),
-                    const SizedBox(width: 22),
-                    for (final h in _bars)
-                      Container(
-                        width: 5,
-                        height: h,
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        decoration: BoxDecoration(
-                          color: Kiosk.cream.withValues(
-                            alpha: playing ? 1 : 0.5,
-                          ),
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                      ),
-                  ],
+          child: Glass(
+            tint: 0.1,
+            padding: const EdgeInsets.fromLTRB(12, 12, 28, 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Kiosk.edge(0.35), width: 1.5),
+                  ),
+                  child: Icon(
+                    playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    size: 44,
+                    color: Kiosk.cream,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                playing
-                    ? widget.controller.t('Playing…', 'વાગે છે…')
-                    : widget.controller.t(
-                        'Listen to its call',
-                        'તેનો અવાજ સાંભળો',
-                      ),
-                style: Kiosk.sans(30, color: Kiosk.cream),
-              ),
-            ],
+                const SizedBox(width: 16),
+                for (final h in _bars.take(6))
+                  Container(
+                    width: 5,
+                    height: h * 0.6,
+                    margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                    decoration: BoxDecoration(
+                      color: Kiosk.cream.withValues(alpha: playing ? 1 : 0.5),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                const SizedBox(width: 14),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      playing
+                          ? widget.controller.t('Playing…', 'વાગે છે…')
+                          : widget.controller.t(
+                              'Listen to its call',
+                              'તેનો અવાજ સાંભળો',
+                            ),
+                      style: Kiosk.sans(28, color: Kiosk.cream),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -1695,7 +1683,8 @@ class _FactsRow extends StatelessWidget {
   }
 }
 
-/// Where it starts, what it eats and how it is doing as a species.
+/// Where it starts, what it eats, how it is doing, size, seasons and habitat:
+/// ten small cards in two columns.
 class _DetailsCard extends StatelessWidget {
   const _DetailsCard({required this.bird, required this.controller});
 
@@ -1705,14 +1694,20 @@ class _DetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final gu = c.gujarati;
 
-    Widget row(IconData icon, String title, String value) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+    Widget cell(IconData icon, String title, String value) => Container(
+      padding: const EdgeInsets.fromLTRB(22, 22, 20, 22),
+      decoration: BoxDecoration(
+        color: Kiosk.cream.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(34),
+        border: Border.all(color: Kiosk.edge(0.2), width: 1.5),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 52, color: Kiosk.cream),
-          const SizedBox(width: 22),
+          Icon(icon, size: 44, color: Kiosk.cream),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1720,7 +1715,7 @@ class _DetailsCard extends StatelessWidget {
                 Text(
                   title,
                   style: Kiosk.sans(
-                    30,
+                    28,
                     color: Kiosk.brandSubtitle,
                     weight: FontWeight.w700,
                   ),
@@ -1728,7 +1723,7 @@ class _DetailsCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   value,
-                  style: Kiosk.sans(36, weight: FontWeight.w500, height: 1.3),
+                  style: Kiosk.sans(30, weight: FontWeight.w500, height: 1.3),
                 ),
               ],
             ),
@@ -1737,63 +1732,254 @@ class _DetailsCard extends StatelessWidget {
       ),
     );
 
+    final items = <(IconData, String, String)>[
+      (
+        Icons.flight_takeoff,
+        c.t('Starts migrating', 'સ્થળાંતર શરૂ'),
+        '${bird.startMonth.of(gu)} · ${bird.startLocation.of(gu)}',
+      ),
+      (
+        Icons.restaurant_outlined,
+        c.t('Eating habit', 'ખોરાક'),
+        bird.dietText.of(gu),
+      ),
+      (
+        Icons.shield_outlined,
+        c.t('Extinction risk', 'લુપ્ત થવાનું જોખમ'),
+        bird.conservationText.of(gu),
+      ),
+      (
+        Icons.trending_up,
+        c.t('Population trend', 'વસ્તીનું વલણ'),
+        bird.trend.of(gu),
+      ),
+      (
+        Icons.public,
+        c.t('World population', 'વિશ્વની વસ્તી'),
+        bird.population.of(gu),
+      ),
+      (Icons.straighten, c.t('Size', 'કદ'), bird.size.of(gu)),
+      (Icons.monitor_weight_outlined, c.t('Weight', 'વજન'), bird.weight.of(gu)),
+      (
+        Icons.egg_outlined,
+        c.t('Breeding season', 'પ્રજનન ઋતુ'),
+        bird.breeding.of(gu),
+      ),
+      (
+        Icons.favorite_border,
+        c.t('Mating season', 'સમાગમ ઋતુ'),
+        bird.mating.of(gu),
+      ),
+      (
+        Icons.park_outlined,
+        c.t('Preferred habitat', 'પસંદગીનું રહેઠાણ'),
+        bird.habitat.of(gu),
+      ),
+    ];
+
     return Glass(
       tint: 0.08,
       radius: 60,
-      padding: const EdgeInsets.fromLTRB(44, 28, 44, 28),
+      padding: const EdgeInsets.all(28),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          row(
-            Icons.flight_takeoff,
-            c.t('Starts migrating', 'સ્થળાંતર શરૂ'),
-            '${bird.startMonth.of(c.gujarati)} · ${bird.startLocation.of(c.gujarati)}',
+          for (var i = 0; i < items.length; i += 2) ...[
+            if (i > 0) const SizedBox(height: 20),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: cell(items[i].$1, items[i].$2, items[i].$3)),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    child: cell(
+                      items[i + 1].$1,
+                      items[i + 1].$2,
+                      items[i + 1].$3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A QR code at the end of the page. Scanning it shows this bird's details as
+/// plain text on the visitor's phone, so it works without internet.
+class _QrCard extends StatelessWidget {
+  const _QrCard({required this.bird, required this.controller});
+
+  final Bird bird;
+  final KioskController controller;
+
+  /// The text inside the code. With a PDF address set it is the link to this
+  /// bird's PDF; otherwise the bird's details in the language being read.
+  String _text() {
+    if (pdfFileIds.isNotEmpty) return pdfUrl(bird.number);
+    final g = controller.gujarati;
+    final t = controller.t;
+    if (qrAsPage) return _page(g, t);
+    final lines = <String>[
+      bird.name.of(g),
+      bird.scientific,
+      '${bird.status.label.of(g)} · ${bird.arrives.of(g)}',
+      '${t('Size', 'કદ')}: ${bird.size.of(g)}',
+      '${t('Weight', 'વજન')}: ${bird.weight.of(g)}',
+      '${t('Food', 'ખોરાક')}: ${bird.dietText.of(g)}',
+      '${t('Habitat', 'રહેઠાણ')}: ${bird.habitat.of(g)}',
+      '${t('Breeding', 'પ્રજનન')}: ${bird.breeding.of(g)}',
+      t('Nal Sarovar Bird Sanctuary', 'નળ સરોવર પક્ષી અભયારણ્ય'),
+    ];
+    var text = lines.join('\n');
+    // Keep the code easy to scan: drop the longest lines if it grows too big.
+    while (utf8.encode(text).length > 900 && lines.length > 5) {
+      lines.removeAt(lines.length - 2);
+      text = lines.join('\n');
+    }
+    return text;
+  }
+
+  /// A small web page as a data: address. Fields are added in order of
+  /// importance while the code stays small enough for a phone to scan.
+  String _page(bool g, String Function(String, String) t) {
+    String esc(String s) => s
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+    final fields = <(String, String)>[
+      (t('About', 'વિશે'), bird.about.of(g)),
+      (t('Size', 'કદ'), bird.size.of(g)),
+      (t('Weight', 'વજન'), bird.weight.of(g)),
+      (t('Food', 'ખોરાક'), bird.dietText.of(g)),
+      (t('Habitat', 'રહેઠાણ'), bird.habitat.of(g)),
+      (t('Breeding', 'પ્રજનન'), bird.breeding.of(g)),
+      (t('Mating', 'સમાગમ'), bird.mating.of(g)),
+      (t('Population', 'વસ્તી'), bird.population.of(g)),
+    ];
+    String build(List<(String, String)> use) {
+      final b = StringBuffer(
+        '<meta charset=utf-8><meta name=viewport content=width=device-width>'
+        '<body style="font:20px sans-serif;margin:14px">'
+        '<h2>${esc(bird.name.of(g))}</h2><i>${esc(bird.scientific)}</i>'
+        '<p><b>${esc(bird.status.label.of(g))}</b> · ${esc(bird.arrives.of(g))}',
+      );
+      for (final f in use) {
+        b.write('<p><b>${esc(f.$1)}</b><br>${esc(f.$2)}');
+      }
+      b.write(
+        '<p><small>${t('Nal Sarovar Bird Sanctuary', 'નળ સરોવર પક્ષી અભયારણ્ય')}',
+      );
+      return 'data:text/html;charset=utf-8,${b.toString().replaceAll('%', '%25').replaceAll('#', '%23')}';
+    }
+
+    final use = <(String, String)>[];
+    for (final f in fields) {
+      final next = build([...use, f]);
+      if (utf8.encode(next).length <= 650) use.add(f);
+    }
+    return build(use);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final qr = QrImage(
+      QrCode.fromData(data: _text(), errorCorrectLevel: QrErrorCorrectLevel.L),
+    );
+    return Glass(
+      mint: true,
+      tint: 0.1,
+      radius: 56,
+      padding: const EdgeInsets.fromLTRB(32, 32, 32, 32),
+      child: Row(
+        children: [
+          Container(
+            width: 280,
+            height: 280,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFFFF),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: CustomPaint(painter: _QrPainter(qr)),
           ),
-          row(
-            Icons.restaurant_outlined,
-            c.t('Eating habit', 'ખોરાક'),
-            bird.dietText.of(c.gujarati),
+          const SizedBox(width: 30),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  c.t(
+                    'Scan to Download Bird Card',
+                    'બર્ડ કાર્ડ ડાઉનલોડ કરવા સ્કૅન કરો',
+                  ),
+                  style: Kiosk.sans(40, weight: FontWeight.w700, height: 1.2),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  c.t(
+                    'Save offline details & field guide to your mobile device',
+                    'ઑફલાઇન માહિતી અને ફીલ્ડ ગાઇડ તમારા મોબાઇલમાં સાચવો',
+                  ),
+                  style: Kiosk.sans(
+                    28,
+                    color: Kiosk.heroSubtitle,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
           ),
-          row(
-            Icons.shield_outlined,
-            c.t('Extinction risk', 'લુપ્ત થવાનું જોખમ'),
-            bird.conservationText.of(c.gujarati),
-          ),
-          row(
-            Icons.trending_up,
-            c.t('Population trend', 'વસ્તીનું વલણ'),
-            bird.trend.of(c.gujarati),
-          ),
-          row(
-            Icons.public,
-            c.t('World population', 'વિશ્વની વસ્તી'),
-            bird.population.of(c.gujarati),
-          ),
-          row(Icons.straighten, c.t('Size', 'કદ'), bird.size.of(c.gujarati)),
-          row(
-            Icons.monitor_weight_outlined,
-            c.t('Weight', 'વજન'),
-            bird.weight.of(c.gujarati),
-          ),
-          row(
-            Icons.egg_outlined,
-            c.t('Breeding season', 'પ્રજનન ઋતુ'),
-            bird.breeding.of(c.gujarati),
-          ),
-          row(
-            Icons.favorite_border,
-            c.t('Mating season', 'સમાગમ ઋતુ'),
-            bird.mating.of(c.gujarati),
-          ),
-          row(
-            Icons.park_outlined,
-            c.t('Preferred habitat', 'પસંદગીનું રહેઠાણ'),
-            bird.habitat.of(c.gujarati),
+          const SizedBox(width: 20),
+          Container(
+            width: 90,
+            height: 90,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Kiosk.edge(0.4), width: 1.5),
+            ),
+            child: Icon(
+              Icons.file_download_outlined,
+              size: 48,
+              color: Kiosk.cream,
+            ),
           ),
         ],
       ),
     );
   }
+}
+
+class _QrPainter extends CustomPainter {
+  _QrPainter(this.qr);
+
+  final QrImage qr;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = qr.moduleCount;
+    final cell = size.width / n;
+    final paint = Paint()
+      ..color = const Color(0xFF000000)
+      ..isAntiAlias = false;
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (qr.isDark(y, x)) {
+          canvas.drawRect(
+            Rect.fromLTWH(x * cell, y * cell, cell + 0.6, cell + 0.6),
+            paint,
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_QrPainter old) => old.qr != qr;
 }
 
 class _FunFact extends StatelessWidget {
