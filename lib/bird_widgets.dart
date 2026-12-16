@@ -1292,10 +1292,15 @@ class _BirdSheetState extends State<BirdSheet> {
             final full = ((extent - 0.9) / 0.1).clamp(0.0, 1.0);
             // The glass turns solid as the sheet is pulled up, so the page
             // behind no longer shows through the top.
-            final solid = ((extent - _sheetStart) / (0.94 - _sheetStart)).clamp(
-              0.0,
-              1.0,
-            );
+            // Mostly solid (a little see-through) at half height, so the page behind does not
+            // show through; the frosted blur is kept.
+            final solid =
+                0.75 +
+                0.25 *
+                    ((extent - _sheetStart) / (0.94 - _sheetStart)).clamp(
+                      0.0,
+                      1.0,
+                    );
             // The whole sheet is what the guided tour's swipe step shows.
             return guideTarget(
               GuideTarget.sheet,
@@ -1388,7 +1393,7 @@ class _BirdSheetState extends State<BirdSheet> {
       const SizedBox(height: 28),
       Center(child: sheetHandle()),
       // Room for the back button at the top left.
-      const SizedBox(height: 150),
+      const SizedBox(height: 225),
       // Name and call on the left, the bird on the right.
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 58),
@@ -1462,7 +1467,14 @@ class _BirdSheetState extends State<BirdSheet> {
           children: [
             Row(
               children: [
-                Text(c.t('About', 'વિશે'), style: Kiosk.serif(66)),
+                Text(
+                  c.t('About', 'વિશે'),
+                  style: Kiosk.serif(
+                    67,
+                    weight: FontWeight.w700,
+                    style: FontStyle.italic,
+                  ),
+                ),
                 const SizedBox(width: 28),
                 Container(
                   width: 130,

@@ -386,6 +386,20 @@
 - **Purpose:** a shorter page that needs less scrolling.
 - **Interacts with:** `lib/birds.dart`, `lib/pdf_link.dart`, `lib/theme.dart`.
 
+## [docs/home-logo-strip.md](docs/home-logo-strip.md)
+
+- **Covers:** the three-logo strip above the home header.
+- **How it works:** `_Header` in `lib/main.dart` shows the logos from `assets/logos/`, with a dark flamingo logo in the light theme and a white one in the dark theme.
+- **Purpose:** shows the partners and the sanctuary identity at the top of the screen.
+- **Interacts with:** `lib/main.dart`, `lib/theme.dart`, `pubspec.yaml`.
+
+## [docs/page-polish-and-app-icon.md](docs/page-polish-and-app-icon.md)
+
+- **Covers:** four small changes: mating text without source notes, the About heading style, the half-open bird sheet and the launcher icon.
+- **How it works:** `tool/details.json` feeds `tool/gen.py`, the PDFs and the Excel; `Kiosk.serif(style:)` and `_BirdSheetState` in `lib/`; icon PNGs in `android/app/src/main/res`.
+- **Purpose:** polish of the bird page and the app's identity.
+- **Interacts with:** `lib/theme.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

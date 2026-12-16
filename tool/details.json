@@ -290,12 +290,12 @@
   "height_en": "Length ~15–19 cm",
   "weight_en": "About 20–60 g",
   "breeding_en": "Spring–summer (about May–Jul in Eurasia)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Sedge beds, swamps, reed-fringed marshes",
   "height_gu": "લંબાઈ ~15–19 સેમી",
   "weight_gu": "આશરે 20–60 ગ્રામ",
   "breeding_gu": "વસંત–ઉનાળો (યુરેશિયામાં આશરે મે–જુલાઈ)",
-  "mating_gu": "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું (તપાસેલા સ્ત્રોતોમાં ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું",
   "habitat_gu": "સેજ ઘાસના પટ્ટા, કળણ, બરુથી ઘેરાયેલી ભેજવાળી જમીન"
  },
  {
@@ -303,12 +303,12 @@
   "height_en": "Length ~27–29 cm",
   "weight_en": "About 130–200 g",
   "breeding_en": "Spring–early summer (about Apr–Jun)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Inland marshes, shallow pools, wet meadows; breeds semi-colonially",
   "height_gu": "લંબાઈ ~27–29 સેમી",
   "weight_gu": "આશરે 130–200 ગ્રામ",
   "breeding_gu": "વસંત–ઉનાળાની શરૂઆત (આશરે એપ્રિલ–જૂન)",
-  "mating_gu": "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું (તપાસેલા સ્ત્રોતોમાં ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાની તરત પહેલાં પ્રણય/જોડી બનવું",
   "habitat_gu": "અંદરના ભાગની ભેજવાળી જમીન, છીછરાં ખાબોચિયાં, ભીનાં ઘાસિયાં મેદાનો; અર્ધ-સમૂહમાં પ્રજનન કરે છે"
  },
  {
@@ -394,12 +394,12 @@
   "height_en": "Length ~19–21 cm; wingspan ~32–35 cm",
   "weight_en": "About 50–70 g",
   "breeding_en": "Late spring–summer (about May–Jul)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Boggy marshes, wet taiga/tundra; fresh wetlands and paddies in winter",
   "height_gu": "લંબાઈ ~19–21 સેમી; પાંખોનો ફેલાવો ~32–35 સેમી",
   "weight_gu": "આશરે 50–70 ગ્રામ",
   "breeding_gu": "વસંતના અંતથી ઉનાળા સુધી (આશરે મે–જુલાઈ)",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "પાણીથી ભરેલાં કળણવાળાં ભેજવાળાં સ્થળો, ભીનાં તાઈગા/ટુંડ્રા; શિયાળામાં મીઠા પાણીની ભીની જમીનો અને ડાંગરનાં ખેતરો"
  },
  {
@@ -407,12 +407,12 @@
   "height_en": "Length 22–26 cm; wingspan 55–59 cm",
   "weight_en": "45–120 g",
   "breeding_en": "About May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Open grassy steppe and taiga wetlands",
   "height_gu": "લંબાઈ 22–26 સેમી; પાંખોનો ફેલાવો 55–59 સેમી",
   "weight_gu": "45–120 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "ખુલ્લાં ઘાસિયાં મેદાનો (સ્ટેપ) અને તાઈગાની ભીની જમીનો"
  },
  {
@@ -446,12 +446,12 @@
   "height_en": "Length 16–21 cm; wingspan 32–43 cm",
   "weight_en": "34–77 g",
   "breeding_en": "Late spring–summer (about May–Jul) in Arctic/subarctic",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Arctic/subarctic tundra, wet meadows, moorland; estuaries and mudflats in winter",
   "height_gu": "લંબાઈ 16–21 સેમી; પાંખોનો ફેલાવો 32–43 સેમી",
   "weight_gu": "34–77 ગ્રામ",
   "breeding_gu": "આર્કટિક/ઉપ-આર્કટિકમાં વસંતના અંતથી ઉનાળા સુધી (આશરે મે–જુલાઈ)",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "આર્કટિક/ઉપ-આર્કટિક ટુંડ્રા, ભીનાં ઘાસિયાં મેદાનો, ઉજ્જડ ઘાસિયાં પઠારો; શિયાળામાં નદીમુખ અને કાદવવાળા કિનારા"
  },
  {
@@ -485,12 +485,12 @@
   "height_en": "Length ~30–35 cm; wingspan ~55–65 cm",
   "weight_en": "About 140–270 g",
   "breeding_en": "About May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Subarctic bogs and moors; dry ground near marshy areas",
   "height_gu": "લંબાઈ ~30–35 સેમી; પાંખોનો ફેલાવો ~55–65 સેમી",
   "weight_gu": "આશરે 140–270 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "ઉપ-આર્કટિક કળણ અને ઉજ્જડ મેદાનો; ભેજવાળા વિસ્તારોની નજીકની સૂકી જમીન"
  },
  {
@@ -498,12 +498,12 @@
   "height_en": "Length ~27–29 cm; wingspan ~59–66 cm",
   "weight_en": "About 85–155 g",
   "breeding_en": "Spring–summer (about Apr–Jul)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Damp meadows to saltmarsh; mudflats in winter",
   "height_gu": "લંબાઈ ~27–29 સેમી; પાંખોનો ફેલાવો ~59–66 સેમી",
   "weight_gu": "આશરે 85–155 ગ્રામ",
   "breeding_gu": "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "ભેજવાળાં ઘાસિયાં મેદાનોથી લઈને ખારી ભેજવાળી જમીન સુધી; શિયાળામાં કાદવવાળા કિનારા"
  },
  {
@@ -537,12 +537,12 @@
   "height_en": "Length 22–24 cm; wingspan ~50–57 cm",
   "weight_en": "About 85–150 g",
   "breeding_en": "Late May–July in the Arctic",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Rocky and tundra coasts when breeding; rocky and sandy shores in winter worldwide",
   "height_gu": "લંબાઈ 22–24 સેમી; પાંખોનો ફેલાવો ~50–57 સેમી",
   "weight_gu": "આશરે 85–150 ગ્રામ",
   "breeding_gu": "આર્કટિકમાં મેના અંતથી જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "પ્રજનન સમયે ખડકાળ અને ટુંડ્રાના દરિયાકિનારા; શિયાળામાં વિશ્વભરના ખડકાળ અને રેતાળ કિનારા"
  },
  {
@@ -563,12 +563,12 @@
   "height_en": "Length ~41–46 cm",
   "weight_en": "About 500–700 g",
   "breeding_en": "About May–July (high plateaus of Central Asia)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "High-plateau lakes of Central Asia; coasts and large inland lakes in winter",
   "height_gu": "લંબાઈ ~41–46 સેમી",
   "weight_gu": "આશરે 500–700 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ (મધ્ય એશિયાનાં ઊંચાં પઠારો)",
-  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકવાના થોડા સમય પહેલાં પ્રેમલીલા અને જોડી બનાવવાની વિધિ",
   "habitat_gu": "મધ્ય એશિયાનાં ઊંચાં પઠારોનાં સરોવરો; શિયાળામાં દરિયાકિનારા અને મોટાં અંદરનાં સરોવરો"
  },
  {
@@ -589,12 +589,12 @@
   "height_en": "Length ~20–23 cm; wingspan ~63–67 cm",
   "weight_en": "About 45–80 g",
   "breeding_en": "About May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Freshwater marshes from SE Europe to Central Asia and Russian Far East",
   "height_gu": "લંબાઈ ~20–23 સેમી; પાંખોનો ફેલાવો ~63–67 સેમી",
   "weight_gu": "આશરે 45–80 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા અને રશિયાના દૂર પૂર્વ સુધીની મીઠા પાણીની ભેજવાળી જમીનો"
  },
  {
@@ -602,12 +602,12 @@
   "height_en": "Length 33–42 cm; wingspan 76–91 cm",
   "weight_en": "150–292 g",
   "breeding_en": "Spring–summer (about Apr–Jul)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Lagoons, marshes, coastal and inland wetlands",
   "height_gu": "લંબાઈ 33–42 સેમી; પાંખોનો ફેલાવો 76–91 સેમી",
   "weight_gu": "150–292 ગ્રામ",
   "breeding_gu": "વસંત–ઉનાળો (આશરે એપ્રિલ–જુલાઈ)",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "ખારા પાણીના લગૂન, ભેજવાળી જમીનો, દરિયાકિનારાના તથા અંદરના વિસ્તારોના જળપ્લાવિત પ્રદેશો"
  },
  {
@@ -654,12 +654,12 @@
   "height_en": "Length 15.5–17 cm",
   "weight_en": "About 15–25 g",
   "breeding_en": "About May–July (central Palearctic)",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Wet meadows, bogs and tundra",
   "height_gu": "લંબાઈ 15.5–17 સેમી",
   "weight_gu": "આશરે 15–25 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ (મધ્ય પેલિયાર્કટિક પ્રદેશ)",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "ભીનાં ઘાસનાં મેદાનો, કળણ અને ટુંડ્ર પ્રદેશ"
  },
  {
@@ -667,12 +667,12 @@
   "height_en": "Length 15–16 cm",
   "weight_en": "About 15–20 g",
   "breeding_en": "About Apr/May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Meadows, wet grassland, marshes",
   "height_gu": "લંબાઈ 15–16 સેમી",
   "weight_gu": "આશરે 15–20 ગ્રામ",
   "breeding_gu": "આશરે એપ્રિલ/મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "ઘાસનાં મેદાનો, ભીનાં ઘાસિયાં મેદાનો અને ભેજવાળી જમીનો"
  },
  {
@@ -706,12 +706,12 @@
   "height_en": "Length ~23–25 cm; wingspan ~74–78 cm",
   "weight_en": "About 80–120 g",
   "breeding_en": "About May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Inland marshes and shallow lakes",
   "height_gu": "લંબાઈ ~23–25 સેમી; પાંખોનો ફેલાવો ~74–78 સેમી",
   "weight_gu": "આશરે 80–120 ગ્રામ",
   "breeding_gu": "આશરે મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "અંદરના વિસ્તારોની ભેજવાળી જમીનો અને છીછરાં સરોવરો"
  },
  {
@@ -745,12 +745,12 @@
   "height_en": "Length ~21–24 cm; wingspan ~41–46 cm",
   "weight_en": "About 60–95 g",
   "breeding_en": "About Apr/May–July",
-  "mating_en": "Courtship/pair formation just before egg-laying (exact timing not documented in checked sources)",
+  "mating_en": "Courtship/pair formation just before egg-laying",
   "habitat_en": "Forested swamps and wooded taiga bogs; fresh water margins in winter",
   "height_gu": "લંબાઈ ~21–24 સેમી; પાંખોનો ફેલાવો ~41–46 સેમી",
   "weight_gu": "આશરે 60–95 ગ્રામ",
   "breeding_gu": "આશરે એપ્રિલ/મે–જુલાઈ",
-  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા (ચોક્કસ સમય નોંધાયેલો નથી)",
+  "mating_gu": "ઈંડાં મૂકતા પહેલાં જ પ્રણય અને જોડી બનાવવાની પ્રક્રિયા",
   "habitat_gu": "જંગલોના કળણ અને જંગલવાળા ટાઇગા પ્રદેશના દલદલ; શિયાળામાં મીઠા પાણીના કિનારા"
  },
  {

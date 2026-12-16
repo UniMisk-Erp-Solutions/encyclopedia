@@ -329,8 +329,32 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final top = MediaQuery.paddingOf(context).top;
-    final content = Padding(
-      padding: EdgeInsets.fromLTRB(60, top + 28, 60, 28),
+    // Three small logos across the very top: Forest Department, Nal Sarovar
+    // (dark ink in the light theme, white in the dark theme) and Ramsar.
+    final logos = Padding(
+      padding: EdgeInsets.fromLTRB(60, top + 24, 60, 0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Image.asset(
+            'assets/logos/forest_dept.png',
+            height: 88,
+            cacheHeight: 176,
+          ),
+          Image.asset(
+            Kiosk.light
+                ? 'assets/logos/nal_sarovar_dark.png'
+                : 'assets/logos/nal_sarovar_white.png',
+            height: 88,
+            cacheHeight: 176,
+          ),
+          Image.asset('assets/logos/ramsar.png', height: 88, cacheHeight: 176),
+        ],
+      ),
+    );
+    final bar = Padding(
+      padding: const EdgeInsets.fromLTRB(60, 22, 60, 28),
       child: Row(
         children: [
           // Hold for 2 seconds to open the staff settings.
@@ -379,6 +403,11 @@ class _Header extends StatelessWidget {
           ),
         ],
       ),
+    );
+
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [logos, bar],
     );
 
     // The bar fades away as the bird sheet slides up to it.

@@ -98,12 +98,14 @@ abstract final class Kiosk {
     Color? color,
     FontWeight weight = FontWeight.w500,
     double height = 1.2,
+    FontStyle? style,
   }) => _font(
     'Lora',
     TextStyle(
       fontSize: size,
       color: color ?? cream,
       fontWeight: weight,
+      fontStyle: style,
       height: height,
     ),
   );
