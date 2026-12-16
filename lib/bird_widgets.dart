@@ -1085,6 +1085,57 @@ void openHelpSheet(BuildContext context, KioskController controller) {
 // Bird details sheet
 // ---------------------------------------------------------------------------
 
+/// The bird sheet's back button. It is clear glass at the top; once the
+/// page is scrolled up under it, it turns solid dark so it stays easy to see.
+class _BackButton extends StatelessWidget {
+  const _BackButton({required this.scroll});
+
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context) {
+    final solid = Kiosk.light ? Kiosk.cream : Kiosk.sheet;
+    final icon = Kiosk.light ? Kiosk.ink : Kiosk.cream;
+    return ListenableBuilder(
+      listenable: scroll,
+      builder: (context, _) {
+        final t = scroll.hasClients
+            ? (scroll.offset / 120).clamp(0.0, 1.0)
+            : 0.0;
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            GlassCircle(
+              key: const Key('back'),
+              size: 100,
+              onTap: () => Navigator.of(context).pop(),
+              child: const SizedBox(),
+            ),
+            IgnorePointer(
+              child: Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: solid.withValues(alpha: t),
+                  border: Border.all(color: Kiosk.edge(0.25 * t), width: 1.5),
+                ),
+              ),
+            ),
+            IgnorePointer(
+              child: Icon(
+                Icons.arrow_back_ios_new,
+                size: 40,
+                color: Color.lerp(Kiosk.cream, icon, t),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 /// A down arrow at the bottom of the bird sheet while it is still at the top.
 /// It fades away once the visitor scrolls; tapping it scrolls down.
 class _MoreBelow extends StatefulWidget {
@@ -1291,16 +1342,7 @@ class _BirdSheetState extends State<BirdSheet> {
                           top: 88 + pad.top * full,
                           child: guideTarget(
                             GuideTarget.sheetBack,
-                            GlassCircle(
-                              key: const Key('back'),
-                              size: 100,
-                              onTap: () => Navigator.of(context).pop(),
-                              child: Icon(
-                                Icons.arrow_back_ios_new,
-                                size: 40,
-                                color: Kiosk.cream,
-                              ),
-                            ),
+                            _BackButton(scroll: scroll),
                           ),
                         ),
                         // At first, a bouncing arrow says there is more below.
@@ -1726,6 +1768,27 @@ class _DetailsCard extends StatelessWidget {
             Icons.public,
             c.t('World population', 'વિશ્વની વસ્તી'),
             bird.population.of(c.gujarati),
+          ),
+          row(Icons.straighten, c.t('Size', 'કદ'), bird.size.of(c.gujarati)),
+          row(
+            Icons.monitor_weight_outlined,
+            c.t('Weight', 'વજન'),
+            bird.weight.of(c.gujarati),
+          ),
+          row(
+            Icons.egg_outlined,
+            c.t('Breeding season', 'પ્રજનન ઋતુ'),
+            bird.breeding.of(c.gujarati),
+          ),
+          row(
+            Icons.favorite_border,
+            c.t('Mating season', 'સમાગમ ઋતુ'),
+            bird.mating.of(c.gujarati),
+          ),
+          row(
+            Icons.park_outlined,
+            c.t('Preferred habitat', 'પસંદગીનું રહેઠાણ'),
+            bird.habitat.of(c.gujarati),
           ),
         ],
       ),

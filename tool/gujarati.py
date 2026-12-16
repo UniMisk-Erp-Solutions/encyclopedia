@@ -362,20 +362,17 @@ def distance(en):
 
 def about(en, name_gu, loc_gu):
     """Translates the 'In simple words' text, which follows three patterns."""
-    k = re.search(r'\((\d+) eBird records', en).group(1)
     status = STATUS[re.search(r'calls it: (.*)\.$', en).group(1)]
-    tail = f' તે અહીં આવે છે: {loc_gu}. ગુજરાતની પક્ષી યાદીમાં તેને “{status}” કહેવાયું છે.'
+    # No source notes (eBird counts, bird-list wording): only facts about the bird.
+    tail = f' તે અહીં આવે છે: {loc_gu}. તે {status} છે.'
     if 'in all months' in en:
-        return f'{name_gu} નળ સરોવરમાં બધા મહિનાઓમાં નોંધાય છે ({k} eBird નોંધ).' + tail
+        return f'{name_gu} નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે.' + tail
     if 'has no clear winter arrival' in en:
-        return (
-            f'{name_gu} માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી '
-            f'({k} eBird નોંધ; માસિક સંખ્યા તપાસો).' + tail
-        )
+        return f'{name_gu} માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી.' + tail
     m = re.search(r'first seen at Nal Sarovar in (\w+) and is regular from (\w+)', en)
     return (
         f'{name_gu} નળ સરોવરમાં સૌપ્રથમ {MONTHS[m.group(1)]}માં જોવા મળે છે અને '
-        f'{MONTHS[m.group(2)]}થી નિયમિત જોવા મળે છે ({k} eBird નોંધ).' + tail
+        f'{MONTHS[m.group(2)]}થી નિયમિત જોવા મળે છે.' + tail
     )
 
 
@@ -386,3 +383,118 @@ def fun_fact(resident, dist_gu_short, start_gu):
         f'તે નળ સરોવર પહોંચવા {dist_gu_short} અંતર કાપે છે. '
         f'વતનથી નીકળવાનો સમય: {start_gu}.'
     )
+
+
+# ---------------------------------------------------------------------------
+# "In simple words" without source notes, and the size/weight texts
+# ---------------------------------------------------------------------------
+
+def clean_about(en):
+    """English description with no eBird counts and no 'bird list' source."""
+    s = re.sub(r'\s*\((?:\d[\d,]*) eBird records?(?:;[^)]*)?\)', '', en)
+    s = s.replace('It comes from: Colder', 'It comes from colder')
+    s = s.replace('It comes from: ', 'It comes from ')
+    m = re.search(r'Gujarat bird list calls it: (.*?)\.\s*$', s)
+    if m:
+        st = m.group(1)
+        art = 'an' if st[0].upper() in 'AEIOU' else 'a'
+        s = s[:m.start()] + f'It is {art} {st[0].lower() + st[1:]}.'
+    return s.strip()
+
+
+UNIT_WORDS = [
+    ('standing height', 'ઊભી ઊંચાઈ'), ('before migration', 'સ્થળાંતર પહેલાં'),
+    ('nominate race', 'મુખ્ય ઉપજાતિ'), ('incl. tail', 'પૂંછડી સહિત'),
+    ('wingspan', 'પાંખોનો ફેલાવો'), ('Length', 'લંબાઈ'), ('length', 'લંબાઈ'),
+    ('Height', 'ઊંચાઈ'), ('height', 'ઊંચાઈ'), ('Male', 'નર'), ('male', 'નર'),
+    ('female', 'માદા'), ('About', 'આશરે'), ('average', 'સરેરાશ'),
+    ('Average', 'સરેરાશ'), ('avg', 'સરેરાશ'), ('lean', 'દુબળું'),
+]
+
+
+def measure(en):
+    """Translates the Height/Size and Weight texts (numbers stay as they are)."""
+    s = en
+    s = re.sub(r'\(up to ([^)]*)\)', r'(\1 સુધી)', s)
+    for a, b in UNIT_WORDS:
+        s = re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])', b, s)
+    s = re.sub(r'(?<=\d)\s*cm\b', ' સેમી', s)
+    s = re.sub(r'(?<=\d)\s*kg\b', ' કિગ્રા', s)
+    s = re.sub(r'(?<=\d)\s*g\b', ' ગ્રામ', s)
+    s = re.sub(r'(?<=\d)\s*m\b', ' મી', s)
+    s = re.sub(r'\)\s+to\s+', ') થી ', s)
+    s = re.sub(r'\s+to\s+(?=[~\d])', ' થી ', s)
+    return s
+
+
+# ---------------------------------------------------------------------------
+# World population: digits only ("approx." where it is an estimate)
+# ---------------------------------------------------------------------------
+
+# Texts with no usable figure in the sheet, written as digits. The first group
+# turns the sheet's own words into numbers ("tens of thousands" = 10,000 to
+# 90,000). The second group had no figure at all, so a cautious lower bound
+# from general knowledge is used; please check these.
+POP_FIXED = {
+    'Several million (~3–6 million)': 'approx. 3,000,000–6,000,000',
+    'Not accurately counted; Europe alone 4,000–9,000 (2016)': 'approx. 4,000–9,000 (Europe only, 2016)',
+    'Not accurately counted (est. tens of thousands)': 'approx. 10,000–90,000',
+    'Not accurately counted (est. hundreds of thousands)': 'approx. 100,000–900,000',
+    'Several million (2 million+)': 'approx. 2,000,000+',
+    'Large (est. several million)': 'approx. 3,000,000+',
+    'Not accurately counted (est. 100,000+)': 'approx. 100,000+',
+    'Large (est. tens of millions)': 'approx. 10,000,000–90,000,000',
+    'Rare – only a few thousand mature individuals': 'approx. 2,000–5,000 mature individuals',
+    'Large (est. several hundred thousand to ~1 million)': 'approx. 300,000–1,000,000',
+    # no figure in the sheet: lower bounds
+    'Large; not accurately counted': 'approx. 1,000,000+',
+    'Large (millions); not precisely counted': 'approx. 1,000,000+',
+    'Large; not precisely counted': 'approx. 1,000,000+',
+    'Large; exact global count not available': 'approx. 100,000+',
+    'Large; exact count not available': 'approx. 100,000+',
+}
+
+
+def _expand(m):
+    def num(x):
+        if ',' in x:  # already a full number, e.g. 500,000
+            return x
+        v = round(float(x) * 1_000_000)
+        return f'{v:,}'
+    a, b = m.group(1), m.group(2)
+    return num(a) + ('–' + num(b) if b else '')
+
+
+def pop_en(en):
+    """World population as digits. Estimates (~) become 'approx.'."""
+    en = en.strip()
+    if en in POP_FIXED:
+        return POP_FIXED[en]
+    s = re.sub(r'(\d[\d.,]*)(?:–(\d[\d.,]*))?\s*million', _expand, en)
+    s = s.replace('~', 'approx. ')
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _indian(m):
+    n = m.group(0).replace(',', '')
+    if len(n) <= 3 or not n.isdigit() or (',' not in m.group(0) and len(n) == 4):
+        return m.group(0)  # small numbers and years stay as they are
+    head, tail = n[:-3], n[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        parts.insert(0, head)
+    return ','.join(parts + [tail])
+
+
+def pop_gu(en):
+    """The same digits for Gujarati readers (lakh/crore comma grouping)."""
+    s = pop_en(en)
+    s = re.sub(r'\d[\d,]*', _indian, s)
+    for a, b in [('approx.', 'આશરે'), ('individuals', 'પક્ષીઓ'),
+                 ('breeding pairs', 'પ્રજનન જોડી'), ('mature', 'પુખ્ત'),
+                 ('total', 'કુલ'), ('Europe only', 'ફક્ત યુરોપમાં')]:
+        s = s.replace(a, b)
+    return s

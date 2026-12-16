@@ -358,6 +358,13 @@
 - **Purpose:** keep search and language always reachable and show there is more to read.
 - **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/guide.dart`.
 
+## [docs/bird-size-habitat-and-clean-description.md](docs/bird-size-habitat-and-clean-description.md)
+
+- **Covers:** five extra bird facts with Gujarati translation and the removal of eBird/source text from descriptions.
+- **How it works:** `tool/details.json` plus `tool/gujarati.py` feed `tool/gen.py` (app data) and `tool/merge_details.py` / `tool/xg.py` (Excel v2); the bird page shows them as extra rows.
+- **Purpose:** richer bird pages and a cleaner description for visitors.
+- **Interacts with:** `lib/birds.dart`, `lib/birds_data.dart`, `lib/bird_widgets.dart`, `tool/` scripts.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

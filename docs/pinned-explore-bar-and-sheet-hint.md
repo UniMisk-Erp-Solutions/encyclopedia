@@ -19,3 +19,6 @@ The pinned bar now shows a three-dots button (`more-menu`) instead of two round 
 
 ## Update 3
 The three-dots menu is now a glass card that scales in from the button: rounded, blurred, with a light-green icon chip per row, a divider and a small language tag (EN / ગુ) on the language row. Tapping outside closes it.
+
+## Update 4
+The bird sheet back button turns from clear glass to a solid dark circle (dark green on the dark theme, deep olive on the light theme) as the description scrolls up under it (`_BackButton`).

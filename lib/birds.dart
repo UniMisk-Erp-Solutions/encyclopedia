@@ -93,6 +93,11 @@ class Bird {
     required this.conservationText,
     required this.trend,
     required this.population,
+    required this.size,
+    required this.weight,
+    required this.breeding,
+    required this.mating,
+    required this.habitat,
     required this.photo,
     this.audio,
   });
@@ -122,6 +127,13 @@ class Bird {
   final Label conservationText;
   final Label trend;
   final Label population;
+
+  /// Body size, weight, breeding and mating seasons, and preferred habitat.
+  final Label size;
+  final Label weight;
+  final Label breeding;
+  final Label mating;
+  final Label habitat;
 
   /// Picture and bird call, under assets/. The call is missing for a few.
   final String photo;

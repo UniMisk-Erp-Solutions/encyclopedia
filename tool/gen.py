@@ -3,6 +3,7 @@ sys.path.insert(0,'C:/Users/Salomi/encyclopedia/tool')
 import gujarati as G
 sys.stdout.reconfigure(encoding='utf-8')
 R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
+DET={d['sr']:d for d in json.load(open('C:/Users/Salomi/encyclopedia/tool/details.json',encoding='utf-8'))}
 def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"
 def lab(s): return f"Label.same({q(s)})"
 def lab2(en,gu): return f"Label({q(en)}, {q(gu)})"
@@ -50,7 +51,7 @@ for d in R:
     out.append(f"    seasons: [Season.{sea}],")
     out.append(f"    diet: Diet.{diet(dt)},")
     out.append(f"    conservation: Conservation.{cons(ct)},")
-    out.append(f"    about: {lab2(d[9].strip(),G.about(d[9].strip(),name_gu,loc_gu))},")
+    out.append(f"    about: {lab2(G.clean_about(d[9].strip()),G.about(d[9].strip(),name_gu,loc_gu))},")
     out.append(f"    arrives: {lab2(arr.strip(),G.ARRIVES[arr.strip()])},")
     out.append(f"    funFact: {lab2(fun,fun_gu)},")
     out.append(f"    startMonth: {lab2(sm,sm_gu)},")
@@ -59,7 +60,13 @@ for d in R:
     out.append(f"    dietText: {lab2(dt,G.DIET[n])},")
     out.append(f"    conservationText: {lab2(ct,G.CONSERVATION[ct])},")
     out.append(f"    trend: {lab2(trend,G.TREND[trend])},")
-    out.append(f"    population: {lab2(pop,G.POPULATION[pop])},")
+    out.append(f"    population: {lab2(G.pop_en(pop),G.pop_gu(pop))},")
+    x=DET[n]
+    out.append(f"    size: {lab2(x['height_en'],x['height_gu'])},")
+    out.append(f"    weight: {lab2(x['weight_en'],x['weight_gu'])},")
+    out.append(f"    breeding: {lab2(x['breeding_en'],x['breeding_gu'])},")
+    out.append(f"    mating: {lab2(x['mating_en'],x['mating_gu'])},")
+    out.append(f"    habitat: {lab2(x['habitat_en'],x['habitat_gu'])},")
     out.append(f"    photo: {q(pic)},")
     if aud: out.append(f"    audio: {q(aud)},")
     out.append("  ),")
