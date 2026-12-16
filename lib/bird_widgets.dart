@@ -232,13 +232,15 @@ class _MenuCard extends StatelessWidget {
         width: 540,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(52),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.28),
-              blurRadius: 60,
-              offset: const Offset(0, 24),
-            ),
-          ],
+          boxShadow: Kiosk.lite
+              ? null
+              : [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.28),
+                    blurRadius: 60,
+                    offset: const Offset(0, 24),
+                  ),
+                ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(52),
@@ -465,12 +467,12 @@ class _SearchFieldState extends State<_SearchField> {
     }
   }
 
-  /// Can only take focus right after the visitor touches the search bar.
-  /// Otherwise Flutter hands focus back to it whenever a sheet or the bird
-  /// card closes, which opened the keyboard by itself.
-  late final FocusNode _focus = FocusNode(canRequestFocus: false)
+  /// Skipped when Flutter looks for something to focus by itself (for example
+  /// when a sheet or the bird card closes), which opened the keyboard on its
+  /// own. A touch on the box still focuses it, as often as the visitor likes.
+  late final FocusNode _focus = FocusNode(skipTraversal: true)
     ..addListener(() {
-      if (!_focus.hasFocus) _focus.canRequestFocus = false;
+      if (_focus.hasFocus) widget.controller.searchFocused.value++;
     });
 
   @override
@@ -481,8 +483,6 @@ class _SearchFieldState extends State<_SearchField> {
     super.dispose();
   }
 
-  void _allowFocus(PointerDownEvent _) => _focus.canRequestFocus = true;
-
   void _clear() {
     _text.clear();
     widget.controller.setQuery('');
@@ -492,47 +492,44 @@ class _SearchFieldState extends State<_SearchField> {
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
-    return Listener(
-      onPointerDown: _allowFocus,
-      child: Glass(
-        onTap: () => _focus.requestFocus(),
-        padding: const EdgeInsets.only(left: 30, right: 10),
-        child: SizedBox(
-          height: 92,
-          child: Row(
-            children: [
-              Icon(Icons.search, size: 42, color: Kiosk.sage),
-              const SizedBox(width: 12),
-              Expanded(
-                child: TextField(
-                  key: const Key('search-field'),
-                  controller: _text,
-                  focusNode: _focus,
-                  onChanged: c.setQuery,
-                  textInputAction: TextInputAction.search,
-                  onTapOutside: (_) => _focus.unfocus(),
-                  cursorColor: Kiosk.cream,
-                  style: Kiosk.sans(36),
-                  decoration: InputDecoration(
-                    isCollapsed: true,
-                    border: InputBorder.none,
-                    hintText: c.t('Search birds', 'પક્ષી શોધો'),
-                    hintStyle: Kiosk.sans(36, color: Kiosk.sage),
-                  ),
+    return Glass(
+      onTap: () => _focus.requestFocus(),
+      padding: const EdgeInsets.only(left: 30, right: 10),
+      child: SizedBox(
+        height: 92,
+        child: Row(
+          children: [
+            Icon(Icons.search, size: 42, color: Kiosk.sage),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                key: const Key('search-field'),
+                controller: _text,
+                focusNode: _focus,
+                onChanged: c.setQuery,
+                textInputAction: TextInputAction.search,
+                onTapOutside: (_) => _focus.unfocus(),
+                cursorColor: Kiosk.cream,
+                style: Kiosk.sans(36),
+                decoration: InputDecoration(
+                  isCollapsed: true,
+                  border: InputBorder.none,
+                  hintText: c.t('Search birds', 'પક્ષી શોધો'),
+                  hintStyle: Kiosk.sans(36, color: Kiosk.sage),
                 ),
               ),
-              if (c.query.isNotEmpty)
-                GestureDetector(
-                  key: const Key('clear-search'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _clear,
-                  child: SizedBox.square(
-                    dimension: 72,
-                    child: Icon(Icons.close, size: 38, color: Kiosk.cream),
-                  ),
+            ),
+            if (c.query.isNotEmpty)
+              GestureDetector(
+                key: const Key('clear-search'),
+                behavior: HitTestBehavior.opaque,
+                onTap: _clear,
+                child: SizedBox.square(
+                  dimension: 72,
+                  child: Icon(Icons.close, size: 38, color: Kiosk.cream),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
@@ -1092,9 +1089,21 @@ void openHelpSheet(BuildContext context, KioskController controller) {
 /// The bird sheet's back button. It is clear glass at the top; once the
 /// page is scrolled up under it, it turns solid dark so it stays easy to see.
 class _BackButton extends StatelessWidget {
-  const _BackButton({required this.scroll});
+  const _BackButton({
+    required this.scroll,
+    this.buttonKey = const Key('back'),
+    this.onTap,
+    this.label,
+  });
 
   final ScrollController scroll;
+  final Key buttonKey;
+
+  /// Defaults to closing the page.
+  final VoidCallback? onTap;
+
+  /// Text shown instead of the back arrow (the language button).
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -1110,9 +1119,9 @@ class _BackButton extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             GlassCircle(
-              key: const Key('back'),
+              key: buttonKey,
               size: 100,
-              onTap: () => Navigator.of(context).pop(),
+              onTap: onTap ?? () => Navigator.of(context).pop(),
               child: const SizedBox(),
             ),
             IgnorePointer(
@@ -1127,11 +1136,21 @@ class _BackButton extends StatelessWidget {
               ),
             ),
             IgnorePointer(
-              child: Icon(
-                Icons.arrow_back_ios_new,
-                size: 40,
-                color: Color.lerp(Kiosk.cream, icon, t),
-              ),
+              child: label == null
+                  ? Icon(
+                      Icons.arrow_back_ios_new,
+                      size: 40,
+                      color: Color.lerp(Kiosk.cream, icon, t),
+                    )
+                  : Text(
+                      label!,
+                      style: Kiosk.sans(
+                        38,
+                        color: Color.lerp(Kiosk.cream, icon, t),
+                        weight: FontWeight.w600,
+                        height: 1,
+                      ),
+                    ),
             ),
           ],
         );
@@ -1352,6 +1371,23 @@ class _BirdSheetState extends State<BirdSheet> {
                           child: guideTarget(
                             GuideTarget.sheetBack,
                             _BackButton(scroll: scroll),
+                          ),
+                        ),
+                        // Language button, top right: shows the language you will
+                        // switch to, like the one on the home screen.
+                        Positioned(
+                          right: 50,
+                          top: 88 + pad.top * full,
+                          child: ListenableBuilder(
+                            listenable: widget.controller,
+                            builder: (context, _) => _BackButton(
+                              scroll: scroll,
+                              buttonKey: const Key('sheet-language'),
+                              label: widget.controller.gujarati ? 'EN' : 'ગુ',
+                              onTap: () => widget.controller.setGujarati(
+                                !widget.controller.gujarati,
+                              ),
+                            ),
                           ),
                         ),
                         // At first, a bouncing arrow says there is more below.
@@ -1639,9 +1675,10 @@ class _FactsRow extends StatelessWidget {
                   child: Text(
                     title,
                     style: Kiosk.sans(
-                      30,
+                      32,
                       color: Kiosk.brandSubtitle,
-                      weight: FontWeight.w700,
+                      weight: FontWeight.w800,
+                      style: FontStyle.italic,
                     ),
                   ),
                 ),
@@ -1727,9 +1764,10 @@ class _DetailsCard extends StatelessWidget {
                 Text(
                   title,
                   style: Kiosk.sans(
-                    28,
+                    30,
                     color: Kiosk.brandSubtitle,
-                    weight: FontWeight.w700,
+                    weight: FontWeight.w800,
+                    style: FontStyle.italic,
                   ),
                 ),
                 const SizedBox(height: 6),

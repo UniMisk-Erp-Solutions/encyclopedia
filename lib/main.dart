@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
@@ -7,15 +8,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 import 'bird_widgets.dart';
+import 'exit_dialog.dart';
 import 'guide.dart';
 import 'idle.dart';
 import 'kiosk_controller.dart';
+import 'loading_screen.dart';
 import 'settings.dart';
 import 'prefs.dart';
 import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The loading picture's first frame is read at the same time as the saved
+  // settings, so the moving picture starts as early as possible.
+  final warm = warmLoadingGif();
   // Open in the theme the app was closed in.
   Kiosk.light = await Prefs.loadLight();
   Kiosk.lite = await Prefs.isLowEnd();
@@ -27,7 +33,9 @@ Future<void> main() async {
   }
   // Draw behind the status bar and the navigation bar, like an iPhone app.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  SystemChrome.setSystemUIOverlayStyle(_overlayStyle(Kiosk.light));
+  // The loading picture is light in both themes, so the bars match it first.
+  SystemChrome.setSystemUIOverlayStyle(_overlayStyle(true));
+  await warm;
   runApp(const KioskApp());
 }
 
@@ -46,10 +54,17 @@ SystemUiOverlayStyle _overlayStyle(bool light) => SystemUiOverlayStyle(
 const _canvasWidth = 1080.0;
 
 class KioskApp extends StatefulWidget {
-  const KioskApp({super.key, this.idleTimeout = defaultIdleTimeout});
+  const KioskApp({
+    super.key,
+    this.idleTimeout = defaultIdleTimeout,
+    this.showLoading = true,
+  });
 
   /// How long with no touches before returning to the home page.
   final Duration idleTimeout;
+
+  /// Whether the animated loading picture plays first (tests turn it off).
+  final bool showLoading;
 
   @override
   State<KioskApp> createState() => _KioskAppState();
@@ -59,10 +74,23 @@ class _KioskAppState extends State<KioskApp> {
   final _controller = KioskController();
   bool _light = Kiosk.light;
 
+  /// The loading picture is on top until it has played and faded away.
+  late bool _loading = widget.showLoading;
+
+  /// The home page is built a little after the loading picture starts, so
+  /// its work does not make the first turn of the animation stutter.
+  late bool _homeReady = !widget.showLoading;
+  Timer? _homeTimer;
+
   @override
   void initState() {
     super.initState();
     _controller.addListener(_onController);
+    if (!_homeReady) {
+      _homeTimer = Timer(loadingHomeDelay, () {
+        if (mounted) setState(() => _homeReady = true);
+      });
+    }
   }
 
   /// A theme change repaints every screen, sheet and the settings that are
@@ -83,8 +111,16 @@ class _KioskAppState extends State<KioskApp> {
     });
   }
 
+  void _loadingDone() {
+    // Free the animation's frames from memory.
+    loadingGif.evict();
+    SystemChrome.setSystemUIOverlayStyle(_overlayStyle(_light));
+    setState(() => _loading = false);
+  }
+
   @override
   void dispose() {
+    _homeTimer?.cancel();
     _controller.removeListener(_onController);
     _controller.dispose();
     super.dispose();
@@ -139,8 +175,12 @@ class _KioskAppState extends State<KioskApp> {
                 onIdle: _goHome,
                 child: Stack(
                   children: [
-                    child!,
+                    _homeReady ? child! : const SizedBox.expand(),
                     const Positioned.fill(child: GuideLayer()),
+                    if (_loading)
+                      Positioned.fill(
+                        child: LoadingScreen(onDone: _loadingDone),
+                      ),
                   ],
                 ),
               ),
@@ -163,7 +203,7 @@ class KioskShell extends StatefulWidget {
   State<KioskShell> createState() => _KioskShellState();
 }
 
-class _KioskShellState extends State<KioskShell> {
+class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
   KioskController get _controller => widget.controller;
 
   /// How far the home screen is scrolled; blurs the photo.
@@ -173,6 +213,22 @@ class _KioskShellState extends State<KioskShell> {
   void initState() {
     super.initState();
     _controller.startStaging();
+    WidgetsBinding.instance.addObserver(this);
+    // Tell Android that the app handles Back itself (the exit question and
+    // closing sheets). Flutter sends this too, but if its message comes
+    // before the app has fully started it is ignored and Back would close the
+    // app at once, so it is repeated a moment later and on every return.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _claimBack());
+    Future.delayed(const Duration(milliseconds: 1500), _claimBack);
+  }
+
+  void _claimBack() {
+    if (mounted) SystemNavigator.setFrameworkHandlesBack(true);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _claimBack();
   }
 
   @override
@@ -183,8 +239,20 @@ class _KioskShellState extends State<KioskShell> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _homeScroll.dispose();
     super.dispose();
+  }
+
+  bool _asking = false;
+
+  /// Back was pressed on the home page: ask before leaving the app.
+  Future<void> _confirmExit(BuildContext context) async {
+    if (_asking) return;
+    _asking = true;
+    final leave = await askToExit(context, _controller);
+    _asking = false;
+    if (leave) SystemNavigator.pop();
   }
 
   @override
@@ -193,15 +261,21 @@ class _KioskShellState extends State<KioskShell> {
       listenable: _controller,
       builder: (context, _) {
         final c = _controller;
-        return Scaffold(
-          backgroundColor: Kiosk.background,
-          body: Stack(
-            children: [
-              Positioned.fill(child: _Backdrop(scroll: _homeScroll)),
-              Positioned.fill(
-                child: HomeTab(controller: c, scroll: _homeScroll),
-              ),
-            ],
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _confirmExit(context);
+          },
+          child: Scaffold(
+            backgroundColor: Kiosk.background,
+            body: Stack(
+              children: [
+                Positioned.fill(child: _Backdrop(scroll: _homeScroll)),
+                Positioned.fill(
+                  child: HomeTab(controller: c, scroll: _homeScroll),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -592,7 +666,40 @@ class _HomeTabState extends State<HomeTab> {
       }
     });
     _seenResets = widget.controller.resets;
+    _lastQuery = widget.controller.query;
     widget.controller.addListener(_onController);
+    widget.controller.searchFocused.addListener(_onSearchFocused);
+  }
+
+  String _lastQuery = '';
+
+  /// The scroll position where the Explore bar is pinned at the top.
+  double _pinnedTarget = 0;
+
+  /// Scrolls so the Explore bar sits at the top, above the keyboard, with the
+  /// results under it. [onlyUp] never scrolls back down the list.
+  void _scrollToSearch({required bool onlyUp}) {
+    if (!mounted || !_scrollController.hasClients) return;
+    final pos = _scrollController.position;
+    final target = _pinnedTarget.clamp(0.0, pos.maxScrollExtent);
+    final gap = target - pos.pixels;
+    if (gap.abs() < 4 || (onlyUp && gap < 0)) return;
+    _scrollController.animateTo(
+      target,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  /// The visitor touched the search box: once the keyboard is up, scroll the
+  /// box to the top of the screen.
+  void _onSearchFocused() {
+    for (final ms in const [320, 700]) {
+      Future.delayed(
+        Duration(milliseconds: ms),
+        () => _scrollToSearch(onlyUp: true),
+      );
+    }
   }
 
   int _seenResets = 0;
@@ -600,6 +707,16 @@ class _HomeTabState extends State<HomeTab> {
 
   /// After the idle reset, scroll back up to the hero.
   void _onController() {
+    // New search text: show the first results under the Explore bar.
+    final query = widget.controller.query;
+    if (query != _lastQuery) {
+      _lastQuery = query;
+      if (query.trim().isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _scrollToSearch(onlyUp: false),
+        );
+      }
+    }
     final resets = widget.controller.resets;
     if (resets == _seenResets) return;
     _seenResets = resets;
@@ -609,6 +726,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   void dispose() {
     widget.controller.removeListener(_onController);
+    widget.controller.searchFocused.removeListener(_onSearchFocused);
     _scrollController.dispose();
     super.dispose();
   }
@@ -618,6 +736,8 @@ class _HomeTabState extends State<HomeTab> {
     final c = widget.controller;
     final height = MediaQuery.sizeOf(context).height;
     final heroHeight = max(height * 0.52, 1040.0);
+    _pinnedTarget =
+        heroHeight + _barGap - (MediaQuery.paddingOf(context).top + 20);
 
     final heroText = Column(
       mainAxisSize: MainAxisSize.min,
@@ -639,6 +759,15 @@ class _HomeTabState extends State<HomeTab> {
       ],
     );
 
+    return _buildPage(c, height, heroHeight, heroText);
+  }
+
+  Widget _buildPage(
+    KioskController c,
+    double height,
+    double heroHeight,
+    Widget heroText,
+  ) {
     return Stack(
       children: [
         SingleChildScrollView(
@@ -668,7 +797,10 @@ class _HomeTabState extends State<HomeTab> {
                 ),
               ),
               _GlassSheet(
-                minHeight: height - heroHeight,
+                // Always a screen tall (plus a little), whatever the keyboard does, so
+                // the list can scroll until the Explore bar is at the top and
+                // does not jump when the keyboard opens or closes.
+                minHeight: height + 160,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

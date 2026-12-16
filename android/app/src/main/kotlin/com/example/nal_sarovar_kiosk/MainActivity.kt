@@ -21,7 +21,11 @@ class MainActivity : FlutterActivity() {
                         val info = android.app.ActivityManager.MemoryInfo()
                         am.getMemoryInfo(info)
                         // A 4 GB phone reports about 3.5 to 3.9 GB.
-                        result.success(am.isLowRamDevice || info.totalMem < 4_700_000_000L)
+                        // Also when the phone is nearly out of storage (under 2 GB free).
+                        val free = android.os.StatFs(filesDir.path).availableBytes
+                        result.success(
+                            am.isLowRamDevice || info.totalMem < 4_700_000_000L || free < 2_000_000_000L
+                        )
                     }
                     "setLight" -> {
                         prefs.edit().putBoolean("light", call.arguments as Boolean).apply()

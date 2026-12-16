@@ -144,6 +144,59 @@ class Bird {
       int.parse(RegExp(r'(\d+)\.webp').firstMatch(photo)!.group(1)!);
 }
 
+/// Search text with the differences people do not mean removed: capitals,
+/// apostrophes, hyphens, extra spaces and the invisible joiner marks some
+/// Gujarati keyboards add. "Baillon's" and "baillons" are the same.
+String normalizeSearch(String s) => s
+    .toLowerCase()
+    .replaceAll(RegExp("[\u2019'`\u00b4\u200b\u200c\u200d]"), '')
+    .replaceAll(RegExp(r'[-\u2013_/.,()]'), ' ')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
+
+final _primary = Expando<String>('primary');
+final _secondary = Expando<String>('secondary');
+
+extension BirdSearch on Bird {
+  /// What a search matches first: the names in both languages.
+  String get _primaryText =>
+      _primary[this] ??= normalizeSearch('${name.en} ${name.gu} $scientific');
+
+  /// Other things a visitor may type: winter or resident, Europe, habitat...
+  String get _secondaryText => _secondary[this] ??= normalizeSearch(
+    [
+      status.label.en,
+      status.label.gu,
+      arrives.en,
+      arrives.gu,
+      startLocation.en,
+      startLocation.gu,
+      for (final o in origins) ...[o.label.en, o.label.gu],
+      dietText.en,
+      dietText.gu,
+      habitat.en,
+      habitat.gu,
+    ].join(' '),
+  );
+
+  /// 0 when every word is in the name, 1 when every word is somewhere in the
+  /// bird's details, null when some word matches nothing.
+  int? searchRank(List<String> words) {
+    final p = _primaryText;
+    final pNoSpace = p.replaceAll(' ', '');
+    final both = '$p $_secondaryText';
+    var inName = true;
+    for (final w in words) {
+      final nameHit = p.contains(w) || pNoSpace.contains(w.replaceAll(' ', ''));
+      if (!nameHit) {
+        inName = false;
+        if (!both.contains(w)) return null;
+      }
+    }
+    return inName ? 0 : 1;
+  }
+}
+
 /// The choices made in the Filter sheet. Within one group any ticked value
 /// matches; across groups every group must match.
 class BirdFilter {

@@ -5,6 +5,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'theme.dart';
+
 class WetlandMap extends StatefulWidget {
   const WetlandMap({super.key, required this.youAreHere});
 
@@ -19,7 +21,14 @@ class _WetlandMapState extends State<WetlandMap>
   late final AnimationController _wind = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 5),
-  )..repeat();
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // The swaying reeds redraw every frame, so a low-end phone keeps them still.
+    if (!Kiosk.lite) _wind.repeat();
+  }
 
   @override
   void dispose() {

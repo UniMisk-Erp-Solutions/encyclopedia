@@ -132,6 +132,7 @@ const birds = <Bird>[
     mating: Label('Group courtship \'marching\' displays before nesting', 'માળો બાંધતા પહેલાં ટોળામાં \'કૂચ\' કરવાનું પ્રણય પ્રદર્શન'),
     habitat: Label('Shallow saline/alkaline lagoons, salt pans, mudflats, estuaries', 'છીછરાં ખારાં/ક્ષારવાળાં સરોવરો, મીઠાના અગરો, કાદવવાળાં મેદાનો, નદીમુખ પ્રદેશો'),
     photo: 'assets/birds/5.webp',
+    audio: 'assets/audio/5.mp3',
   ),
   Bird(
     name: Label('Lesser Flamingo', 'નાનો સુરખાબ'),

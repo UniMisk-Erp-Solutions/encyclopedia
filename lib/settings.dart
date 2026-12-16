@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'bird_widgets.dart' show sheetHandle, showGlassSheet;
+import 'exit_dialog.dart';
 import 'kiosk_controller.dart';
 import 'theme.dart';
 
@@ -339,7 +340,9 @@ class _StaffSettings extends StatelessWidget {
             const SizedBox(height: 24),
             OutlinedButton.icon(
               key: const Key('exit-app'),
-              onPressed: exitApplication,
+              onPressed: () async {
+                if (await askToExit(context, c)) exitApplication();
+              },
               style: OutlinedButton.styleFrom(
                 foregroundColor: _danger,
                 side: BorderSide(

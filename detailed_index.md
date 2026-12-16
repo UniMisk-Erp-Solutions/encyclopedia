@@ -400,6 +400,41 @@
 - **Purpose:** polish of the bird page and the app's identity.
 - **Interacts with:** `lib/theme.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/`.
 
+## [docs/search-and-sheet-language-button.md](docs/search-and-sheet-language-button.md)
+
+- **Covers:** the improved bird search and the language button on the bird page.
+- **How it works:** `normalizeSearch` and `BirdSearch.searchRank` in `lib/birds.dart` rank matches; `shownBirds` in `lib/kiosk_controller.dart` uses them; `_BackButton` in `lib/bird_widgets.dart` is reused for the language button.
+- **Purpose:** searches that find what visitors mean, and switching language without leaving a bird.
+- **Interacts with:** `lib/birds.dart`, `lib/kiosk_controller.dart`, `lib/bird_widgets.dart`.
+
+## [docs/animated-loading-screen.md](docs/animated-loading-screen.md)
+
+- **Covers:** the animated loading picture shown at app start.
+- **How it works:** the still first frame is the Android launch picture; `lib/loading_screen.dart` then plays `assets/splash/loading.gif` in the same layout for 3.2 seconds and fades out; `KioskApp` in `lib/main.dart` shows it on top of the home page while the home page loads underneath.
+- **Purpose:** a branded, smooth opening instead of a black screen.
+- **Interacts with:** `lib/main.dart`, `lib/loading_screen.dart`, `android/app/src/main/res/drawable*/launch_background.xml`, `pubspec.yaml`, `test/widget_test.dart`.
+
+## [docs/release-build-and-low-end-mode.md](docs/release-build-and-low-end-mode.md)
+
+- **Covers:** the release (optimised) build and the low-end mode.
+- **How it works:** `isLowEnd` in `MainActivity.kt` (memory under about 4.7 GB, low-RAM flag, or under 2 GB free storage) sets `Kiosk.lite`, which `lib/theme.dart`, `lib/main.dart`, `lib/bird_widgets.dart` and `lib/wetland_map.dart` read to drop blur, shadows and endless animations.
+- **Purpose:** smooth running on 4 GB and low-storage phones.
+- **Interacts with:** `android/app/src/main/kotlin/.../MainActivity.kt`, `lib/theme.dart`, `lib/wetland_map.dart`, `docs/animated-loading-screen.md`.
+
+## [docs/search-keyboard-scroll-and-flamingo-voice.md](docs/search-keyboard-scroll-and-flamingo-voice.md)
+
+- **Covers:** the search scrolling above the keyboard and the Greater Flamingo audio.
+- **How it works:** the search box signals the home page (`KioskController.searchFocused`), which scrolls the list so the Explore bar pins at the top; the sheet grows to the visible area while the keyboard is open; `assets/audio/5.mp3` is linked in `lib/birds_data.dart`.
+- **Purpose:** results stay visible while typing; every bird with a recording can play it.
+- **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/birds_data.dart`, `assets/audio/`.
+
+## [docs/exit-confirmation-and-heading-weight.md](docs/exit-confirmation-and-heading-weight.md)
+
+- **Covers:** the exit confirmation box and the heading style change.
+- **How it works:** `KioskShell` in `lib/main.dart` wraps the home page in a `PopScope` that blocks the system Back, shows `_ExitDialog`, and calls `SystemNavigator.pop()` only on Exit; `_FactsRow` and `_DetailsCard` in `lib/bird_widgets.dart` use weight 800 and sizes 31 and 29.
+- **Purpose:** stops accidental exits from a public kiosk; clearer headings.
+- **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, `lib/theme.dart`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

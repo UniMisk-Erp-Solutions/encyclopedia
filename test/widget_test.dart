@@ -84,7 +84,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
 
-      await tester.pumpWidget(const KioskApp());
+      await tester.pumpWidget(const KioskApp(showLoading: false));
       expect(find.text('Explore the Birds'), findsOneWidget);
       // Only the first two rows are built at first (4 cards in 2 columns).
       expect(find.byType(BirdCard), findsNWidgets(4));
@@ -202,7 +202,9 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     }
 
-    await tester.pumpWidget(const KioskApp(idleTimeout: Duration(minutes: 10)));
+    await tester.pumpWidget(
+      const KioskApp(idleTimeout: Duration(minutes: 10), showLoading: false),
+    );
 
     // A search and a bird sheet are open.
     await tester.enterText(find.byKey(const Key('search-field')), 'crane');
@@ -235,7 +237,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const KioskApp());
+    await tester.pumpWidget(const KioskApp(showLoading: false));
     await tester.enterText(find.byKey(const Key('search-field')), 'crane');
     await tester.pump(const Duration(seconds: 1));
     // The Home button shows once the Explore bar is pinned at the top.

@@ -46,6 +46,10 @@ class KioskController extends ChangeNotifier {
   /// What is typed in the search bar.
   String get query => _query;
 
+  /// Counts the times the search box was touched, so the home page can
+  /// scroll the box up above the keyboard.
+  final searchFocused = ValueNotifier<int>(0);
+
   /// English or Gujarati version of a piece of screen text.
   String t(String en, String gu) => _gujarati ? gu : en;
 
@@ -96,27 +100,33 @@ class KioskController extends ChangeNotifier {
 
   @override
   void dispose() {
+    searchFocused.dispose();
     _restTimer?.cancel();
     super.dispose();
   }
 
   /// Birds after the filter, the search text and the sort order.
   List<Bird> get shownBirds {
-    final q = _query.trim().toLowerCase();
+    final words = normalizeSearch(_query)
+        .split(' ')
+        .where((w) => w.isNotEmpty)
+        .toList();
     final list = visibleBirds(
       _filter,
       ascending: _ascending,
       shuffleSeed: _ascending ? _shuffleSeed : null,
     );
-    if (q.isEmpty) return list;
-    return list
-        .where(
-          (b) =>
-              b.name.en.toLowerCase().contains(q) ||
-              b.name.gu.contains(q) ||
-              b.scientific.toLowerCase().contains(q),
-        )
-        .toList();
+    if (words.isEmpty) return list;
+    // Birds whose name matches come first, then ones matching their details;
+    // each group keeps the chosen sort order.
+    final name = <Bird>[];
+    final other = <Bird>[];
+    for (final b in list) {
+      final rank = b.searchRank(words);
+      if (rank == 0) name.add(b);
+      if (rank == 1) other.add(b);
+    }
+    return [...name, ...other];
   }
 
   void setGujarati(bool value) {
