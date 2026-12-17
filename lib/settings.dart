@@ -17,53 +17,22 @@ import 'theme.dart';
 /// Demo password. Change it before the kiosk goes live.
 const staffPassword = '12345';
 
-/// How long the logo must be held to open staff settings.
-const staffHoldTime = Duration(seconds: 2);
-
-/// Wraps [child] (the logo) so that holding it for [staffHoldTime] opens the
-/// staff login. A normal tap does nothing, so visitors won't notice it.
-class StaffHold extends StatefulWidget {
+/// Wraps [child] (the Forest Department logo) so that touching it opens the
+/// staff login. Nothing shows that the logo is a button, and the settings
+/// stay behind the staff password.
+class StaffHold extends StatelessWidget {
   const StaffHold({super.key, required this.controller, required this.child});
 
   final KioskController controller;
   final Widget child;
 
   @override
-  State<StaffHold> createState() => _StaffHoldState();
-}
-
-class _StaffHoldState extends State<StaffHold> {
-  Timer? _timer;
-
-  void _down(PointerDownEvent _) {
-    _timer?.cancel();
-    _timer = Timer(staffHoldTime, () {
-      if (!mounted) return;
-      HapticFeedback.mediumImpact();
-      openStaffSettings(context, widget.controller);
-    });
-  }
-
-  void _up(PointerEvent _) {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Listener(
+    return GestureDetector(
       key: const Key('staff-hold'),
       behavior: HitTestBehavior.opaque,
-      onPointerDown: _down,
-      onPointerUp: _up,
-      onPointerCancel: _up,
-      child: widget.child,
+      onTap: () => openStaffSettings(context, controller),
+      child: child,
     );
   }
 }

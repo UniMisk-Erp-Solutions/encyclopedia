@@ -154,8 +154,8 @@ void main() {
       await settle();
       expect(find.text('Welcome to Nal Sarovar'), findsNothing);
 
-      // Staff settings: hold the logo 2 s, wrong then right password,
-      // switch to 3 columns.
+      // Staff settings: hold the Forest Department logo 2 s, wrong then
+      // right password, switch to 3 columns.
       final hold = await tester.startGesture(
         tester.getCenter(find.byKey(const Key('staff-hold'))),
       );

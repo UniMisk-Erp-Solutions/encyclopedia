@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'art.dart';
 import 'bird_widgets.dart';
 import 'exit_dialog.dart';
 import 'guide.dart';
@@ -411,10 +410,14 @@ class _Header extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-            'assets/logos/forest_dept.png',
-            height: 88,
-            cacheHeight: 176,
+          // Touching the Forest Department logo opens the staff settings.
+          StaffHold(
+            controller: c,
+            child: Image.asset(
+              'assets/logos/forest_dept.png',
+              height: 88,
+              cacheHeight: 176,
+            ),
           ),
           Image.asset(
             Kiosk.light
@@ -431,23 +434,6 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(60, 22, 60, 28),
       child: Row(
         children: [
-          // Hold for 2 seconds to open the staff settings.
-          StaffHold(controller: c, child: const LogoBird(size: 110)),
-          const SizedBox(width: 24),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                c.t('Nal Sarovar', 'નળ સરોવર'),
-                style: Kiosk.serif(50, weight: FontWeight.w400, height: 1.1),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                c.t('Bird Sanctuary', 'પક્ષી અભયારણ્ય'),
-                style: Kiosk.sans(33, color: Kiosk.brandSubtitle, height: 1.2),
-              ),
-            ],
-          ),
           const Spacer(),
           // Shows the language you will switch to.
           guideTarget(

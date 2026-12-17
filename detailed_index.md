@@ -435,6 +435,13 @@
 - **Purpose:** stops accidental exits from a public kiosk; clearer headings.
 - **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, `lib/theme.dart`.
 
+## [docs/header-staff-logo.md](docs/header-staff-logo.md)
+
+- **Covers:** the home header change and the new way into the staff settings.
+- **How it works:** `_Header` in `lib/main.dart` no longer draws the bird logo or the Nal Sarovar / Bird Sanctuary text; `StaffHold` in `lib/settings.dart` wraps the Forest Department logo and calls `openStaffSettings` after a 2 second hold, which still asks for the staff password.
+- **Purpose:** a cleaner top bar, and a simple hidden entry for staff.
+- **Interacts with:** `lib/main.dart`, `lib/settings.dart`, `test/widget_test.dart`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

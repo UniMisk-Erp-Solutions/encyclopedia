@@ -35,5 +35,6 @@
 - [docs/release-build-and-low-end-mode.md](release-build-and-low-end-mode.md): Installing a fast release build and what low-end mode (4 GB or low storage phones) turns off.
 - [docs/search-keyboard-scroll-and-flamingo-voice.md](search-keyboard-scroll-and-flamingo-voice.md): Search scrolls above the keyboard and works when scrolled down; Greater Flamingo voice added.
 - [docs/exit-confirmation-and-heading-weight.md](exit-confirmation-and-heading-weight.md): An "Are you sure?" box when leaving the app, and bolder, 1 px bigger About headings.
+- [docs/header-staff-logo.md](header-staff-logo.md): The bird logo and title are removed from the home header; holding the Forest Department logo for 2 seconds opens the staff settings.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.
