@@ -410,7 +410,7 @@
 ## [docs/animated-loading-screen.md](docs/animated-loading-screen.md)
 
 - **Covers:** the animated loading picture shown at app start.
-- **How it works:** the still first frame is the Android launch picture; `lib/loading_screen.dart` then plays `assets/splash/loading.gif` in the same layout for 3.2 seconds and fades out; `KioskApp` in `lib/main.dart` shows it on top of the home page while the home page loads underneath.
+- **How it works:** the still first frame is the Android launch picture; `lib/loading_screen.dart` then plays `assets/splash/loading.webp` in the same layout for 3.2 seconds and fades out; `KioskApp` in `lib/main.dart` shows it on top of the home page while the home page loads underneath.
 - **Purpose:** a branded, smooth opening instead of a black screen.
 - **Interacts with:** `lib/main.dart`, `lib/loading_screen.dart`, `android/app/src/main/res/drawable*/launch_background.xml`, `pubspec.yaml`, `test/widget_test.dart`.
 

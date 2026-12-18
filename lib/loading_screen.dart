@@ -8,7 +8,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 /// The moving picture: 16 frames, 1.6 seconds, repeating.
-const loadingGif = AssetImage('assets/splash/loading.gif');
+const loadingGif = AssetImage('assets/splash/loading.webp');
 
 /// How long it stays: two full turns of the animation.
 const loadingShowFor = Duration(milliseconds: 3200);
