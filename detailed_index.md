@@ -442,6 +442,27 @@
 - **Purpose:** a cleaner top bar, and a simple hidden entry for staff.
 - **Interacts with:** `lib/main.dart`, `lib/settings.dart`, `test/widget_test.dart`.
 
+## [docs/language-button-icon.md](docs/language-button-icon.md)
+
+- **Covers:** the new look of the language switch buttons.
+- **How it works:** `_Header` in `lib/main.dart` and the bird page's `_BackButton` in `lib/bird_widgets.dart` draw `LanguageIcon` (theme.dart, `assets/logos/language.png` tinted to the theme colour, original ring removed); the three-dots menu row shows the target language name only.
+- **Purpose:** a cleaner, language-neutral button.
+- **Interacts with:** `lib/main.dart`, `lib/bird_widgets.dart`, the Help sheet text and the guided tour's Language step.
+
+## [docs/gujarati-keyboard-and-exact-search.md](docs/gujarati-keyboard-and-exact-search.md)
+
+- **Covers:** the Gujarati on-screen keyboard and the new search rule.
+- **How it works:** in Gujarati mode the search box hides the phone keyboard and `lib/gujarati_keyboard.dart` (shown by `KioskShell` when `KioskController.gujaratiKeyboard`) edits the query; `Bird.matchesName` in `lib/birds.dart` keeps a bird only if the typed text is an unbroken run inside its English, Gujarati or scientific name; `KioskController.shownBirds` applies it.
+- **Purpose:** typing in Gujarati whatever the phone has installed, and predictable name-only search results.
+- **Interacts with:** `lib/bird_widgets.dart` (search box), `lib/main.dart`, `lib/kiosk_controller.dart`, `lib/birds.dart`.
+
+## [docs/details-card-blur-and-sort-icon.md](docs/details-card-blur-and-sort-icon.md)
+
+- **Covers:** three visual changes on the bird page and the sort button.
+- **How it works:** `_DetailsCard` uses weight 300 values and 31 px headings; `openBirdSheet` pushes `_BlurredSheetRoute`, whose `buildModalBarrier` adds a `BackdropFilter` blur (stronger dim instead on low-end phones); the sort button in `BirdControls` shows a turning `Icons.autorenew_rounded` with AZ/ZA text, driven by `KioskController.sortTaps` and `ascending`.
+- **Purpose:** easier reading of the details, a clear focus on the open bird page, and a sort button whose state is readable.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/theme.dart` (`Kiosk.lite`).
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

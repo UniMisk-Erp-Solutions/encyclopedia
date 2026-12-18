@@ -29,7 +29,7 @@ The number comes from `KioskController.firstCards` (= columns × 2).
 4. The guided tour starts (it points at the whole list).
 5. 3 seconds pass with no touch (a fallback so the page is complete).
 
-After the idle reset (10 minutes with no touches) the page goes back to the
+After the idle reset (5 minutes with no touches) the page goes back to the
 first cards and the same staging starts again (`startStaging()`).
 
 The bird sheet itself is built only when a bird is opened (it was already),

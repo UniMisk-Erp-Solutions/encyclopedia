@@ -154,47 +154,22 @@ String normalizeSearch(String s) => s
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 
-final _primary = Expando<String>('primary');
-final _secondary = Expando<String>('secondary');
+final _names = Expando<List<String>>('names');
 
 extension BirdSearch on Bird {
-  /// What a search matches first: the names in both languages.
-  String get _primaryText =>
-      _primary[this] ??= normalizeSearch('${name.en} ${name.gu} $scientific');
+  /// The three names a search can match, each on its own: the English name,
+  /// the Gujarati name and the scientific name.
+  List<String> get _nameTexts => _names[this] ??= [
+    normalizeSearch(name.en),
+    normalizeSearch(name.gu),
+    normalizeSearch(scientific),
+  ];
 
-  /// Other things a visitor may type: winter or resident, Europe, habitat...
-  String get _secondaryText => _secondary[this] ??= normalizeSearch(
-    [
-      status.label.en,
-      status.label.gu,
-      arrives.en,
-      arrives.gu,
-      startLocation.en,
-      startLocation.gu,
-      for (final o in origins) ...[o.label.en, o.label.gu],
-      dietText.en,
-      dietText.gu,
-      habitat.en,
-      habitat.gu,
-    ].join(' '),
-  );
-
-  /// 0 when every word is in the name, 1 when every word is somewhere in the
-  /// bird's details, null when some word matches nothing.
-  int? searchRank(List<String> words) {
-    final p = _primaryText;
-    final pNoSpace = p.replaceAll(' ', '');
-    final both = '$p $_secondaryText';
-    var inName = true;
-    for (final w in words) {
-      final nameHit = p.contains(w) || pNoSpace.contains(w.replaceAll(' ', ''));
-      if (!nameHit) {
-        inName = false;
-        if (!both.contains(w)) return null;
-      }
-    }
-    return inName ? 0 : 1;
-  }
+  /// True when [query] (already put through [normalizeSearch]) appears as one
+  /// unbroken run of characters inside one of the names. "abc" finds a name
+  /// with "abc" in it, not a name that has an a, a b and a c in different
+  /// places. Only names are searched, not the other details.
+  bool matchesName(String query) => _nameTexts.any((t) => t.contains(query));
 }
 
 /// The choices made in the Filter sheet. Within one group any ticked value

@@ -107,27 +107,33 @@ class KioskController extends ChangeNotifier {
 
   /// Birds after the filter, the search text and the sort order.
   List<Bird> get shownBirds {
-    final words = normalizeSearch(_query)
-        .split(' ')
-        .where((w) => w.isNotEmpty)
-        .toList();
+    final query = normalizeSearch(_query);
     final list = visibleBirds(
       _filter,
       ascending: _ascending,
       shuffleSeed: _ascending ? _shuffleSeed : null,
     );
-    if (words.isEmpty) return list;
-    // Birds whose name matches come first, then ones matching their details;
-    // each group keeps the chosen sort order.
-    final name = <Bird>[];
-    final other = <Bird>[];
-    for (final b in list) {
-      final rank = b.searchRank(words);
-      if (rank == 0) name.add(b);
-      if (rank == 1) other.add(b);
-    }
-    return [...name, ...other];
+    if (query.isEmpty) return list;
+    // Only birds with the typed letters in a row in a name; the chosen sort
+    // order is kept.
+    return [
+      for (final b in list)
+        if (b.matchesName(query)) b,
+    ];
   }
+
+  bool _searchFocus = false;
+
+  /// Whether the search box has the cursor.
+  void setSearchFocus(bool value) {
+    if (_searchFocus == value) return;
+    _searchFocus = value;
+    notifyListeners();
+  }
+
+  /// The app's own Gujarati keyboard is on screen: the language is Gujarati
+  /// and the search box has the cursor. (English uses the phone's keyboard.)
+  bool get gujaratiKeyboard => _searchFocus && _gujarati;
 
   void setGujarati(bool value) {
     _gujarati = value;
@@ -150,12 +156,17 @@ class KioskController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// How many times the sort button was pressed; the button's arrow turns a
+  /// half turn each time, always the same way.
+  int sortTaps = 0;
+
   void toggleSort() {
     // From the shuffled order the first tap gives A–Z.
     if (_shuffleSeed != null) {
       _shuffleSeed = null;
     } else {
       _ascending = !_ascending;
+      sortTaps++;
     }
     if (_batches < 1) _batches = 1;
     notifyListeners();
@@ -177,6 +188,7 @@ class KioskController extends ChangeNotifier {
     _query = '';
     _filter = const BirdFilter();
     _ascending = true;
+    sortTaps = 0;
     // Shuffle for the next visitor. If the rest of the birds are already on
     // the page they stay, so the new order shows at once with no loading.
     if (shuffle) _shuffleSeed = DateTime.now().microsecondsSinceEpoch;

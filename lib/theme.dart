@@ -284,6 +284,27 @@ class GlassPill extends StatelessWidget {
 }
 
 /// A round frosted button holding an icon or a short label.
+/// The language button's picture: an "A" and a Gujarati letter with two
+/// arrows between them (assets/logos/language.png, a white shape that is
+/// tinted to [color], so it follows the theme like the other icons).
+class LanguageIcon extends StatelessWidget {
+  const LanguageIcon({super.key, this.size = 64, this.color});
+
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/logos/language.png',
+    width: size,
+    height: size,
+    color: color ?? Kiosk.cream,
+    colorBlendMode: BlendMode.srcIn,
+    filterQuality: FilterQuality.high,
+    cacheWidth: 192,
+  );
+}
+
 class GlassCircle extends StatelessWidget {
   const GlassCircle({
     super.key,

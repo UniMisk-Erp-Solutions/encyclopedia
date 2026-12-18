@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 /// How long the kiosk can sit untouched before it goes back to the home page.
-const defaultIdleTimeout = Duration(minutes: 10);
+const defaultIdleTimeout = Duration(minutes: 5);
 
 /// Watches for touches anywhere in the app (pages, sheets, the tour) and calls
 /// [onIdle] once nothing has happened for [timeout]. [activity] lets other

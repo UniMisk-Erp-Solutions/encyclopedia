@@ -1,14 +1,14 @@
-# Feature: Return to the home page after 10 minutes idle
+# Feature: Return to the home page after 5 minutes idle
 
 ## Purpose
 
 A kiosk is used by one visitor after another. If someone walks away from a
 bird page, the open filter sheet or the guided tour, the next visitor should
-find the home page, not the last person's screen. After **10 minutes with no
+find the home page, not the last person's screen. After **5 minutes with no
 activity** the app goes back to a clean home page, from whichever page or
 sheet it was on.
 
-## What happens when the 10 minutes pass
+## What happens when the 5 minutes pass
 
 | Was open | Result |
 |---|---|
@@ -39,7 +39,7 @@ kept in memory.
 - `lib/idle.dart` has **`IdleReset`**, a widget with a `Listener` that notes
   the time of every pointer event (cheap, even while a finger drags). A
   `Timer` fires after the timeout and checks how long ago the last activity
-  was. If it was less than 10 minutes ago, it waits for the time that is
+  was. If it was less than 5 minutes ago, it waits for the time that is
   left. Otherwise it calls `onIdle`.
 - It is placed in `MaterialApp.builder` above the Navigator, so it sees
   touches on pages, modal sheets and the guided tour.
@@ -58,7 +58,7 @@ kept in memory.
 - `HomeTab` listens for `resets` changing and jumps its scroll to 0. The
   search box (`_SearchField`) listens to the controller and clears its text
   when the query is cleared from outside.
-- The time is the constant `defaultIdleTimeout` (10 minutes) in
+- The time is the constant `defaultIdleTimeout` (5 minutes) in
   `lib/idle.dart`. `KioskApp(idleTimeout: ...)` can override it, which the
   test uses.
 
@@ -85,3 +85,6 @@ kept in memory.
 - **2026-12-15:** after the reset only the first two rows of cards are built,
   and the rest are added a moment later; see
   [staged-loading-and-smooth-rendering.md](staged-loading-and-smooth-rendering.md).
+
+## Update
+The inactivity time was shortened from 10 minutes to 5 minutes (`defaultIdleTimeout` in `lib/idle.dart`); everything above now applies after 5 minutes.

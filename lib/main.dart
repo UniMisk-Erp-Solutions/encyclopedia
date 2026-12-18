@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'bird_widgets.dart';
 import 'exit_dialog.dart';
+import 'gujarati_keyboard.dart';
 import 'guide.dart';
 import 'idle.dart';
 import 'kiosk_controller.dart';
@@ -273,6 +274,13 @@ class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
                 Positioned.fill(
                   child: HomeTab(controller: c, scroll: _homeScroll),
                 ),
+                if (c.gujaratiKeyboard)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: GujaratiKeyboard(controller: c),
+                  ),
               ],
             ),
           ),
@@ -441,10 +449,7 @@ class _Header extends StatelessWidget {
             GlassCircle(
               key: const Key('language'),
               onTap: () => c.setGujarati(!c.gujarati),
-              child: Text(
-                c.gujarati ? 'EN' : 'ગુ',
-                style: Kiosk.sans(38, weight: FontWeight.w600, height: 1),
-              ),
+              child: const LanguageIcon(size: 68),
             ),
           ),
           const SizedBox(width: 20),
@@ -795,6 +800,10 @@ class _HomeTabState extends State<HomeTab> {
                     // top (see _PinnedBar) so they can stay at the top.
                     const SizedBox(height: 48 + controlsHeight + 40),
                     BirdGrid(controller: c),
+                    // Room for the Gujarati keyboard, so the last birds can be
+                    // scrolled above it.
+                    if (c.gujaratiKeyboard)
+                      SizedBox(height: gujaratiKeyboardHeight(context)),
                   ],
                 ),
               ),

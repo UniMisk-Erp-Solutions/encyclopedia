@@ -45,9 +45,7 @@ class _WetlandMapState extends State<WetlandMap>
           fit: StackFit.expand,
           children: [
             const CustomPaint(painter: _LandPainter()),
-            RepaintBoundary(
-              child: CustomPaint(painter: _ReedPainter(_wind)),
-            ),
+            RepaintBoundary(child: CustomPaint(painter: _ReedPainter(_wind))),
             Positioned(
               left: box.maxWidth * 0.5 - 180,
               width: 360,
@@ -96,7 +94,10 @@ class _LandPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFB7DDD8));
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = const Color(0xFFB7DDD8),
+    );
 
     final shore = Path()
       ..moveTo(0, h * 0.86)
@@ -113,7 +114,10 @@ class _LandPainter extends CustomPainter {
         width: w * width,
         height: h * height,
       );
-      canvas.drawOval(rect.inflate(16), Paint()..color = const Color(0xFFA9D3B8));
+      canvas.drawOval(
+        rect.inflate(16),
+        Paint()..color = const Color(0xFFA9D3B8),
+      );
       canvas.drawOval(rect, Paint()..color = const Color(0xFFC5DFA5));
     }
 
@@ -184,7 +188,12 @@ class _ReedPainter extends CustomPainter {
         canvas.drawPath(
           Path()
             ..moveTo(root.dx, root.dy)
-            ..quadraticBezierTo(root.dx, root.dy - height * 0.6, tip.dx, tip.dy),
+            ..quadraticBezierTo(
+              root.dx,
+              root.dy - height * 0.6,
+              tip.dx,
+              tip.dy,
+            ),
           blade,
         );
       }

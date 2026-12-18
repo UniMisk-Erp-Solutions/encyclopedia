@@ -2,6 +2,8 @@
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
 import 'dart:convert' show utf8;
+import 'dart:math' show cos, pi, sin;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +21,51 @@ import 'theme.dart';
 /// and Filter beside it. [controlsHeight] is its height; the home page keeps
 /// that much room for it and draws it pinned on top.
 const controlsHeight = 92 + 32 + 92.0;
+
+/// Two thin curved arrows chasing each other round a circle (the sort
+/// button's cycle arrow). The letters are drawn in the middle.
+class _CycleArrowPainter extends CustomPainter {
+  const _CycleArrowPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.width / 2 - 6;
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5
+      ..strokeCap = StrokeCap.round;
+    final head = Paint()..color = color;
+    for (var i = 0; i < 2; i++) {
+      final start = i * pi + 0.4;
+      const sweep = 2.2;
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r),
+        start,
+        sweep,
+        false,
+        line,
+      );
+      // Arrow head at the end of the arc, pointing along it (clockwise).
+      final e = start + sweep;
+      final p = c + Offset(cos(e), sin(e)) * r;
+      final radial = Offset(cos(e), sin(e));
+      final tangent = Offset(-sin(e), cos(e));
+      final path = Path()
+        ..moveTo(p.dx + tangent.dx * 8, p.dy + tangent.dy * 8)
+        ..lineTo(p.dx + radial.dx * 6.5, p.dy + radial.dy * 6.5)
+        ..lineTo(p.dx - radial.dx * 6.5, p.dy - radial.dy * 6.5)
+        ..close();
+      canvas.drawPath(path, head);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CycleArrowPainter old) => old.color != color;
+}
 
 class BirdControls extends StatelessWidget {
   const BirdControls({
@@ -86,14 +133,35 @@ class BirdControls extends StatelessWidget {
                   key: const Key('sort'),
                   size: 92,
                   onTap: c.toggleSort,
-                  child: AnimatedRotation(
-                    key: Key(c.ascending ? 'sort-az' : 'sort-za'),
-                    turns: c.ascending ? 0 : 0.5,
-                    duration: const Duration(milliseconds: 250),
-                    child: Icon(
-                      Icons.sort_by_alpha,
-                      size: 44,
-                      color: Kiosk.cream,
+                  // A round arrow with AZ or ZA inside. The arrow turns half a
+                  // turn each press, and the letters change with it.
+                  child: SizedBox.square(
+                    dimension: 66,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        AnimatedRotation(
+                          turns: c.sortTaps * 0.5,
+                          duration: const Duration(milliseconds: 380),
+                          curve: Curves.easeInOutCubic,
+                          child: CustomPaint(
+                            size: const Size.square(66),
+                            painter: _CycleArrowPainter(Kiosk.cream),
+                          ),
+                        ),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          child: Text(
+                            c.ascending ? 'AZ' : 'ZA',
+                            key: Key(c.ascending ? 'sort-az' : 'sort-za'),
+                            style: Kiosk.sans(
+                              30,
+                              weight: FontWeight.w800,
+                              height: 1,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -264,7 +332,6 @@ class _MenuCard extends StatelessWidget {
                       value: 'language',
                       icon: Icons.translate,
                       label: c.gujarati ? 'English' : 'ગુજરાતી',
-                      hint: c.gujarati ? 'EN' : 'ગુ',
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
@@ -298,15 +365,11 @@ class _MenuRow extends StatelessWidget {
     required this.value,
     required this.icon,
     required this.label,
-    this.hint,
   });
 
   final String value;
   final IconData icon;
   final String label;
-
-  /// A small tag at the end of the row (the language code).
-  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -337,26 +400,6 @@ class _MenuRow extends StatelessWidget {
                 style: Kiosk.sans(40, weight: FontWeight.w500, height: 1.1),
               ),
             ),
-            if (hint != null)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Kiosk.edge(0.3), width: 1.5),
-                ),
-                child: Text(
-                  hint!,
-                  style: Kiosk.sans(
-                    28,
-                    color: Kiosk.sage,
-                    weight: FontWeight.w600,
-                    height: 1.1,
-                  ),
-                ),
-              ),
           ],
         ),
       ),
@@ -462,8 +505,12 @@ class _SearchFieldState extends State<_SearchField> {
   /// Keeps the box in step when the search is cleared from outside (the
   /// idle reset).
   void _sync() {
-    if (widget.controller.query != _text.text) {
-      _text.text = widget.controller.query;
+    final q = widget.controller.query;
+    if (q != _text.text) {
+      _text.value = TextEditingValue(
+        text: q,
+        selection: TextSelection.collapsed(offset: q.length),
+      );
     }
   }
 
@@ -472,6 +519,7 @@ class _SearchFieldState extends State<_SearchField> {
   /// own. A touch on the box still focuses it, as often as the visitor likes.
   late final FocusNode _focus = FocusNode(skipTraversal: true)
     ..addListener(() {
+      widget.controller.setSearchFocus(_focus.hasFocus);
       if (_focus.hasFocus) widget.controller.searchFocused.value++;
     });
 
@@ -506,6 +554,11 @@ class _SearchFieldState extends State<_SearchField> {
                 key: const Key('search-field'),
                 controller: _text,
                 focusNode: _focus,
+                // In Gujarati the app's own keyboard is used, so only Gujarati
+                // can be typed; the phone's keyboard stays hidden.
+                keyboardType: c.gujarati
+                    ? TextInputType.none
+                    : TextInputType.text,
                 onChanged: c.setQuery,
                 textInputAction: TextInputAction.search,
                 onTapOutside: (_) => _focus.unfocus(),
@@ -1035,8 +1088,8 @@ void openHelpSheet(BuildContext context, KioskController controller) {
         tip(
           Icons.translate,
           c.t(
-            'ગુ / EN switches between Gujarati and English.',
-            'ગુ / EN થી ગુજરાતી અને અંગ્રેજી વચ્ચે બદલો.',
+            'The language button switches between Gujarati and English.',
+            'ભાષા બટન ગુજરાતી અને અંગ્રેજી વચ્ચે બદલે છે.',
           ),
         ),
         const SizedBox(height: 20),
@@ -1093,7 +1146,7 @@ class _BackButton extends StatelessWidget {
     required this.scroll,
     this.buttonKey = const Key('back'),
     this.onTap,
-    this.label,
+    this.language = false,
   });
 
   final ScrollController scroll;
@@ -1102,13 +1155,13 @@ class _BackButton extends StatelessWidget {
   /// Defaults to closing the page.
   final VoidCallback? onTap;
 
-  /// Text shown instead of the back arrow (the language button).
-  final String? label;
+  /// Shows the language picture instead of the back arrow.
+  final bool language;
 
   @override
   Widget build(BuildContext context) {
     final solid = Kiosk.light ? Kiosk.cream : Kiosk.sheet;
-    final icon = Kiosk.light ? Kiosk.ink : Kiosk.cream;
+    final iconColor = Kiosk.light ? Kiosk.ink : Kiosk.cream;
     return ListenableBuilder(
       listenable: scroll,
       builder: (context, _) {
@@ -1136,20 +1189,15 @@ class _BackButton extends StatelessWidget {
               ),
             ),
             IgnorePointer(
-              child: label == null
-                  ? Icon(
+              child: language
+                  ? LanguageIcon(
+                      size: 60,
+                      color: Color.lerp(Kiosk.cream, iconColor, t),
+                    )
+                  : Icon(
                       Icons.arrow_back_ios_new,
                       size: 40,
-                      color: Color.lerp(Kiosk.cream, icon, t),
-                    )
-                  : Text(
-                      label!,
-                      style: Kiosk.sans(
-                        38,
-                        color: Color.lerp(Kiosk.cream, icon, t),
-                        weight: FontWeight.w600,
-                        height: 1,
-                      ),
+                      color: Color.lerp(Kiosk.cream, iconColor, t),
                     ),
             ),
           ],
@@ -1256,15 +1304,65 @@ void openBirdSheet(
   Guide.instance.birdOpened();
   // Once the sheet is up, add the rest of the birds behind it.
   controller.loadRestSoon();
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    constraints: const BoxConstraints(maxWidth: 1080),
-    backgroundColor: Colors.transparent,
-    elevation: 0,
-    barrierColor: Colors.black.withValues(alpha: 0.35),
-    builder: (_) => BirdSheet(bird: bird, controller: controller),
-  ).whenComplete(Guide.instance.birdClosed);
+  final navigator = Navigator.of(context);
+  final localizations = MaterialLocalizations.of(context);
+  navigator
+      .push(
+        _BlurredSheetRoute<void>(
+          builder: (_) => BirdSheet(bird: bird, controller: controller),
+          capturedThemes: InheritedTheme.capture(
+            from: context,
+            to: navigator.context,
+          ),
+          barrierLabel: localizations.scrimLabel,
+          barrierOnTapHint: localizations.scrimOnTapHint(
+            localizations.bottomSheetLabel,
+          ),
+          isScrollControlled: true,
+          constraints: const BoxConstraints(maxWidth: 1080),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          // A low-end phone cannot blur, so it dims more instead.
+          modalBarrierColor: Colors.black.withValues(
+            alpha: Kiosk.lite ? 0.6 : 0.3,
+          ),
+        ),
+      )
+      .whenComplete(Guide.instance.birdClosed);
+}
+
+/// The bird sheet's route: the page behind it is blurred as the sheet comes
+/// up, so the sheet is the focus and the text behind does not show through
+/// and clash with it.
+class _BlurredSheetRoute<T> extends ModalBottomSheetRoute<T> {
+  _BlurredSheetRoute({
+    required super.builder,
+    required super.capturedThemes,
+    super.barrierLabel,
+    super.barrierOnTapHint,
+    super.isScrollControlled = true,
+    super.constraints,
+    super.backgroundColor,
+    super.elevation,
+    super.modalBarrierColor,
+  });
+
+  @override
+  Widget buildModalBarrier() {
+    final barrier = super.buildModalBarrier();
+    if (Kiosk.lite) return barrier;
+    return AnimatedBuilder(
+      animation: animation!,
+      builder: (context, child) {
+        final sigma = 14 * Curves.easeOut.transform(animation!.value);
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+          child: child,
+        );
+      },
+      child: barrier,
+    );
+  }
 }
 
 class BirdSheet extends StatefulWidget {
@@ -1383,7 +1481,7 @@ class _BirdSheetState extends State<BirdSheet> {
                             builder: (context, _) => _BackButton(
                               scroll: scroll,
                               buttonKey: const Key('sheet-language'),
-                              label: widget.controller.gujarati ? 'EN' : 'ગુ',
+                              language: true,
                               onTap: () => widget.controller.setGujarati(
                                 !widget.controller.gujarati,
                               ),
@@ -1764,7 +1862,7 @@ class _DetailsCard extends StatelessWidget {
                 Text(
                   title,
                   style: Kiosk.sans(
-                    30,
+                    31,
                     color: Kiosk.brandSubtitle,
                     weight: FontWeight.w800,
                     style: FontStyle.italic,
@@ -1773,7 +1871,7 @@ class _DetailsCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   value,
-                  style: Kiosk.sans(30, weight: FontWeight.w500, height: 1.3),
+                  style: Kiosk.sans(30, weight: FontWeight.w300, height: 1.3),
                 ),
               ],
             ),

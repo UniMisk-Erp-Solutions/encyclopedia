@@ -2,7 +2,7 @@
 
 - [README.md](../README.md): Project overview, what works, PC setup, how to run the app and the checklist before launch.
 - [docs/staged-loading-and-smooth-rendering.md](staged-loading-and-smooth-rendering.md): The home page builds only the first 4 (2 columns) or 6 (3 columns) bird cards, adds the rest when the visitor opens a bird, scrolls or searches, and renders the photo and pictures more cheaply.
-- [docs/idle-return-to-home.md](idle-return-to-home.md): After 10 minutes with no touches the app closes every sheet and the tour, clears search and filters, and scrolls back to the top of the home page.
+- [docs/idle-return-to-home.md](idle-return-to-home.md): After 5 minutes with no touches the app closes every sheet and the tour, clears search and filters, and scrolls back to the top of the home page.
 - [docs/exit-application-button.md](exit-application-button.md): An Exit application button at the bottom of the password-protected staff settings that closes the app.
 - [docs/bird-sheet-polish.md](bird-sheet-polish.md): Bird detail card fixes: no "Call coming soon" caption, long names no longer cut off, lighter About text, Fun Facts picture kept inside its border, and the bird picture blended into the card.
 - [docs/search-focus-and-icon-buttons.md](search-focus-and-icon-buttons.md): Stops the search bar and keyboard opening by themselves, makes Sort and Filter icon-only buttons, and removes the bird count and the like (heart) buttons.
@@ -36,5 +36,8 @@
 - [docs/search-keyboard-scroll-and-flamingo-voice.md](search-keyboard-scroll-and-flamingo-voice.md): Search scrolls above the keyboard and works when scrolled down; Greater Flamingo voice added.
 - [docs/exit-confirmation-and-heading-weight.md](exit-confirmation-and-heading-weight.md): An "Are you sure?" box when leaving the app, and bolder, 1 px bigger About headings.
 - [docs/header-staff-logo.md](header-staff-logo.md): The bird logo and title are removed from the home header; holding the Forest Department logo for 2 seconds opens the staff settings.
+- [docs/language-button-icon.md](language-button-icon.md): The language buttons now show the supplied A + Gujarati-letter picture instead of the "ગુ" / "EN" letters.
+- [docs/gujarati-keyboard-and-exact-search.md](gujarati-keyboard-and-exact-search.md): An in-app Gujarati keyboard for the search box in Gujarati mode, and a search that matches letters in a row in the names only.
+- [docs/details-card-blur-and-sort-icon.md](details-card-blur-and-sort-icon.md): Lighter text and bigger headings in the details card, a blurred background behind the bird sheet, and a round A-Z / Z-A sort button.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.
