@@ -463,6 +463,20 @@
 - **Purpose:** easier reading of the details, a clear focus on the open bird page, and a sort button whose state is readable.
 - **Interacts with:** `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`, `lib/theme.dart` (`Kiosk.lite`).
 
+## [docs/india-in-start-location.md](docs/india-in-start-location.md)
+
+- **Covers:** adding "India" to the start location text of the Indian birds.
+- **How it works:** the location strings of birds 5 and 6 in `lib/birds_data.dart` (and the matching entries in `tool/gujarati.py`) now read "(Gujarat, India)" / "(ગુજરાત, ભારત)"; the Comes From box still comes from the `origins` list.
+- **Purpose:** the Comes From and Starts migrating facts agree.
+- **Interacts with:** `lib/birds_data.dart`, `tool/gen.py`, `tool/gujarati.py`, the Excel sheets and PDFs (not updated).
+
+## [docs/reasons-and-gujarati-names.md](docs/reasons-and-gujarati-names.md)
+
+- **Covers:** the data from `Nal_Sarovar_60_Gujarati_Reasons.xlsx`: Gujarati names (column Y), the reason for coming to Nal Sarovar (column Z), and scientific names in Gujarati letters. Column AA is not used.
+- **How it works:** `tool/gen.py` reads `tool/sheet_extra.json` and `tool/reasons_gu.py` and writes `scientificGu` and `reason` for each bird in `lib/birds_data.dart`. The bird page shows the reason in a full-width card at the top of the details card; `Bird.scientificOf` gives the Gujarati scientific name in Gujarati mode, and search also matches it.
+- **Purpose:** tell visitors why each bird uses the wetland, and read fully in Gujarati.
+- **Interacts with:** `lib/birds.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/gen.py`; the PDFs and old Excel are not regenerated.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

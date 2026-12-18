@@ -39,5 +39,7 @@
 - [docs/language-button-icon.md](language-button-icon.md): The language buttons now show the supplied A + Gujarati-letter picture instead of the "ગુ" / "EN" letters.
 - [docs/gujarati-keyboard-and-exact-search.md](gujarati-keyboard-and-exact-search.md): An in-app Gujarati keyboard for the search box in Gujarati mode, and a search that matches letters in a row in the names only.
 - [docs/details-card-blur-and-sort-icon.md](details-card-blur-and-sort-icon.md): Lighter text and bigger headings in the details card, a blurred background behind the bird sheet, and a round A-Z / Z-A sort button.
+- [docs/india-in-start-location.md](india-in-start-location.md): Start locations in India (the two flamingos) now say "India", matching "Comes From".
+- [docs/reasons-and-gujarati-names.md](reasons-and-gujarati-names.md): New sheet data: the reason each bird comes to Nal Sarovar, updated Gujarati names, and scientific names in Gujarati letters.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

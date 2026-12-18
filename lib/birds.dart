@@ -78,6 +78,7 @@ class Bird {
   const Bird({
     required this.name,
     required this.scientific,
+    required this.scientificGu,
     required this.status,
     required this.origins,
     required this.seasons,
@@ -98,12 +99,17 @@ class Bird {
     required this.breeding,
     required this.mating,
     required this.habitat,
+    required this.reason,
     required this.photo,
     this.audio,
+    this.indiaPlace,
   });
 
   final Label name;
   final String scientific;
+
+  /// The scientific name written in Gujarati letters.
+  final String scientificGu;
   final Status status;
   final List<Origin> origins;
   final List<Season> seasons;
@@ -135,9 +141,19 @@ class Bird {
   final Label mating;
   final Label habitat;
 
+  /// Likely reason the bird uses Nal Sarovar (shown as "coming to").
+  final Label reason;
+
+  /// The scientific name in the language being read.
+  String scientificOf(bool gujarati) => gujarati ? scientificGu : scientific;
+
   /// Picture and bird call, under assets/. The call is missing for a few.
   final String photo;
   final String? audio;
+
+  /// For a bird that comes from India: the place, e.g. "Great Rann of Kutch".
+  /// Shown in Comes From as "Great Rann of Kutch, India".
+  final Label? indiaPlace;
 
   /// The bird's number in the sheet, taken from its picture name.
   int get number =>
@@ -163,6 +179,7 @@ extension BirdSearch on Bird {
     normalizeSearch(name.en),
     normalizeSearch(name.gu),
     normalizeSearch(scientific),
+    normalizeSearch(scientificGu),
   ];
 
   /// True when [query] (already put through [normalizeSearch]) appears as one

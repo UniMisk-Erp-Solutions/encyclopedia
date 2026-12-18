@@ -2,7 +2,6 @@
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
 import 'dart:convert' show utf8;
-import 'dart:math' show cos, pi, sin;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
@@ -22,49 +21,18 @@ import 'theme.dart';
 /// that much room for it and draws it pinned on top.
 const controlsHeight = 92 + 32 + 92.0;
 
-/// Two thin curved arrows chasing each other round a circle (the sort
-/// button's cycle arrow). The letters are drawn in the middle.
-class _CycleArrowPainter extends CustomPainter {
-  const _CycleArrowPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width / 2 - 6;
-    final line = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5
-      ..strokeCap = StrokeCap.round;
-    final head = Paint()..color = color;
-    for (var i = 0; i < 2; i++) {
-      final start = i * pi + 0.4;
-      const sweep = 2.2;
-      canvas.drawArc(
-        Rect.fromCircle(center: c, radius: r),
-        start,
-        sweep,
-        false,
-        line,
-      );
-      // Arrow head at the end of the arc, pointing along it (clockwise).
-      final e = start + sweep;
-      final p = c + Offset(cos(e), sin(e)) * r;
-      final radial = Offset(cos(e), sin(e));
-      final tangent = Offset(-sin(e), cos(e));
-      final path = Path()
-        ..moveTo(p.dx + tangent.dx * 8, p.dy + tangent.dy * 8)
-        ..lineTo(p.dx + radial.dx * 6.5, p.dy + radial.dy * 6.5)
-        ..lineTo(p.dx - radial.dx * 6.5, p.dy - radial.dy * 6.5)
-        ..close();
-      canvas.drawPath(path, head);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CycleArrowPainter old) => old.color != color;
+/// The Comes From text: the regions, and for India the place too, e.g.
+/// "Great Rann of Kutch, India; Central Asia".
+String _comesFrom(Bird bird, bool gu) {
+  final place = bird.indiaPlace;
+  final parts = [
+    for (final o in bird.origins)
+      if (o == Origin.india && place != null)
+        '${place.of(gu)}, ${o.label.of(gu)}'
+      else
+        o.label.of(gu),
+  ];
+  return parts.join(place != null ? '; ' : ', ');
 }
 
 class BirdControls extends StatelessWidget {
@@ -121,7 +89,7 @@ class BirdControls extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            // Sort: the icon flips upside down for Z–A.
+            // Sort: AZ with an up arrow, or ZA with a down arrow.
             guideTarget(
               GuideTarget.sort,
               Semantics(
@@ -133,32 +101,31 @@ class BirdControls extends StatelessWidget {
                   key: const Key('sort'),
                   size: 92,
                   onTap: c.toggleSort,
-                  // A round arrow with AZ or ZA inside. The arrow turns half a
-                  // turn each press, and the letters change with it.
-                  child: SizedBox.square(
-                    dimension: 66,
-                    child: Stack(
-                      alignment: Alignment.center,
+                  // The letters (AZ or ZA) with one arrow beside them: up for
+                  // A to Z, down for Z to A.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        AnimatedRotation(
-                          turns: c.sortTaps * 0.5,
-                          duration: const Duration(milliseconds: 380),
-                          curve: Curves.easeInOutCubic,
-                          child: CustomPaint(
-                            size: const Size.square(66),
-                            painter: _CycleArrowPainter(Kiosk.cream),
+                        Text(
+                          c.ascending ? 'AZ' : 'ZA',
+                          key: Key(c.ascending ? 'sort-az' : 'sort-za'),
+                          style: Kiosk.sans(
+                            28,
+                            weight: FontWeight.w800,
+                            height: 1,
                           ),
                         ),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 220),
-                          child: Text(
-                            c.ascending ? 'AZ' : 'ZA',
-                            key: Key(c.ascending ? 'sort-az' : 'sort-za'),
-                            style: Kiosk.sans(
-                              30,
-                              weight: FontWeight.w800,
-                              height: 1,
-                            ),
+                        const SizedBox(width: 2),
+                        AnimatedRotation(
+                          turns: c.ascending ? 0 : 0.5,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOutCubic,
+                          child: Icon(
+                            Icons.arrow_upward_rounded,
+                            size: 34,
+                            color: Kiosk.cream,
                           ),
                         ),
                       ],
@@ -712,7 +679,7 @@ class BirdCard extends StatelessWidget {
                       ),
                       SizedBox(height: 8 * k),
                       Text(
-                        bird.scientific,
+                        bird.scientificOf(c.gujarati),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Kiosk.sans(
@@ -1560,7 +1527,7 @@ class _BirdSheetState extends State<BirdSheet> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    bird.scientific,
+                    bird.scientificOf(gu),
                     style: Kiosk.sans(
                       38,
                       color: Kiosk.heroSubtitle,
@@ -1816,7 +1783,7 @@ class _FactsRow extends StatelessWidget {
           fact(
             Icons.location_on_outlined,
             c.t('Comes From', 'ક્યાંથી આવે'),
-            bird.origins.map((o) => o.label.of(gu)).join(', '),
+            _comesFrom(bird, gu),
           ),
           divider(),
           fact(
@@ -1931,6 +1898,16 @@ class _DetailsCard extends StatelessWidget {
       padding: const EdgeInsets.all(28),
       child: Column(
         children: [
+          // Why the bird uses Nal Sarovar: one full-width card on top.
+          cell(
+            Icons.water_outlined,
+            c.t(
+              'Likely reason for coming to Nal Sarovar',
+              'નળ સરોવર આવવાનું સંભવિત કારણ',
+            ),
+            bird.reason.of(gu),
+          ),
+          const SizedBox(height: 20),
           for (var i = 0; i < items.length; i += 2) ...[
             if (i > 0) const SizedBox(height: 20),
             IntrinsicHeight(
@@ -1973,7 +1950,7 @@ class _QrCard extends StatelessWidget {
     if (qrAsPage) return _page(g, t);
     final lines = <String>[
       bird.name.of(g),
-      bird.scientific,
+      bird.scientificOf(g),
       '${bird.status.label.of(g)} · ${bird.arrives.of(g)}',
       '${t('Size', 'કદ')}: ${bird.size.of(g)}',
       '${t('Weight', 'વજન')}: ${bird.weight.of(g)}',
@@ -2012,7 +1989,7 @@ class _QrCard extends StatelessWidget {
       final b = StringBuffer(
         '<meta charset=utf-8><meta name=viewport content=width=device-width>'
         '<body style="font:20px sans-serif;margin:14px">'
-        '<h2>${esc(bird.name.of(g))}</h2><i>${esc(bird.scientific)}</i>'
+        '<h2>${esc(bird.name.of(g))}</h2><i>${esc(bird.scientificOf(g))}</i>'
         '<p><b>${esc(bird.status.label.of(g))}</b> · ${esc(bird.arrives.of(g))}',
       );
       for (final f in use) {

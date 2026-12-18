@@ -14,3 +14,11 @@ The cycle arrow was drawn with a heavy icon that hid the letters. It is now draw
 
 ## Update: smaller arrows
 The cycle arrow is smaller: 66 px across (was 80), 3.5 px lines, smaller heads, and the AZ / ZA letters 30 px (was 34) so they still fit inside.
+
+## Update: a single arrow
+
+The round AZ/ZA cycle icon was replaced by one arrow. It points up when the list is sorted A to Z and down when sorted Z to A, turning smoothly between the two (`AnimatedRotation` on `Icons.arrow_upward_rounded` in `BirdControls`, `lib/bird_widgets.dart`). The old `_CycleArrowPainter` was removed.
+
+## Update: letters with an arrow beside them
+
+The sort button shows the letters first, then one arrow beside them: "AZ" with an up arrow when sorted A to Z, "ZA" with a down arrow when sorted Z to A. The arrow turns between the two. This replaces the arrow-only version above (`BirdControls` in `lib/bird_widgets.dart`).

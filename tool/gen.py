@@ -1,12 +1,20 @@
 import json,re,sys,os
 sys.path.insert(0,'C:/Users/Salomi/encyclopedia/tool')
 import gujarati as G
+import reasons_gu as RG
 sys.stdout.reconfigure(encoding='utf-8')
 R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
+# The sheet rows say "(Gujarat)"; birds 5 and 6 are shown as "(Gujarat, India)".
+for _d in R:
+    if int(_d[0]) in (5,6):
+        for _k in (7,9): _d[_k]=_d[_k].replace('(Gujarat)','(Gujarat, India)')
 DET={d['sr']:d for d in json.load(open('C:/Users/Salomi/encyclopedia/tool/details.json',encoding='utf-8'))}
+EXTRA={int(k):v for k,v in json.load(open('C:/Users/Salomi/encyclopedia/tool/sheet_extra.json',encoding='utf-8')).items()}
 def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"
 def lab(s): return f"Label.same({q(s)})"
 def lab2(en,gu): return f"Label({q(en)}, {q(gu)})"
+# Where in India a bird comes from, shown in Comes From as "<place>, India".
+INDIA_PLACE={5:('Great Rann of Kutch','કચ્છનું મોટું રણ'),6:('Rann of Kutch','કચ્છનું રણ')}
 def clean(s): return re.sub(r'\s*\(rough\)','',s or '').strip()
 def origins(loc):
     o=[]
@@ -40,13 +48,14 @@ for d in R:
     dist=re.sub(r"\s*\(.*","",clean(d.get(8,""))).strip()
     fun=(f"It travels {dist} to reach Nal Sarovar, leaving its home area around {clean(d[3]).replace('from ','')}." if status=="migratory" else "It stays at Nal Sarovar all year round.")
     out.append("  Bird(")
-    name_gu=G.NAMES[n]; loc=d.get(7,'').strip(); loc_gu=G.LOCATIONS[loc]
+    name_gu=EXTRA[n]['name_gu']; loc=d.get(7,'').strip(); loc_gu=G.LOCATIONS[loc]
     sm=clean(d[3]); sm_gu=G.START_MONTH[sm]
     dist_gu=G.distance(clean(d.get(8,'')))
     dist_gu_short=re.sub(r"\s*\(.*","",dist_gu).strip()
     fun_gu=G.fun_fact(status=="resident",dist_gu_short,sm_gu)
     out.append(f"    name: {lab2(d[1].strip(),name_gu)},")
     out.append(f"    scientific: {q(d[2].strip())},")
+    out.append(f"    scientificGu: {q(RG.SCI_GU[n])},")
     out.append(f"    status: Status.{status},")
     out.append(f"    origins: [{', '.join('Origin.'+x for x in origins(d.get(7,'')))}],")
     out.append(f"    seasons: [Season.{sea}],")
@@ -76,8 +85,10 @@ for d in R:
     out.append(f"    breeding: {lab2(x['breeding_en'],x['breeding_gu'])},")
     out.append(f"    mating: {lab2(x['mating_en'],x['mating_gu'])},")
     out.append(f"    habitat: {lab2(x['habitat_en'],x['habitat_gu'])},")
+    out.append(f"    reason: {lab2(EXTRA[n]['reason'],RG.REASON_GU[n])},")
     out.append(f"    photo: {q(pic)},")
     if aud: out.append(f"    audio: {q(aud)},")
+    if n in INDIA_PLACE: out.append(f"    indiaPlace: {lab2(*INDIA_PLACE[n])},")
     out.append("  ),")
 out.append("];")
 open('C:/Users/Salomi/encyclopedia/lib/birds_data.dart','w',encoding='utf-8',newline='\n').write('\n'.join(out)+'\n')

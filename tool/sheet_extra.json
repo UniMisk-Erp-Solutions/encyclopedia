@@ -1,0 +1,242 @@
+{
+ "1": {
+  "name_gu": "મોટો ચોટેલી ભૂકી",
+  "reason": "Open water provides fish for diving and feeding."
+ },
+ "2": {
+  "name_gu": "ગુલાબી પેણ",
+  "reason": "Shallow open water provides fish for winter feeding."
+ },
+ "3": {
+  "name_gu": "રૂપેરી પેણ",
+  "reason": "Fish-rich water offers feeding and resting habitat."
+ },
+ "4": {
+  "name_gu": "સફેદ ઠોક",
+  "reason": "Wet margins and fields provide insects and small vertebrates."
+ },
+ "5": {
+  "name_gu": "મોટો જંજ",
+  "reason": "Shallow water provides algae and small aquatic organisms."
+ },
+ "6": {
+  "name_gu": "નાનો જંજ",
+  "reason": "Algae-rich shallows offer suitable filter-feeding habitat."
+ },
+ "7": {
+  "name_gu": "ગાજહંસ",
+  "reason": "Wetland vegetation and nearby fields provide grazing."
+ },
+ "8": {
+  "name_gu": "ભગવી સુરખાબ",
+  "reason": "Shallow water and nearby fields provide food and roosts."
+ },
+ "9": {
+  "name_gu": "સિંગપર",
+  "reason": "Shallow winter pools provide seeds and aquatic invertebrates."
+ },
+ "10": {
+  "name_gu": "નાની મરઘાબી",
+  "reason": "Sheltered shallows offer seeds and small invertebrates."
+ },
+ "11": {
+  "name_gu": "ગણગણો",
+  "reason": "Productive shallows provide plankton and small invertebrates."
+ },
+ "12": {
+  "name_gu": "ચૈતવા",
+  "reason": "Shallow pools provide seeds and aquatic insects during migration."
+ },
+ "13": {
+  "name_gu": "પિયાસણ",
+  "reason": "Aquatic vegetation and nearby grass offer grazing."
+ },
+ "14": {
+  "name_gu": "લુહાર",
+  "reason": "Vegetated shallows provide aquatic plants and seeds."
+ },
+ "15": {
+  "name_gu": "શામોડી કારચિયા",
+  "reason": "Deeper pools provide submerged plants and invertebrates."
+ },
+ "16": {
+  "name_gu": "ચોટેલી કારચિયા",
+  "reason": "Open pools offer diving access to aquatic invertebrates."
+ },
+ "17": {
+  "name_gu": "ધોળીયામ કારચિયા",
+  "reason": "Vegetated wetland pools provide seeds and invertebrates."
+ },
+ "18": {
+  "name_gu": "લાલચાંચ કારચિયા",
+  "reason": "Submerged aquatic plants provide food in open pools."
+ },
+ "19": {
+  "name_gu": "નીલશિર",
+  "reason": "Shallow wetlands offer seeds, plants and invertebrates."
+ },
+ "20": {
+  "name_gu": "કુંજ",
+  "reason": "Open roosts and nearby fields provide winter shelter and food."
+ },
+ "21": {
+  "name_gu": "કુંજડી",
+  "reason": "Shallow roosting areas and nearby fields offer food and rest."
+ },
+ "22": {
+  "name_gu": "ભગતડું",
+  "reason": "Aquatic plants provide food in vegetated water."
+ },
+ "23": {
+  "name_gu": "બેઇલોનની સાંતાકુકડી",
+  "reason": "Dense marsh vegetation offers cover and small invertebrates."
+ },
+ "24": {
+  "name_gu": "શ્વેતપુચ્છ ટિટોડી",
+  "reason": "Wet margins provide insects and exposed feeding ground."
+ },
+ "25": {
+  "name_gu": "કાંકણવાળી શિંગણલી",
+  "reason": "Exposed shorelines provide small invertebrates during passage."
+ },
+ "26": {
+  "name_gu": "સોનેરી બાટણ",
+  "reason": "Open wet ground and nearby fields provide insects."
+ },
+ "27": {
+  "name_gu": "ઉલટિયાંચ",
+  "reason": "Shallow mudflats provide small aquatic invertebrates."
+ },
+ "28": {
+  "name_gu": "પંપાળું ગરપાડો / ગરપાડો",
+  "reason": "Soft wet mud provides worms and insect larvae."
+ },
+ "29": {
+  "name_gu": "તુતવારી",
+  "reason": "Shoreline edges provide insects and small aquatic prey."
+ },
+ "30": {
+  "name_gu": "શેપટી કીચડિયો",
+  "reason": "Exposed mud provides invertebrates during seasonal movements."
+ },
+ "31": {
+  "name_gu": "ચકલીયો તુતવારી",
+  "reason": "Shallow pools and mud provide insects during migration."
+ },
+ "32": {
+  "name_gu": "નાનો તિલવણ",
+  "reason": "Shallow flooded margins offer small aquatic invertebrates."
+ },
+ "33": {
+  "name_gu": "કાળાપગ કીચડિયો",
+  "reason": "Fine mudflats provide tiny aquatic invertebrates."
+ },
+ "34": {
+  "name_gu": "ઉજળાપગ કીચડિયો",
+  "reason": "Wet muddy edges provide small insects and larvae."
+ },
+ "35": {
+  "name_gu": "કાળાપગે કીચડિયો",
+  "reason": "Exposed mud offers worms and other invertebrates."
+ },
+ "36": {
+  "name_gu": "ટીલિયો",
+  "reason": "Wet marsh edges provide insects and invertebrates."
+ },
+ "37": {
+  "name_gu": "ચકલીયો રાતાપગ",
+  "reason": "Shallow water offers aquatic insects and small prey."
+ },
+ "38": {
+  "name_gu": "મોટો તિલવણ",
+  "reason": "Shallow pools provide small fish and invertebrates."
+ },
+ "39": {
+  "name_gu": "રાતાપગ",
+  "reason": "Wet mud and shallow edges provide invertebrates."
+ },
+ "40": {
+  "name_gu": "કાળીપુંછ ગડેરો",
+  "reason": "Soft mud provides worms and other invertebrates."
+ },
+ "41": {
+  "name_gu": "મોટી પલળી",
+  "reason": "Exposed wet ground provides worms and invertebrates."
+ },
+ "42": {
+  "name_gu": "કાંબણેશી",
+  "reason": "Shoreline debris can shelter small invertebrates during passage."
+ },
+ "43": {
+  "name_gu": "શ્યામશિર ઘોમડો",
+  "reason": "Open water and shores provide fish and invertebrates."
+ },
+ "44": {
+  "name_gu": "લાલમાથો ઘોમડો",
+  "reason": "Open water offers fish and other winter food."
+ },
+ "45": {
+  "name_gu": "કાળીપીઠ ઘોમડો",
+  "reason": "Open water and shores offer fish and other food."
+ },
+ "46": {
+  "name_gu": "શ્વેતપંખ વાઘબગલી",
+  "reason": "Wetland surfaces provide flying insects and small prey."
+ },
+ "47": {
+  "name_gu": "ઘેલી વાઘબગલી",
+  "reason": "Open wetland margins offer insects and small prey."
+ },
+ "48": {
+  "name_gu": "મોટિયા વાઘબગલી",
+  "reason": "Open water provides fish for plunge diving."
+ },
+ "49": {
+  "name_gu": "ધોળિયો પીળકિયો",
+  "reason": "Open shorelines provide small insects."
+ },
+ "50": {
+  "name_gu": "રાખોડી પીળકિયો",
+  "reason": "Wet edges provide insects along the shoreline."
+ },
+ "51": {
+  "name_gu": "પીળાશિર પીળકિયો",
+  "reason": "Marsh edges offer insects in wet vegetation."
+ },
+ "52": {
+  "name_gu": "પીળકિયો",
+  "reason": "Wet grassland and margins provide insects."
+ },
+ "53": {
+  "name_gu": "પાન પટાઈ",
+  "reason": "Reed beds and marshes offer shelter and hunting habitat."
+ },
+ "54": {
+  "name_gu": "વૈયું / ગુલાબી વૈયું",
+  "reason": "Nearby open fields provide insects for seasonal feeding."
+ },
+ "55": {
+  "name_gu": "કાશ્મીરી વાઘબગલી",
+  "reason": "Marsh water provides insects and small fish."
+ },
+ "56": {
+  "name_gu": "શિયાળુ તટરીડું",
+  "reason": "Open wetland airspace offers flying insects."
+ },
+ "57": {
+  "name_gu": "મોટો ટપકાળો ગુમસ",
+  "reason": "Wetland margins offer hunting habitat for small animals."
+ },
+ "58": {
+  "name_gu": "ઘેરપુંછ તુતવારી",
+  "reason": "Shallow pools and muddy edges provide aquatic invertebrates."
+ },
+ "59": {
+  "name_gu": "રાજહંસ",
+  "reason": "Nearby grass and crops provide food beside open-water roosts."
+ },
+ "60": {
+  "name_gu": "પૂર્વી પટાઈ",
+  "reason": "Open grassland and wetland edges offer small prey for hunting."
+ }
+}

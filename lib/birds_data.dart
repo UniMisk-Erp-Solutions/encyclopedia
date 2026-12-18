@@ -5,8 +5,9 @@ import 'birds.dart';
 
 const birds = <Bird>[
   Bird(
-    name: Label('Great Crested Grebe', 'મોટી કલગીવાળી ડૂબકી'),
+    name: Label('Great Crested Grebe', 'મોટો ચોટેલી ભૂકી'),
     scientific: 'Podiceps cristatus',
+    scientificGu: 'પોડિસેપ્સ ક્રિસ્ટેટસ',
     status: Status.resident,
     origins: [Origin.northernEurasia],
     seasons: [Season.allYear],
@@ -14,7 +15,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Great Crested Grebe is recorded at Nal Sarovar in all months. It comes from colder parts of its Eurasian breeding range. It is an uncommon to common resident and local migrant.',
-      'મોટી કલગીવાળી ડૂબકી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન પ્રજનન વિસ્તારના ઠંડા ભાગો. તે ઓછાથી સામાન્ય સ્થાનિક પક્ષી અને સ્થાનિક સ્થળાંતરી છે.',
+      'મોટો ચોટેલી ભૂકી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન પ્રજનન વિસ્તારના ઠંડા ભાગો. તે ઓછાથી સામાન્ય સ્થાનિક પક્ષી અને સ્થાનિક સ્થળાંતરી છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -60,12 +61,17 @@ const birds = <Bird>[
       'Breeds on vegetated freshwater lakes; winters on lakes, reservoirs, coasts',
       'વનસ્પતિવાળાં મીઠા પાણીનાં સરોવરોમાં પ્રજનન કરે છે; શિયાળામાં સરોવરો, જળાશયો અને દરિયાકાંઠે રહે છે',
     ),
+    reason: Label(
+      'Open water provides fish for diving and feeding.',
+      'ખુલ્લું પાણી ડૂબકી મારીને માછલી પકડવા અને ખોરાક મેળવવા માટે માછલીઓ આપે છે.',
+    ),
     photo: 'assets/birds/1.webp',
     audio: 'assets/audio/1.mp3',
   ),
   Bird(
-    name: Label('Great White Pelican', 'મોટો સફેદ પેલિકન'),
+    name: Label('Great White Pelican', 'ગુલાબી પેણ'),
     scientific: 'Pelecanus onocrotalus',
+    scientificGu: 'પેલેકેનસ ઓનોક્રોટેલસ',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.postMonsoon],
@@ -73,7 +79,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Great White Pelican is first seen at Nal Sarovar in September and is regular from October. It comes from Asian breeding colonies (north). It is a common winter visitor.',
-      'મોટો સફેદ પેલિકન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: એશિયાની પ્રજનન વસાહતો (ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ગુલાબી પેણ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: એશિયાની પ્રજનન વસાહતો (ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -119,12 +125,17 @@ const birds = <Bird>[
       'Shallow lakes, swamps, deltas, lagoons and marshes with dense reed beds',
       'છીછરાં સરોવરો, ભેજવાળી જમીન, નદીમુખ પ્રદેશો, ખાડીઓ અને ગીચ બરુના ઝુંડવાળાં કળણ',
     ),
+    reason: Label(
+      'Shallow open water provides fish for winter feeding.',
+      'છીછરું ખુલ્લું પાણી શિયાળામાં ખોરાક માટે માછલીઓ પૂરી પાડે છે.',
+    ),
     photo: 'assets/birds/2.webp',
     audio: 'assets/audio/2.mp3',
   ),
   Bird(
-    name: Label('Dalmatian Pelican', 'ડાલ્મેશિયન પેલિકન'),
+    name: Label('Dalmatian Pelican', 'રૂપેરી પેણ'),
     scientific: 'Pelecanus crispus',
+    scientificGu: 'પેલેકેનસ ક્રિસ્પસ',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.winter],
@@ -132,7 +143,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Dalmatian Pelican is first seen at Nal Sarovar in October and is regular from November. It comes from Southern Russia. It is a common to uncommon winter visitor.',
-      'ડાલ્મેશિયન પેલિકન નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'રૂપેરી પેણ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -175,12 +186,17 @@ const birds = <Bird>[
       'Swamps, shallow lakes, deltas, reed beds; breeds on islands and floating vegetation',
       'ભેજવાળી જમીન, છીછરાં સરોવરો, નદીમુખ પ્રદેશો, બરુના ઝુંડ; ટાપુઓ અને તરતી વનસ્પતિ પર પ્રજનન કરે છે',
     ),
+    reason: Label(
+      'Fish-rich water offers feeding and resting habitat.',
+      'માછલીઓથી ભરપૂર પાણી ખોરાક અને આરામ માટેનું રહેઠાણ આપે છે.',
+    ),
     photo: 'assets/birds/3.webp',
     audio: 'assets/audio/3.mp3',
   ),
   Bird(
-    name: Label('White Stork', 'સફેદ ઢોંક'),
+    name: Label('White Stork', 'સફેદ ઠોક'),
     scientific: 'Ciconia ciconia',
+    scientificGu: 'સિકોનિયા સિકોનિયા',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.monsoon],
@@ -188,7 +204,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'White Stork is first seen at Nal Sarovar in September and is regular from September. It comes from Turkestan (Central Asia). It is an uncommon to rare winter visitor.',
-      'સફેદ ઢોંક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તુર્કસ્તાન (મધ્ય એશિયા). તે ઓછું જોવા મળતું થી દુર્લભ શિયાળુ મહેમાન છે.',
+      'સફેદ ઠોક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તુર્કસ્તાન (મધ્ય એશિયા). તે ઓછું જોવા મળતું થી દુર્લભ શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('September', 'સપ્ટેમ્બર'),
     funFact: Label(
@@ -228,20 +244,25 @@ const birds = <Bird>[
       'Open farmland, wet meadows, marshes, wetlands',
       'ખુલ્લાં ખેતરો, ભીનાં ઘાસનાં મેદાનો, કળણ, ભેજવાળી જમીન',
     ),
+    reason: Label(
+      'Wet margins and fields provide insects and small vertebrates.',
+      'ભીના કિનારા અને ખેતરો જીવજંતુઓ અને નાના કરોડરજ્જુવાળા પ્રાણીઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/4.webp',
     audio: 'assets/audio/4.mp3',
   ),
   Bird(
-    name: Label('Greater Flamingo', 'મોટો સુરખાબ'),
+    name: Label('Greater Flamingo', 'મોટો જંજ'),
     scientific: 'Phoenicopterus roseus',
+    scientificGu: 'ફોનિકોપ્ટેરસ રોઝિયસ',
     status: Status.resident,
     origins: [Origin.india, Origin.centralAsia],
     seasons: [Season.allYear],
     diet: Diet.insectivore,
     conservation: Conservation.leastConcern,
     about: Label(
-      'Greater Flamingo is recorded at Nal Sarovar in all months. It comes from Great Rann of Kutch (Gujarat); also Central Asia (Kazakhstan). It is a common resident.',
-      'મોટો સુરખાબ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છનું મોટું રણ (ગુજરાત); સાથે મધ્ય એશિયા (કઝાખસ્તાન). તે સામાન્ય સ્થાનિક પક્ષી છે.',
+      'Greater Flamingo is recorded at Nal Sarovar in all months. It comes from Great Rann of Kutch (Gujarat, India); also Central Asia (Kazakhstan). It is a common resident.',
+      'મોટો જંજ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છનું મોટું રણ (ગુજરાત, ભારત); સાથે મધ્ય એશિયા (કઝાખસ્તાન). તે સામાન્ય સ્થાનિક પક્ષી છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -250,8 +271,8 @@ const birds = <Bird>[
     ),
     startMonth: Label('September-October', 'સપ્ટેમ્બર–ઑક્ટોબર'),
     startLocation: Label(
-      'Great Rann of Kutch (Gujarat); also Central Asia (Kazakhstan)',
-      'કચ્છનું મોટું રણ (ગુજરાત); સાથે મધ્ય એશિયા (કઝાખસ્તાન)',
+      'Great Rann of Kutch (Gujarat, India); also Central Asia (Kazakhstan)',
+      'કચ્છનું મોટું રણ (ગુજરાત, ભારત); સાથે મધ્ય એશિયા (કઝાખસ્તાન)',
     ),
     distance: Label('~200 km (within Gujarat)', '~200 કિમી (ગુજરાતની અંદર)'),
     dietText: Label(
@@ -278,20 +299,26 @@ const birds = <Bird>[
       'Shallow saline/alkaline lagoons, salt pans, mudflats, estuaries',
       'છીછરાં ખારાં/ક્ષારવાળાં સરોવરો, મીઠાના અગરો, કાદવવાળાં મેદાનો, નદીમુખ પ્રદેશો',
     ),
+    reason: Label(
+      'Shallow water provides algae and small aquatic organisms.',
+      'છીછરું પાણી શેવાળ અને નાના જળચર જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/5.webp',
     audio: 'assets/audio/5.mp3',
+    indiaPlace: Label('Great Rann of Kutch', 'કચ્છનું મોટું રણ'),
   ),
   Bird(
-    name: Label('Lesser Flamingo', 'નાનો સુરખાબ'),
+    name: Label('Lesser Flamingo', 'નાનો જંજ'),
     scientific: 'Phoeniconaias minor',
+    scientificGu: 'ફોનિકોનાયાસ માઇનોર',
     status: Status.resident,
     origins: [Origin.india],
     seasons: [Season.allYear],
     diet: Diet.insectivore,
     conservation: Conservation.nearThreatened,
     about: Label(
-      'Lesser Flamingo is recorded at Nal Sarovar in all months. It comes from Rann of Kutch region salt pans (Gujarat). It is a common resident.',
-      'નાનો સુરખાબ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત). તે સામાન્ય સ્થાનિક પક્ષી છે.',
+      'Lesser Flamingo is recorded at Nal Sarovar in all months. It comes from Rann of Kutch region salt pans (Gujarat, India). It is a common resident.',
+      'નાનો જંજ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત, ભારત). તે સામાન્ય સ્થાનિક પક્ષી છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -303,8 +330,8 @@ const birds = <Bird>[
       'ભટકતું – કોઈ નક્કી મહિનો નથી',
     ),
     startLocation: Label(
-      'Rann of Kutch region salt pans (Gujarat)',
-      'કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત)',
+      'Rann of Kutch region salt pans (Gujarat, India)',
+      'કચ્છના રણ વિસ્તારના મીઠાના અગરો (ગુજરાત, ભારત)',
     ),
     distance: Label('~200 km (within Gujarat)', '~200 કિમી (ગુજરાતની અંદર)'),
     dietText: Label(
@@ -337,12 +364,18 @@ const birds = <Bird>[
       'Very alkaline/saline lakes where Spirulina grows',
       'ખૂબ ક્ષારવાળાં/ખારાં સરોવરો, જ્યાં સ્પિરુલિના ઊગે છે',
     ),
+    reason: Label(
+      'Algae-rich shallows offer suitable filter-feeding habitat.',
+      'શેવાળથી ભરપૂર છીછરું પાણી ગાળીને ખોરાક લેવા માટે યોગ્ય રહેઠાણ આપે છે.',
+    ),
     photo: 'assets/birds/6.webp',
     audio: 'assets/audio/6.mp3',
+    indiaPlace: Label('Rann of Kutch', 'કચ્છનું રણ'),
   ),
   Bird(
-    name: Label('Greylag Goose', 'ગ્રેલેગ હંસ'),
+    name: Label('Greylag Goose', 'ગાજહંસ'),
     scientific: 'Anser anser',
+    scientificGu: 'એન્સર એન્સર',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.winter],
@@ -350,7 +383,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Greylag Goose is first seen at Nal Sarovar in October and is regular from November. It comes from Northern part of its Asian range. It is a common to uncommon winter visitor.',
-      'ગ્રેલેગ હંસ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના એશિયાઈ વિસ્તારનો ઉત્તર ભાગ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'ગાજહંસ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના એશિયાઈ વિસ્તારનો ઉત્તર ભાગ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -393,12 +426,17 @@ const birds = <Bird>[
       'Moorland, marshes, lake margins, coastal islands; winters on estuaries, marshes, flooded fields',
       'ઘાસિયાં ઊંચાણવાળાં મેદાનો, કળણ, સરોવરોના કિનારા, દરિયાકાંઠાના ટાપુઓ; શિયાળામાં નદીમુખ પ્રદેશો, કળણ અને પાણીથી ભરાયેલાં ખેતરોમાં રહે છે',
     ),
+    reason: Label(
+      'Wetland vegetation and nearby fields provide grazing.',
+      'ભીની જમીનની વનસ્પતિ અને નજીકના ખેતરો ચરવા માટે ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/7.webp',
     audio: 'assets/audio/7.mp3',
   ),
   Bird(
-    name: Label('Ruddy Shelduck', 'ચકવો'),
+    name: Label('Ruddy Shelduck', 'ભગવી સુરખાબ'),
     scientific: 'Tadorna ferruginea',
+    scientificGu: 'ટાડોર્ના ફેરુજિનિયા',
     status: Status.migratory,
     origins: [Origin.centralAsia, Origin.europe],
     seasons: [Season.winter],
@@ -406,7 +444,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Ruddy Shelduck is first seen at Nal Sarovar in October and is regular from November. It comes from Central Asia and SE Europe. It is a common to uncommon winter visitor.',
-      'ચકવો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'ભગવી સુરખાબ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપ. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -449,12 +487,17 @@ const birds = <Bird>[
       'Lakes, reservoirs, rivers; up to 5,000 m altitude in Central Asia',
       'સરોવરો, જળાશયો, નદીઓ; મધ્ય એશિયામાં 5,000 મીટર સુધીની ઊંચાઈ સુધી',
     ),
+    reason: Label(
+      'Shallow water and nearby fields provide food and roosts.',
+      'છીછરું પાણી અને નજીકના ખેતરો ખોરાક અને રાત્રિ-આરામની જગ્યા આપે છે.',
+    ),
     photo: 'assets/birds/8.webp',
     audio: 'assets/audio/8.mp3',
   ),
   Bird(
-    name: Label('Northern Pintail', 'નોર્ધર્ન પિનટેલ બતક'),
+    name: Label('Northern Pintail', 'સિંગપર'),
     scientific: 'Anas acuta',
+    scientificGu: 'એનાસ એક્યુટા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -462,7 +505,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Northern Pintail is first seen at Nal Sarovar in October and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a common winter visitor.',
-      'નોર્ધર્ન પિનટેલ બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'સિંગપર નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -511,12 +554,17 @@ const birds = <Bird>[
       'સ્થળાંતર દરમિયાન અથવા શિયાળુ રહેઠાણોમાં પણ જોડીઓ બને છે',
     ),
     habitat: Label('Open wetlands', 'ખુલ્લી ભેજવાળી જમીન'),
+    reason: Label(
+      'Shallow winter pools provide seeds and aquatic invertebrates.',
+      'શિયાળાના છીછરા તળાવો બીજ અને જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/9.webp',
     audio: 'assets/audio/9.mp3',
   ),
   Bird(
-    name: Label('Eurasian Teal', 'યુરેશિયન ટીલ બતક'),
+    name: Label('Eurasian Teal', 'નાની મરઘાબી'),
     scientific: 'Anas crecca',
+    scientificGu: 'એનાસ ક્રેકા',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.postMonsoon],
@@ -524,7 +572,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Eurasian Teal is first seen at Nal Sarovar in September and is regular from October. It comes from Siberia / northern Palearctic. It is a common winter visitor.',
-      'યુરેશિયન ટીલ બતક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા / ઉત્તર પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'નાની મરઘાબી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા / ઉત્તર પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -573,12 +621,17 @@ const birds = <Bird>[
       'Sheltered wetlands, marshes, bog pools',
       'આશ્રયવાળી ભેજવાળી જમીન, કળણ, દલદલનાં તળાવો',
     ),
+    reason: Label(
+      'Sheltered shallows offer seeds and small invertebrates.',
+      'સુરક્ષિત છીછરું પાણી બીજ અને નાના અપૃષ્ઠવંશી જીવો આપે છે.',
+    ),
     photo: 'assets/birds/10.webp',
     audio: 'assets/audio/10.mp3',
   ),
   Bird(
-    name: Label('Northern Shoveler', 'ચમચાચાંચ બતક'),
+    name: Label('Northern Shoveler', 'ગણગણો'),
     scientific: 'Spatula clypeata',
+    scientificGu: 'સ્પેટુલા ક્લાઇપિયેટા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -586,7 +639,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Northern Shoveler is first seen at Nal Sarovar in August and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a very common winter visitor.',
-      'ચમચાચાંચ બતક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
+      'ગણગણો નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -629,12 +682,17 @@ const birds = <Bird>[
       'Open wetlands: wet grassland and marshes with some emergent plants',
       'ખુલ્લી ભેજવાળી જમીન: ભીનાં ઘાસનાં મેદાનો અને પાણીની બહાર ઊગતી થોડી વનસ્પતિવાળાં કળણ',
     ),
+    reason: Label(
+      'Productive shallows provide plankton and small invertebrates.',
+      'ફળદ્રુપ છીછરું પાણી પ્લવક અને નાના અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/11.webp',
     audio: 'assets/audio/11.mp3',
   ),
   Bird(
-    name: Label('Garganey', 'ગાર્ગની બતક'),
+    name: Label('Garganey', 'ચૈતવા'),
     scientific: 'Spatula querquedula',
+    scientificGu: 'સ્પેટુલા ક્વેરક્વેડુલા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -642,7 +700,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Garganey is first seen at Nal Sarovar in July and is regular from August. It comes from Europe and Palearctic Asia. It is a common winter visitor.',
-      'ગાર્ગની બતક નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ચૈતવા નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -685,12 +743,17 @@ const birds = <Bird>[
       'Grassland beside shallow marshes and steppe lakes',
       'છીછરાં કળણ અને ઘાસનાં મેદાનોનાં સરોવરોની બાજુનાં ઘાસિયાં મેદાનો',
     ),
+    reason: Label(
+      'Shallow pools provide seeds and aquatic insects during migration.',
+      'સ્થળાંતર દરમિયાન છીછરા તળાવો બીજ અને જળચર જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/12.webp',
     audio: 'assets/audio/12.mp3',
   ),
   Bird(
-    name: Label('Eurasian Wigeon', 'યુરેશિયન વિજન બતક'),
+    name: Label('Eurasian Wigeon', 'પિયાસણ'),
     scientific: 'Mareca penelope',
+    scientificGu: 'મેરેકા પેનેલોપ',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -698,7 +761,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Eurasian Wigeon is first seen at Nal Sarovar in October and is regular from October. It comes from Far north of Europe and Palearctic Asia. It is a common winter visitor.',
-      'યુરેશિયન વિજન બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયાનો દૂર ઉત્તર. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પિયાસણ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને પેલેઆર્કટિક એશિયાનો દૂર ઉત્તર. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -747,12 +810,17 @@ const birds = <Bird>[
       'Breeds on northern lakes, bogs, moorland; winters on marshes, estuaries, wet grassland',
       'ઉત્તરનાં સરોવરો, દલદલ અને ઘાસિયાં ઊંચાણવાળાં મેદાનોમાં પ્રજનન કરે છે; શિયાળામાં કળણ, નદીમુખ પ્રદેશો અને ભીનાં ઘાસનાં મેદાનોમાં રહે છે',
     ),
+    reason: Label(
+      'Aquatic vegetation and nearby grass offer grazing.',
+      'જળવનસ્પતિ અને નજીકનું ઘાસ ચરવા માટે ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/13.webp',
     audio: 'assets/audio/13.mp3',
   ),
   Bird(
-    name: Label('Gadwall', 'ગેડવાલ બતક'),
+    name: Label('Gadwall', 'લુહાર'),
     scientific: 'Mareca strepera',
+    scientificGu: 'મેરેકા સ્ટ્રેપેરા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -760,7 +828,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Gadwall is first seen at Nal Sarovar in September and is regular from October. It comes from Northern Europe and Palearctic Asia. It is a common winter visitor.',
-      'ગેડવાલ બતક નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'લુહાર નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરોપ અને પેલેઆર્કટિક એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -812,12 +880,17 @@ const birds = <Bird>[
       'Marshes and lakes with plenty of vegetation',
       'પુષ્કળ વનસ્પતિવાળાં કળણ અને સરોવરો',
     ),
+    reason: Label(
+      'Vegetated shallows provide aquatic plants and seeds.',
+      'વનસ્પતિવાળું છીછરું પાણી જળવનસ્પતિ અને બીજ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/14.webp',
     audio: 'assets/audio/14.mp3',
   ),
   Bird(
-    name: Label('Common Pochard', 'સામાન્ય પોચાર્ડ બતક'),
+    name: Label('Common Pochard', 'શામોડી કારચિયા'),
     scientific: 'Aythya ferina',
+    scientificGu: 'એઇથ્યા ફેરિના',
     status: Status.migratory,
     origins: [Origin.siberia, Origin.europe],
     seasons: [Season.winter],
@@ -825,7 +898,7 @@ const birds = <Bird>[
     conservation: Conservation.vulnerable,
     about: Label(
       'Common Pochard is first seen at Nal Sarovar in October and is regular from November. It comes from Steppes of Siberia and Scandinavia. It is a common winter visitor.',
-      'સામાન્ય પોચાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા અને સ્કેન્ડિનેવિયાના ઘાસના મેદાનો. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'શામોડી કારચિયા નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા અને સ્કેન્ડિનેવિયાના ઘાસના મેદાનો. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -871,12 +944,17 @@ const birds = <Bird>[
       'Breeds on lakes with dense reed margins; winters on lakes and reservoirs',
       'ગીચ બરુના કિનારાવાળાં સરોવરોમાં પ્રજનન કરે છે; શિયાળામાં સરોવરો અને જળાશયોમાં રહે છે',
     ),
+    reason: Label(
+      'Deeper pools provide submerged plants and invertebrates.',
+      'ઊંડા તળાવો પાણીમાં ડૂબેલી વનસ્પતિ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/15.webp',
     audio: 'assets/audio/15.mp3',
   ),
   Bird(
-    name: Label('Tufted Duck', 'કલગીવાળી બતક'),
+    name: Label('Tufted Duck', 'ચોટેલી કારચિયા'),
     scientific: 'Aythya fuligula',
+    scientificGu: 'એઇથ્યા ફ્યુલિગુલા',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.winter],
@@ -884,7 +962,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Tufted Duck is first seen at Nal Sarovar in November and is regular from November. It comes from Temperate and northern Eurasia. It is a common winter visitor.',
-      'કલગીવાળી બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ અને ઉત્તર યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ચોટેલી કારચિયા નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ અને ઉત્તર યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -930,12 +1008,17 @@ const birds = <Bird>[
       'Marshes and lakes with plenty of vegetation',
       'ભરપૂર વનસ્પતિવાળી ભેજવાળી જમીન અને સરોવરો',
     ),
+    reason: Label(
+      'Open pools offer diving access to aquatic invertebrates.',
+      'ખુલ્લા તળાવોમાં ડૂબકી મારીને જળચર અપૃષ્ઠવંશી જીવો સુધી પહોંચી શકાય છે.',
+    ),
     photo: 'assets/birds/16.webp',
     audio: 'assets/audio/16.mp3',
   ),
   Bird(
-    name: Label('Ferruginous Duck', 'કાટરંગી બતક'),
+    name: Label('Ferruginous Duck', 'ધોળીયામ કારચિયા'),
     scientific: 'Aythya nyroca',
+    scientificGu: 'એઇથ્યા નાયરોકા',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.postMonsoon],
@@ -943,7 +1026,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Ferruginous Duck is first seen at Nal Sarovar in October and is regular from October. It comes from Eastern (Asian) part of its range. It is an uncommon winter visitor.',
-      'કાટરંગી બતક નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના વિસ્તારનો પૂર્વ (એશિયાઈ) ભાગ. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'ધોળીયામ કારચિયા નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના વિસ્તારનો પૂર્વ (એશિયાઈ) ભાગ. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -989,12 +1072,17 @@ const birds = <Bird>[
       'Shallow fresh water with rich submerged/floating plants and dense emergent edges; sometimes brackish pools',
       'છીછરું મીઠું પાણી, જેમાં પાણીમાં ડૂબેલી/તરતી વનસ્પતિ ભરપૂર હોય અને કિનારે ઘટ્ટ ઊગતી વનસ્પતિ હોય; ક્યારેક ખારાશવાળાં તળાવો',
     ),
+    reason: Label(
+      'Vegetated wetland pools provide seeds and invertebrates.',
+      'વનસ્પતિવાળા ભીની જમીનના તળાવો બીજ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/17.webp',
     audio: 'assets/audio/17.mp3',
   ),
   Bird(
-    name: Label('Red-crested Pochard', 'લાલ કલગીવાળી પોચાર્ડ બતક'),
+    name: Label('Red-crested Pochard', 'લાલચાંચ કારચિયા'),
     scientific: 'Netta rufina',
+    scientificGu: 'નેટ્ટા રુફિના',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -1002,7 +1090,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Red-crested Pochard is first seen at Nal Sarovar in November and is regular from November. It comes from Black Sea to Central Asia and Mongolia. It is an uncommon / rare winter visitor.',
-      'લાલ કલગીવાળી પોચાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કાળા સમુદ્રથી મધ્ય એશિયા અને મંગોલિયા સુધી. તે ઓછું જોવા મળતું / દુર્લભ શિયાળુ મહેમાન છે.',
+      'લાલચાંચ કારચિયા નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કાળા સમુદ્રથી મધ્ય એશિયા અને મંગોલિયા સુધી. તે ઓછું જોવા મળતું / દુર્લભ શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -1045,12 +1133,17 @@ const birds = <Bird>[
       'Lowland marshes and lakes; steppe and semi-desert lakes',
       'નીચાણવાળી ભેજવાળી જમીન અને સરોવરો; ઘાસના મેદાનો અને અર્ધ-રણના સરોવરો',
     ),
+    reason: Label(
+      'Submerged aquatic plants provide food in open pools.',
+      'ખુલ્લા તળાવોમાં ડૂબેલી જળવનસ્પતિ ખોરાક પૂરો પાડે છે.',
+    ),
     photo: 'assets/birds/18.webp',
     audio: 'assets/audio/18.mp3',
   ),
   Bird(
-    name: Label('Mallard', 'મલાર્ડ બતક'),
+    name: Label('Mallard', 'નીલશિર'),
     scientific: 'Anas platyrhynchos',
+    scientificGu: 'એનાસ પ્લેટિરિન્કોસ',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.winter],
@@ -1058,7 +1151,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Mallard is first seen at Nal Sarovar in November and is regular from December. It comes from Northern parts of Eurasia. It is an uncommon winter visitor.',
-      'મલાર્ડ બતક નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરેશિયાના ઉત્તરીય ભાગો. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'નીલશિર નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરેશિયાના ઉત્તરીય ભાગો. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('December', 'ડિસેમ્બર'),
     funFact: Label(
@@ -1104,12 +1197,17 @@ const birds = <Bird>[
       'Wetlands: ponds, lakes, marshes, rivers, urban waters',
       'ભીની જમીનો: તળાવો, સરોવરો, કળણ, નદીઓ, શહેરી જળાશયો',
     ),
+    reason: Label(
+      'Shallow wetlands offer seeds, plants and invertebrates.',
+      'છીછરી ભીની જમીન બીજ, વનસ્પતિ અને અપૃષ્ઠવંશી જીવો આપે છે.',
+    ),
     photo: 'assets/birds/19.webp',
     audio: 'assets/audio/19.mp3',
   ),
   Bird(
-    name: Label('Common Crane', 'સામાન્ય કુંજ'),
+    name: Label('Common Crane', 'કુંજ'),
     scientific: 'Grus grus',
+    scientificGu: 'ગ્રસ ગ્રસ',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.postMonsoon],
@@ -1117,7 +1215,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Crane is first seen at Nal Sarovar in September and is regular from October. It comes from South-western Siberia (55-58 N). It is a common winter visitor.',
-      'સામાન્ય કુંજ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (55–58 ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કુંજ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (55–58 ઉત્તર). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -1160,12 +1258,17 @@ const birds = <Bird>[
       'Breeds in boggy forest clearings, marshes, wet meadows (even steppe near water); winters in wetlands and cropland',
       'જંગલના કળણવાળા ખુલ્લા ભાગો, ભેજવાળી જમીન, ભીનાં ઘાસિયાં મેદાનો (પાણી પાસેના ઘાસના મેદાનમાં પણ) માં પ્રજનન કરે છે; શિયાળામાં ભીની જમીનો અને ખેતરોમાં રહે છે',
     ),
+    reason: Label(
+      'Open roosts and nearby fields provide winter shelter and food.',
+      'ખુલ્લી આરામની જગ્યાઓ અને નજીકના ખેતરો શિયાળામાં આશ્રય અને ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/20.webp',
     audio: 'assets/audio/20.mp3',
   ),
   Bird(
-    name: Label('Demoiselle Crane', 'કરકરા કુંજ'),
+    name: Label('Demoiselle Crane', 'કુંજડી'),
     scientific: 'Grus virgo',
+    scientificGu: 'ગ્રસ વર્ગો',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -1173,7 +1276,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Demoiselle Crane is first seen at Nal Sarovar in September and is regular from November. It comes from Kazakhstan (GPS-tagged birds flew to India). It is a common winter visitor.',
-      'કરકરા કુંજ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કુંજડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -1210,12 +1313,17 @@ const birds = <Bird>[
       'Open steppe and semi-desert with sparse vegetation, usually near water',
       'ઓછી વનસ્પતિવાળાં ખુલ્લાં ઘાસના મેદાનો અને અર્ધ-રણ, સામાન્ય રીતે પાણી પાસે',
     ),
+    reason: Label(
+      'Shallow roosting areas and nearby fields offer food and rest.',
+      'છીછરી આરામની જગ્યાઓ અને નજીકના ખેતરો ખોરાક અને આરામ આપે છે.',
+    ),
     photo: 'assets/birds/21.webp',
     audio: 'assets/audio/21.mp3',
   ),
   Bird(
-    name: Label('Eurasian Coot', 'યુરેશિયન જળમુરઘી'),
+    name: Label('Eurasian Coot', 'ભગતડું'),
     scientific: 'Fulica atra',
+    scientificGu: 'ફ્યુલિકા એટ્રા',
     status: Status.resident,
     origins: [Origin.northernEurasia],
     seasons: [Season.allYear],
@@ -1223,7 +1331,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Eurasian Coot is recorded at Nal Sarovar in all months. It comes from colder parts of Asia. It is a common resident.',
-      'યુરેશિયન જળમુરઘી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: એશિયાના ઠંડા ભાગો. તે સામાન્ય સ્થાનિક પક્ષી છે.',
+      'ભગતડું નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: એશિયાના ઠંડા ભાગો. તે સામાન્ય સ્થાનિક પક્ષી છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -1269,12 +1377,17 @@ const birds = <Bird>[
       'Freshwater lakes, ponds, slow rivers with reeds; also urban parks',
       'બરુવાળા મીઠા પાણીના સરોવરો, તળાવો અને ધીમી નદીઓ; શહેરી બગીચાઓમાં પણ',
     ),
+    reason: Label(
+      'Aquatic plants provide food in vegetated water.',
+      'વનસ્પતિવાળા પાણીમાં જળવનસ્પતિ ખોરાક પૂરો પાડે છે.',
+    ),
     photo: 'assets/birds/22.webp',
     audio: 'assets/audio/22.mp3',
   ),
   Bird(
-    name: Label('Baillon\'s Crake', 'બેલોનની જળકૂકડી'),
+    name: Label('Baillon\'s Crake', 'બેઇલોનની સાંતાકુકડી'),
     scientific: 'Zapornia pusilla',
+    scientificGu: 'ઝાપોર્નિયા પ્યુસિલા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.winter],
@@ -1282,7 +1395,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Baillon\'s Crake is first seen at Nal Sarovar in October and is regular from December. It comes from Eastern Europe across Asia. It is a common to uncommon winter visitor.',
-      'બેલોનની જળકૂકડી નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપથી આખા એશિયામાં. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'બેઇલોનની સાંતાકુકડી નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ડિસેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપથી આખા એશિયામાં. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('December', 'ડિસેમ્બર'),
     funFact: Label(
@@ -1325,12 +1438,17 @@ const birds = <Bird>[
       'Sedge beds, swamps, reed-fringed marshes',
       'સેજ ઘાસના પટ્ટા, કળણ, બરુથી ઘેરાયેલી ભેજવાળી જમીન',
     ),
+    reason: Label(
+      'Dense marsh vegetation offers cover and small invertebrates.',
+      'ઘટ્ટ કળણની વનસ્પતિ છુપાવાની જગ્યા અને નાના અપૃષ્ઠવંશી જીવો આપે છે.',
+    ),
     photo: 'assets/birds/23.webp',
     audio: 'assets/audio/23.mp3',
   ),
   Bird(
-    name: Label('White-tailed Lapwing', 'સફેદ પૂંછડીવાળી ટીટોડી'),
+    name: Label('White-tailed Lapwing', 'શ્વેતપુચ્છ ટિટોડી'),
     scientific: 'Vanellus leucurus',
+    scientificGu: 'વેનેલસ લ્યુકુરસ',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.postMonsoon],
@@ -1338,7 +1456,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'White-tailed Lapwing is first seen at Nal Sarovar in September and is regular from October. It comes from Russia. It is a common to uncommon winter visitor.',
-      'સફેદ પૂંછડીવાળી ટીટોડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'શ્વેતપુચ્છ ટિટોડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: રશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -1375,12 +1493,17 @@ const birds = <Bird>[
       'Inland marshes, shallow pools, wet meadows; breeds semi-colonially',
       'અંદરના ભાગની ભેજવાળી જમીન, છીછરાં ખાબોચિયાં, ભીનાં ઘાસિયાં મેદાનો; અર્ધ-સમૂહમાં પ્રજનન કરે છે',
     ),
+    reason: Label(
+      'Wet margins provide insects and exposed feeding ground.',
+      'ભીના કિનારા જંતુઓ અને ખુલ્લી ખોરાક શોધવાની જમીન આપે છે.',
+    ),
     photo: 'assets/birds/24.webp',
     audio: 'assets/audio/24.mp3',
   ),
   Bird(
-    name: Label('Common Ringed Plover', 'સામાન્ય રિંગ્ડ પ્લોવર'),
+    name: Label('Common Ringed Plover', 'કાંકણવાળી શિંગણલી'),
     scientific: 'Charadrius hiaticula',
+    scientificGu: 'કેરેડ્રિયસ હાયેટિક્યુલા',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.winter],
@@ -1388,7 +1511,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Ringed Plover is first seen at Nal Sarovar in November and is regular from November. It comes from Northern Eurasia. It is a rare to uncommon winter visitor.',
-      'સામાન્ય રિંગ્ડ પ્લોવર નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા. તે દુર્લભથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'કાંકણવાળી શિંગણલી નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા. તે દુર્લભથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -1431,12 +1554,17 @@ const birds = <Bird>[
       'Beaches, shingle, flats, low coastal plains, sparse uplands',
       'દરિયાકિનારા, કાંકરાવાળી જમીન, કાદવિયા સપાટ પટ્ટા, નીચાણવાળાં દરિયાકાંઠાનાં મેદાનો, છૂટીછવાઈ વનસ્પતિવાળા ઊંચાણના પ્રદેશો',
     ),
+    reason: Label(
+      'Exposed shorelines provide small invertebrates during passage.',
+      'સ્થળાંતર દરમિયાન ખુલ્લા કિનારા નાના અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/25.webp',
     audio: 'assets/audio/25.mp3',
   ),
   Bird(
-    name: Label('Pacific Golden Plover', 'પેસિફિક સોનેરી પ્લોવર'),
+    name: Label('Pacific Golden Plover', 'સોનેરી બાટણ'),
     scientific: 'Pluvialis fulva',
+    scientificGu: 'પ્લુવિયાલિસ ફુલ્વા',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.monsoon],
@@ -1444,7 +1572,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Pacific Golden Plover is first seen at Nal Sarovar in September and is regular from September. It comes from Siberia (and Alaska). It is an uncommon winter visitor.',
-      'પેસિફિક સોનેરી પ્લોવર નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા (અને અલાસ્કા). તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'સોનેરી બાટણ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયા (અને અલાસ્કા). તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('September', 'સપ્ટેમ્બર'),
     funFact: Label(
@@ -1487,12 +1615,17 @@ const birds = <Bird>[
       'Dry open tundra when breeding; mudflats, coastal grassland, fields in winter',
       'પ્રજનન સમયે સૂકું ખુલ્લું ટુંડ્ર; શિયાળામાં કાદવિયા સપાટ પટ્ટા, દરિયાકાંઠાનાં ઘાસિયાં મેદાનો અને ખેતરો',
     ),
+    reason: Label(
+      'Open wet ground and nearby fields provide insects.',
+      'ખુલ્લી ભીની જમીન અને નજીકના ખેતરો જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/26.webp',
     audio: 'assets/audio/26.mp3',
   ),
   Bird(
-    name: Label('Pied Avocet', 'પાઇડ એવોસેટ'),
+    name: Label('Pied Avocet', 'ઉલટિયાંચ'),
     scientific: 'Recurvirostra avosetta',
+    scientificGu: 'રેકર્વિરોસ્ટ્રા એવોસેટ્ટા',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -1500,7 +1633,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Pied Avocet is first seen at Nal Sarovar in August and is regular from November. It comes from Central Asia. It is a common winter visitor.',
-      'પાઇડ એવોસેટ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ઉલટિયાંચ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -1537,12 +1670,17 @@ const birds = <Bird>[
       'Coastal lagoons, marshes, mudflats, saline lakes',
       'દરિયાકાંઠાના ખારા પાણીના સરોવરો, ભેજવાળી જમીન, કાદવિયા સપાટ પટ્ટા, ખારા સરોવરો',
     ),
+    reason: Label(
+      'Shallow mudflats provide small aquatic invertebrates.',
+      'છીછરા કાદવવાળા સપાટ પ્રદેશો નાના જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/27.webp',
     audio: 'assets/audio/27.mp3',
   ),
   Bird(
-    name: Label('Common Snipe', 'સામાન્ય સ્નાઇપ'),
+    name: Label('Common Snipe', 'પંપાળું ગરપાડો / ગરપાડો'),
     scientific: 'Gallinago gallinago',
+    scientificGu: 'ગેલિનાગો ગેલિનાગો',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.postMonsoon],
@@ -1550,7 +1688,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Snipe is first seen at Nal Sarovar in September and is regular from October. It comes from Northern Asia. It is a common winter visitor.',
-      'સામાન્ય સ્નાઇપ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પંપાળું ગરપાડો / ગરપાડો નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -1593,12 +1731,17 @@ const birds = <Bird>[
       'Marshes, bogs, tundra, wet meadows',
       'કળણ, પીટની ભીની જમીન, ટુંડ્ર, ભીનાં ઘાસિયાં મેદાનો',
     ),
+    reason: Label(
+      'Soft wet mud provides worms and insect larvae.',
+      'નરમ ભીનો કાદવ કૃમિ અને જંતુઓની ઇયળો પૂરી પાડે છે.',
+    ),
     photo: 'assets/birds/28.webp',
     audio: 'assets/audio/28.mp3',
   ),
   Bird(
-    name: Label('Common Sandpiper', 'સામાન્ય સેન્ડપાઇપર'),
+    name: Label('Common Sandpiper', 'તુતવારી'),
     scientific: 'Actitis hypoleucos',
+    scientificGu: 'એક્ટિટિસ હાયપોલ્યુકોસ',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -1606,7 +1749,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Temperate Europe and Asia. It is a common winter visitor.',
-      'સામાન્ય સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'તુતવારી નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('July', 'જુલાઈ'),
     funFact: Label(
@@ -1652,12 +1795,17 @@ const birds = <Bird>[
       'Rivers, streams, lake shores; coasts in winter',
       'નદીઓ, ઝરણાં, સરોવરના કિનારા; શિયાળામાં દરિયાકિનારા',
     ),
+    reason: Label(
+      'Shoreline edges provide insects and small aquatic prey.',
+      'કિનારાની ધાર જંતુઓ અને નાના જળચર શિકાર પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/29.webp',
     audio: 'assets/audio/29.mp3',
   ),
   Bird(
-    name: Label('Curlew Sandpiper', 'કર્લ્યુ સેન્ડપાઇપર'),
+    name: Label('Curlew Sandpiper', 'શેપટી કીચડિયો'),
     scientific: 'Calidris ferruginea',
+    scientificGu: 'કેલિડ્રિસ ફેરુજિનિયા',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.monsoon],
@@ -1665,7 +1813,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Curlew Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Siberian Arctic. It is a common winter visitor.',
-      'કર્લ્યુ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયાનો આર્કટિક પ્રદેશ. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'શેપટી કીચડિયો નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સાઇબિરીયાનો આર્કટિક પ્રદેશ. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('July', 'જુલાઈ'),
     funFact: Label(
@@ -1708,12 +1856,17 @@ const birds = <Bird>[
       'Arctic bogs and coastal lowlands; tidal mudflats and saltpans in winter',
       'આર્કટિકની ભીની પીટ જમીન અને દરિયાકાંઠાનાં નીચાણવાળાં મેદાનો; શિયાળામાં ભરતીના કાદવિયા પટ્ટા અને મીઠાના અગરો',
     ),
+    reason: Label(
+      'Exposed mud provides invertebrates during seasonal movements.',
+      'ઋતુ પ્રમાણે થતી અવરજવર દરમિયાન ખુલ્લો કાદવ અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/30.webp',
     audio: 'assets/audio/30.mp3',
   ),
   Bird(
-    name: Label('Wood Sandpiper', 'વુડ સેન્ડપાઇપર'),
+    name: Label('Wood Sandpiper', 'ચકલીયો તુતવારી'),
     scientific: 'Tringa glareola',
+    scientificGu: 'ટ્રિંગા ગ્લેરિઓલા',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.monsoon],
@@ -1721,7 +1874,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Wood Sandpiper is first seen at Nal Sarovar in July and is regular from August. It comes from Subarctic Eurasia. It is a common winter visitor.',
-      'વુડ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ચકલીયો તુતવારી નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરેશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -1761,12 +1914,17 @@ const birds = <Bird>[
       'Boggy marshes, wet taiga/tundra; fresh wetlands and paddies in winter',
       'પાણીથી ભરેલાં કળણવાળાં ભેજવાળાં સ્થળો, ભીનાં તાઈગા/ટુંડ્રા; શિયાળામાં મીઠા પાણીની ભીની જમીનો અને ડાંગરનાં ખેતરો',
     ),
+    reason: Label(
+      'Shallow pools and mud provide insects during migration.',
+      'સ્થળાંતર દરમિયાન છીછરા તળાવો અને કાદવ જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/31.webp',
     audio: 'assets/audio/31.mp3',
   ),
   Bird(
-    name: Label('Marsh Sandpiper', 'માર્શ સેન્ડપાઇપર'),
+    name: Label('Marsh Sandpiper', 'નાનો તિલવણ'),
     scientific: 'Tringa stagnatilis',
+    scientificGu: 'ટ્રિંગા સ્ટેગ્નેટિલિસ',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -1774,7 +1932,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Marsh Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Palearctic (Europe to Asia). It is a common winter visitor.',
-      'માર્શ સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પેલેઆર્કટિક (યુરોપથી એશિયા). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'નાનો તિલવણ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પેલેઆર્કટિક (યુરોપથી એશિયા). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('July', 'જુલાઈ'),
     funFact: Label(
@@ -1817,12 +1975,17 @@ const birds = <Bird>[
       'Open grassy steppe and taiga wetlands',
       'ખુલ્લાં ઘાસિયાં મેદાનો (સ્ટેપ) અને તાઈગાની ભીની જમીનો',
     ),
+    reason: Label(
+      'Shallow flooded margins offer small aquatic invertebrates.',
+      'પાણીથી ભરાયેલા છીછરા કિનારા નાના જળચર અપૃષ્ઠવંશી જીવો આપે છે.',
+    ),
     photo: 'assets/birds/32.webp',
     audio: 'assets/audio/32.mp3',
   ),
   Bird(
-    name: Label('Little Stint', 'નાનો સ્ટિન્ટ'),
+    name: Label('Little Stint', 'કાળાપગ કીચડિયો'),
     scientific: 'Calidris minuta',
+    scientificGu: 'કેલિડ્રિસ મિનુટા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -1830,7 +1993,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Little Stint is first seen at Nal Sarovar in July and is regular from August. It comes from Arctic Europe and Asia. It is a common winter visitor.',
-      'નાનો સ્ટિન્ટ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાળાપગ કીચડિયો નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -1870,12 +2033,17 @@ const birds = <Bird>[
       'Grassy Arctic tundra, low-lying areas near wetlands',
       'ઘાસવાળું આર્કટિક ટુંડ્રા, ભેજવાળી જમીનોની નજીકના નીચાણવાળા વિસ્તારો',
     ),
+    reason: Label(
+      'Fine mudflats provide tiny aquatic invertebrates.',
+      'બારીક કાદવવાળા સપાટ પ્રદેશો નાના જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/33.webp',
     audio: 'assets/audio/33.mp3',
   ),
   Bird(
-    name: Label('Temminck\'s Stint', 'ટેમિન્કનો સ્ટિન્ટ'),
+    name: Label('Temminck\'s Stint', 'ઉજળાપગ કીચડિયો'),
     scientific: 'Calidris temminckii',
+    scientificGu: 'કેલિડ્રિસ ટેમિન્કી',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -1883,7 +2051,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Temminck\'s Stint is first seen at Nal Sarovar in August and is regular from October. It comes from Arctic northern Europe and Asia. It is a common winter visitor.',
-      'ટેમિન્કનો સ્ટિન્ટ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક ઉત્તર યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ઉજળાપગ કીચડિયો નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: આર્કટિક ઉત્તર યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -1920,12 +2088,17 @@ const birds = <Bird>[
       'Bogs and marshes in Arctic/taiga',
       'આર્કટિક/તાઈગાનાં કળણ અને ભેજવાળાં સ્થળો',
     ),
+    reason: Label(
+      'Wet muddy edges provide small insects and larvae.',
+      'ભીની કાદવવાળી ધાર નાના જંતુઓ અને ઇયળો પૂરી પાડે છે.',
+    ),
     photo: 'assets/birds/34.webp',
     audio: 'assets/audio/34.mp3',
   ),
   Bird(
-    name: Label('Dunlin', 'ડનલિન'),
+    name: Label('Dunlin', 'કાળાપગે કીચડિયો'),
     scientific: 'Calidris alpina',
+    scientificGu: 'કેલિડ્રિસ આલ્પિના',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -1933,7 +2106,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Dunlin is first seen at Nal Sarovar in August and is regular from August. It comes from Far northern Europe and Asia. It is a common winter visitor.',
-      'ડનલિન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દૂર ઉત્તરનું યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાળાપગે કીચડિયો નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દૂર ઉત્તરનું યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -1982,12 +2155,17 @@ const birds = <Bird>[
       'Arctic/subarctic tundra, wet meadows, moorland; estuaries and mudflats in winter',
       'આર્કટિક/ઉપ-આર્કટિક ટુંડ્રા, ભીનાં ઘાસિયાં મેદાનો, ઉજ્જડ ઘાસિયાં પઠારો; શિયાળામાં નદીમુખ અને કાદવવાળા કિનારા',
     ),
+    reason: Label(
+      'Exposed mud offers worms and other invertebrates.',
+      'ખુલ્લો કાદવ કૃમિ અને બીજા અપૃષ્ઠવંશી જીવો આપે છે.',
+    ),
     photo: 'assets/birds/35.webp',
     audio: 'assets/audio/35.mp3',
   ),
   Bird(
-    name: Label('Ruff', 'રફ'),
+    name: Label('Ruff', 'ટીલિયો'),
     scientific: 'Calidris pugnax',
+    scientificGu: 'કેલિડ્રિસ પગ્નેક્સ',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.monsoon],
@@ -1995,7 +2173,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Ruff is first seen at Nal Sarovar in July and is regular from August. It comes from colder northern Eurasia. It is a very common winter visitor.',
-      'રફ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયાના ઠંડા ભાગો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
+      'ટીલિયો નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયાના ઠંડા ભાગો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2044,12 +2222,17 @@ const birds = <Bird>[
       'Marshes and wet meadows',
       'ભેજવાળાં સ્થળો અને ભીનાં ઘાસિયાં મેદાનો',
     ),
+    reason: Label(
+      'Wet marsh edges provide insects and invertebrates.',
+      'ભીના કળણની ધાર જંતુઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/36.webp',
     audio: 'assets/audio/36.mp3',
   ),
   Bird(
-    name: Label('Spotted Redshank', 'ટપકાંવાળો રેડશેંક'),
+    name: Label('Spotted Redshank', 'ચકલીયો રાતાપગ'),
     scientific: 'Tringa erythropus',
+    scientificGu: 'ટ્રિંગા એરિથ્રોપસ',
     status: Status.resident,
     origins: [Origin.europe],
     seasons: [Season.allYear],
@@ -2057,7 +2240,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Spotted Redshank has no clear winter arrival at Nal Sarovar. It comes from Arctic Palearctic (Lapland to Chukotka). It is a common winter visitor.',
-      'ટપકાંવાળો રેડશેંક માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: આર્કટિક પેલેઆર્કટિક (લેપલેન્ડથી ચુકોટકા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ચકલીયો રાતાપગ માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: આર્કટિક પેલેઆર્કટિક (લેપલેન્ડથી ચુકોટકા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('No clear winter arrival', 'શિયાળામાં આગમન સ્પષ્ટ નથી'),
     funFact: Label(
@@ -2097,12 +2280,17 @@ const birds = <Bird>[
       'Open boggy taiga/tundra; wetlands and coasts in winter',
       'ખુલ્લાં કળણવાળાં તાઈગા/ટુંડ્રા; શિયાળામાં ભેજવાળી જમીનો અને દરિયાકિનારા',
     ),
+    reason: Label(
+      'Shallow water offers aquatic insects and small prey.',
+      'છીછરું પાણી જળચર જંતુઓ અને નાનો શિકાર આપે છે.',
+    ),
     photo: 'assets/birds/37.webp',
     audio: 'assets/audio/37.mp3',
   ),
   Bird(
-    name: Label('Common Greenshank', 'સામાન્ય ગ્રીનશેંક'),
+    name: Label('Common Greenshank', 'મોટો તિલવણ'),
     scientific: 'Tringa nebularia',
+    scientificGu: 'ટ્રિંગા નેબ્યુલારિયા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -2110,7 +2298,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Greenshank is first seen at Nal Sarovar in August and is regular from August. It comes from Subarctic Europe and Asia. It is a common winter visitor.',
-      'સામાન્ય ગ્રીનશેંક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'મોટો તિલવણ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2150,12 +2338,17 @@ const birds = <Bird>[
       'Subarctic bogs and moors; dry ground near marshy areas',
       'ઉપ-આર્કટિક કળણ અને ઉજ્જડ મેદાનો; ભેજવાળા વિસ્તારોની નજીકની સૂકી જમીન',
     ),
+    reason: Label(
+      'Shallow pools provide small fish and invertebrates.',
+      'છીછરા તળાવો નાની માછલીઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/38.webp',
     audio: 'assets/audio/38.mp3',
   ),
   Bird(
-    name: Label('Common Redshank', 'સામાન્ય રેડશેંક'),
+    name: Label('Common Redshank', 'રાતાપગ'),
     scientific: 'Tringa totanus',
+    scientificGu: 'ટ્રિંગા ટોટેનસ',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -2163,7 +2356,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Common Redshank is first seen at Nal Sarovar in August and is regular from November. It comes from Qinghai-Tibet Plateau (tracked birds). It is a common winter visitor.',
-      'સામાન્ય રેડશેંક નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કિંઘાઈ-તિબેટ ઉચ્ચપ્રદેશ (ટ્રેક કરાયેલાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'રાતાપગ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કિંઘાઈ-તિબેટ ઉચ્ચપ્રદેશ (ટ્રેક કરાયેલાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -2209,12 +2402,17 @@ const birds = <Bird>[
       'Damp meadows to saltmarsh; mudflats in winter',
       'ભેજવાળાં ઘાસિયાં મેદાનોથી લઈને ખારી ભેજવાળી જમીન સુધી; શિયાળામાં કાદવવાળા કિનારા',
     ),
+    reason: Label(
+      'Wet mud and shallow edges provide invertebrates.',
+      'ભીનો કાદવ અને છીછરી ધાર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/39.webp',
     audio: 'assets/audio/39.mp3',
   ),
   Bird(
-    name: Label('Black-tailed Godwit', 'કાળી પૂંછડીવાળો ગોડવિટ'),
+    name: Label('Black-tailed Godwit', 'કાળીપુંછ ગડેરો'),
     scientific: 'Limosa limosa',
+    scientificGu: 'લિમોસા લિમોસા',
     status: Status.resident,
     origins: [Origin.siberia],
     seasons: [Season.allYear],
@@ -2222,7 +2420,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Black-tailed Godwit is recorded at Nal Sarovar in all months. It comes from South-western Siberia (one tagged bird). It is a common winter visitor.',
-      'કાળી પૂંછડીવાળો ગોડવિટ નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાળીપુંછ ગડેરો નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -2268,12 +2466,17 @@ const birds = <Bird>[
       'Wet meadows, grassland, marshes; estuaries and mudflats after breeding',
       'ભીનાં ઘાસિયાં મેદાનો, ઘાસની જમીન, ભેજવાળાં સ્થળો; પ્રજનન પછી નદીમુખ અને કાદવવાળા કિનારા',
     ),
+    reason: Label(
+      'Soft mud provides worms and other invertebrates.',
+      'નરમ કાદવ કૃમિ અને બીજા અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/40.webp',
     audio: 'assets/audio/40.mp3',
   ),
   Bird(
-    name: Label('Eurasian Curlew', 'યુરેશિયન કર્લ્યુ'),
+    name: Label('Eurasian Curlew', 'મોટી પલળી'),
     scientific: 'Numenius arquata',
+    scientificGu: 'ન્યુમેનિયસ આર્ક્વેટા',
     status: Status.migratory,
     origins: [Origin.siberia, Origin.centralAsia],
     seasons: [Season.monsoon],
@@ -2281,7 +2484,7 @@ const birds = <Bird>[
     conservation: Conservation.nearThreatened,
     about: Label(
       'Eurasian Curlew is first seen at Nal Sarovar in July and is regular from August. It comes from West and central Siberia, Kazakhstan. It is a common winter visitor.',
-      'યુરેશિયન કર્લ્યુ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પશ્ચિમ અને મધ્ય સાઇબિરીયા, કઝાખસ્તાન. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'મોટી પલળી નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પશ્ચિમ અને મધ્ય સાઇબિરીયા, કઝાખસ્તાન. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2324,12 +2527,17 @@ const birds = <Bird>[
       'Moorland, meadows, marshes; coasts and mudflats in winter',
       'ઉજ્જડ મેદાનો, ઘાસિયાં મેદાનો, ભેજવાળાં સ્થળો; શિયાળામાં દરિયાકિનારા અને કાદવવાળા કિનારા',
     ),
+    reason: Label(
+      'Exposed wet ground provides worms and invertebrates.',
+      'ખુલ્લી ભીની જમીન કૃમિ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/41.webp',
     audio: 'assets/audio/41.mp3',
   ),
   Bird(
-    name: Label('Ruddy Turnstone', 'રડી ટર્નસ્ટોન'),
+    name: Label('Ruddy Turnstone', 'કાંબણેશી'),
     scientific: 'Arenaria interpres',
+    scientificGu: 'એરેનારિયા ઇન્ટરપ્રેસ',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.monsoon],
@@ -2337,7 +2545,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Ruddy Turnstone is first seen at Nal Sarovar in August and is regular from August. It comes from Northern Eurasia (to NE Siberia). It is a common winter visitor.',
-      'રડી ટર્નસ્ટોન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા (ઈશાન સાઇબિરીયા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાંબણેશી નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર યુરેશિયા (ઈશાન સાઇબિરીયા સુધી). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2380,12 +2588,17 @@ const birds = <Bird>[
       'Rocky and tundra coasts when breeding; rocky and sandy shores in winter worldwide',
       'પ્રજનન સમયે ખડકાળ અને ટુંડ્રાના દરિયાકિનારા; શિયાળામાં વિશ્વભરના ખડકાળ અને રેતાળ કિનારા',
     ),
+    reason: Label(
+      'Shoreline debris can shelter small invertebrates during passage.',
+      'સ્થળાંતર દરમિયાન કિનારા પરનો કચરો નાના અપૃષ્ઠવંશી જીવોને આશ્રય આપી શકે છે.',
+    ),
     photo: 'assets/birds/42.webp',
     audio: 'assets/audio/42.mp3',
   ),
   Bird(
-    name: Label('Black-headed Gull', 'કાળા માથાવાળો ગલ'),
+    name: Label('Black-headed Gull', 'શ્યામશિર ઘોમડો'),
     scientific: 'Chroicocephalus ridibundus',
+    scientificGu: 'ક્રોઇકોસેફાલસ રિડિબંડસ',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.postMonsoon],
@@ -2393,7 +2606,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Black-headed Gull is first seen at Nal Sarovar in October and is regular from October. It comes from Europe and Asia (Palearctic). It is a common winter visitor.',
-      'કાળા માથાવાળો ગલ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (પેલેઆર્કટિક). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'શ્યામશિર ઘોમડો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (પેલેઆર્કટિક). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -2442,12 +2655,17 @@ const birds = <Bird>[
       'Reed beds, marshes, lake islands; coasts, estuaries, fields, towns in winter',
       'બરુનાં ઝુંડ, ભેજવાળાં સ્થળો, સરોવરના ટાપુઓ; શિયાળામાં દરિયાકિનારા, નદીમુખ, ખેતરો, શહેરો',
     ),
+    reason: Label(
+      'Open water and shores provide fish and invertebrates.',
+      'ખુલ્લું પાણી અને કિનારા માછલીઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/43.webp',
     audio: 'assets/audio/43.mp3',
   ),
   Bird(
-    name: Label('Brown-headed Gull', 'ભૂરા માથાવાળો ગલ'),
+    name: Label('Brown-headed Gull', 'લાલમાથો ઘોમડો'),
     scientific: 'Chroicocephalus brunnicephalus',
+    scientificGu: 'ક્રોઇકોસેફાલસ બ્રુન્નિસેફાલસ',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -2455,7 +2673,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Brown-headed Gull is first seen at Nal Sarovar in October and is regular from November. It comes from Tibetan Plateau (tagged birds). It is a common winter visitor.',
-      'ભૂરા માથાવાળો ગલ નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'લાલમાથો ઘોમડો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -2492,12 +2710,17 @@ const birds = <Bird>[
       'High-plateau lakes of Central Asia; coasts and large inland lakes in winter',
       'મધ્ય એશિયાનાં ઊંચાં પઠારોનાં સરોવરો; શિયાળામાં દરિયાકિનારા અને મોટાં અંદરનાં સરોવરો',
     ),
+    reason: Label(
+      'Open water offers fish and other winter food.',
+      'ખુલ્લું પાણી માછલીઓ અને શિયાળાનો બીજો ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/44.webp',
     audio: 'assets/audio/44.mp3',
   ),
   Bird(
-    name: Label('Lesser Black-backed Gull', 'નાનો કાળી પીઠવાળો ગલ'),
+    name: Label('Lesser Black-backed Gull', 'કાળીપીઠ ઘોમડો'),
     scientific: 'Larus fuscus',
+    scientificGu: 'લારસ ફસ્કસ',
     status: Status.migratory,
     origins: [Origin.siberia],
     seasons: [Season.winter],
@@ -2505,7 +2728,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Lesser Black-backed Gull is first seen at Nal Sarovar in November and is regular from November. It comes from Northern Russia tundra. It is a common winter visitor.',
-      'નાનો કાળી પીઠવાળો ગલ નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર રશિયાનું ટુન્ડ્રા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાળીપીઠ ઘોમડો નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર રશિયાનું ટુન્ડ્રા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -2545,12 +2768,17 @@ const birds = <Bird>[
       'Coasts, islands, lakes; increasingly urban rooftops',
       'દરિયાકિનારા, ટાપુઓ, સરોવરો; હવે વધુને વધુ શહેરોનાં છાપરાં પર પણ',
     ),
+    reason: Label(
+      'Open water and shores offer fish and other food.',
+      'ખુલ્લું પાણી અને કિનારા માછલીઓ અને બીજો ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/45.webp',
     audio: 'assets/audio/45.mp3',
   ),
   Bird(
-    name: Label('White-winged Tern', 'સફેદ પાંખવાળી ટર્ન'),
+    name: Label('White-winged Tern', 'શ્વેતપંખ વાઘબગલી'),
     scientific: 'Chlidonias leucopterus',
+    scientificGu: 'ક્લિડોનિયાસ લ્યુકોપ્ટેરસ',
     status: Status.resident,
     origins: [Origin.centralAsia, Origin.europe],
     seasons: [Season.allYear],
@@ -2558,7 +2786,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'White-winged Tern has no clear winter arrival at Nal Sarovar. It comes from SE Europe to Central Asia. It is an uncommon passage migrant / winter visitor.',
-      'સફેદ પાંખવાળી ટર્ન માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા. તે ઓછું જોવા મળતું માર્ગી સ્થળાંતરી / શિયાળુ મહેમાન છે.',
+      'શ્વેતપંખ વાઘબગલી માટે નળ સરોવરમાં શિયાળાનું સ્પષ્ટ આગમન નથી. તે અહીં આવે છે: દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા. તે ઓછું જોવા મળતું માર્ગી સ્થળાંતરી / શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('No clear winter arrival', 'શિયાળામાં આગમન સ્પષ્ટ નથી'),
     funFact: Label(
@@ -2598,12 +2826,17 @@ const birds = <Bird>[
       'Freshwater marshes from SE Europe to Central Asia and Russian Far East',
       'દક્ષિણ-પૂર્વ યુરોપથી મધ્ય એશિયા અને રશિયાના દૂર પૂર્વ સુધીની મીઠા પાણીની ભેજવાળી જમીનો',
     ),
+    reason: Label(
+      'Wetland surfaces provide flying insects and small prey.',
+      'ભીની જમીનની સપાટી ઊડતા જંતુઓ અને નાનો શિકાર પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/46.webp',
     audio: 'assets/audio/46.mp3',
   ),
   Bird(
-    name: Label('Gull-billed Tern', 'ગલ-ચાંચવાળી ટર્ન'),
+    name: Label('Gull-billed Tern', 'ઘેલી વાઘબગલી'),
     scientific: 'Gelochelidon nilotica',
+    scientificGu: 'જેલોકેલિડોન નિલોટિકા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -2611,7 +2844,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Gull-billed Tern is first seen at Nal Sarovar in August and is regular from August. It comes from Southern Europe and temperate Asia. It is a common winter visitor.',
-      'ગલ-ચાંચવાળી ટર્ન નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ યુરોપ અને સમશીતોષ્ણ એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ઘેલી વાઘબગલી નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ યુરોપ અને સમશીતોષ્ણ એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2654,12 +2887,17 @@ const birds = <Bird>[
       'Lagoons, marshes, coastal and inland wetlands',
       'ખારા પાણીના લગૂન, ભેજવાળી જમીનો, દરિયાકિનારાના તથા અંદરના વિસ્તારોના જળપ્લાવિત પ્રદેશો',
     ),
+    reason: Label(
+      'Open wetland margins offer insects and small prey.',
+      'ખુલ્લી ભીની જમીનના કિનારા જંતુઓ અને નાનો શિકાર આપે છે.',
+    ),
     photo: 'assets/birds/47.webp',
     audio: 'assets/audio/47.mp3',
   ),
   Bird(
-    name: Label('Caspian Tern', 'કેસ્પિયન ટર્ન'),
+    name: Label('Caspian Tern', 'મોટિયા વાઘબગલી'),
     scientific: 'Hydroprogne caspia',
+    scientificGu: 'હાઇડ્રોપ્રોગ્ને કેસ્પિયા',
     status: Status.resident,
     origins: [Origin.europe],
     seasons: [Season.allYear],
@@ -2667,7 +2905,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Caspian Tern is recorded at Nal Sarovar in all months. It comes from Europe and Asia (large lakes, coasts). It is a common resident.',
-      'કેસ્પિયન ટર્ન નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (મોટાં સરોવરો, દરિયાકિનારા). તે સામાન્ય સ્થાનિક પક્ષી છે.',
+      'મોટિયા વાઘબગલી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા (મોટાં સરોવરો, દરિયાકિનારા). તે સામાન્ય સ્થાનિક પક્ષી છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -2710,12 +2948,17 @@ const birds = <Bird>[
       'Large lakes and sea coasts',
       'મોટાં સરોવરો અને દરિયાકિનારા',
     ),
+    reason: Label(
+      'Open water provides fish for plunge diving.',
+      'ખુલ્લું પાણી ઝંપલાવીને ડૂબકી મારવા માટે માછલીઓ પૂરી પાડે છે.',
+    ),
     photo: 'assets/birds/48.webp',
     audio: 'assets/audio/48.mp3',
   ),
   Bird(
-    name: Label('White Wagtail', 'સફેદ ખંજન'),
+    name: Label('White Wagtail', 'ધોળિયો પીળકિયો'),
     scientific: 'Motacilla alba',
+    scientificGu: 'મોટાસિલા આલ્બા',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.postMonsoon],
@@ -2723,7 +2966,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'White Wagtail is first seen at Nal Sarovar in October and is regular from October. It comes from Northern and central Asia. It is a common winter visitor.',
-      'સફેદ ખંજન નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર અને મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ધોળિયો પીળકિયો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉત્તર અને મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -2763,12 +3006,17 @@ const birds = <Bird>[
       'Open country near habitation and water',
       'વસ્તી અને પાણીની નજીકના ખુલ્લા પ્રદેશો',
     ),
+    reason: Label(
+      'Open shorelines provide small insects.',
+      'ખુલ્લા કિનારા નાના જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/49.webp',
     audio: 'assets/audio/49.mp3',
   ),
   Bird(
-    name: Label('Grey Wagtail', 'રાખોડી ખંજન'),
+    name: Label('Grey Wagtail', 'રાખોડી પીળકિયો'),
     scientific: 'Motacilla cinerea',
+    scientificGu: 'મોટાસિલા સિનેરિયા',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.monsoon],
@@ -2776,7 +3024,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Grey Wagtail is first seen at Nal Sarovar in September and is regular from September. It comes from Urals, Tien Shan and Himalaya. It is an uncommon winter visitor.',
-      'રાખોડી ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરલ, તિયેન શાન અને હિમાલય. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'રાખોડી પીળકિયો નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરલ, તિયેન શાન અને હિમાલય. તે ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('September', 'સપ્ટેમ્બર'),
     funFact: Label(
@@ -2810,11 +3058,16 @@ const birds = <Bird>[
       'Fast-running streams and rivers when breeding; lakes, coasts at other times',
       'પ્રજનન સમયે ઝડપથી વહેતાં ઝરણાં અને નદીઓ; બાકીના સમયે સરોવરો અને દરિયાકિનારા',
     ),
+    reason: Label(
+      'Wet edges provide insects along the shoreline.',
+      'ભીની ધાર કિનારે જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/50.webp',
   ),
   Bird(
-    name: Label('Citrine Wagtail', 'સિટ્રિન ખંજન'),
+    name: Label('Citrine Wagtail', 'પીળાશિર પીળકિયો'),
     scientific: 'Motacilla citreola',
+    scientificGu: 'મોટાસિલા સિટ્રિયોલા',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.postMonsoon],
@@ -2822,7 +3075,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Citrine Wagtail is first seen at Nal Sarovar in September and is regular from October. It comes from Central Palearctic. It is a common winter visitor.',
-      'સિટ્રિન ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પીળાશિર પીળકિયો નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય પેલેઆર્કટિક. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -2859,12 +3112,17 @@ const birds = <Bird>[
       'Wet meadows, bogs and tundra',
       'ભીનાં ઘાસનાં મેદાનો, કળણ અને ટુંડ્ર પ્રદેશ',
     ),
+    reason: Label(
+      'Marsh edges offer insects in wet vegetation.',
+      'કળણની ધાર ભીની વનસ્પતિમાં જંતુઓ આપે છે.',
+    ),
     photo: 'assets/birds/51.webp',
     audio: 'assets/audio/51.mp3',
   ),
   Bird(
-    name: Label('Western Yellow Wagtail', 'પશ્ચિમી પીળું ખંજન'),
+    name: Label('Western Yellow Wagtail', 'પીળકિયો'),
     scientific: 'Motacilla flava',
+    scientificGu: 'મોટાસિલા ફ્લેવા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -2872,7 +3130,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Western Yellow Wagtail is first seen at Nal Sarovar in September and is regular from September. It comes from Temperate Europe and Asia. It is a common winter visitor.',
-      'પશ્ચિમી પીળું ખંજન નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પીળકિયો નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: સમશીતોષ્ણ યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('September', 'સપ્ટેમ્બર'),
     funFact: Label(
@@ -2912,12 +3170,17 @@ const birds = <Bird>[
       'Meadows, wet grassland, marshes',
       'ઘાસનાં મેદાનો, ભીનાં ઘાસિયાં મેદાનો અને ભેજવાળી જમીનો',
     ),
+    reason: Label(
+      'Wet grassland and margins provide insects.',
+      'ભીનું ઘાસિયું મેદાન અને કિનારા જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/52.webp',
     audio: 'assets/audio/52.mp3',
   ),
   Bird(
-    name: Label('Western Marsh Harrier', 'પશ્ચિમી માર્શ હેરિયર'),
+    name: Label('Western Marsh Harrier', 'પાન પટાઈ'),
     scientific: 'Circus aeruginosus',
+    scientificGu: 'સિર્કસ એરુજિનોસસ',
     status: Status.migratory,
     origins: [Origin.centralAsia, Origin.europe],
     seasons: [Season.monsoon],
@@ -2925,7 +3188,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Western Marsh Harrier is first seen at Nal Sarovar in August and is regular from August. It comes from Europe to Central Asia. It is a common winter visitor.',
-      'પશ્ચિમી માર્શ હેરિયર નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપથી મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પાન પટાઈ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપથી મધ્ય એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -2965,12 +3228,17 @@ const birds = <Bird>[
       'Reed beds, marshes and wetlands; sometimes arable fields',
       'બરુના ઝુંડ, ભેજવાળી જમીનો અને જળપ્લાવિત પ્રદેશો; ક્યારેક ખેડાણનાં ખેતરો',
     ),
+    reason: Label(
+      'Reed beds and marshes offer shelter and hunting habitat.',
+      'બરુના ઝુંડ અને કળણ આશ્રય અને શિકાર માટેનું રહેઠાણ આપે છે.',
+    ),
     photo: 'assets/birds/53.webp',
     audio: 'assets/audio/53.mp3',
   ),
   Bird(
-    name: Label('Rosy Starling', 'ગુલાબી મેના'),
+    name: Label('Rosy Starling', 'વૈયું / ગુલાબી વૈયું'),
     scientific: 'Pastor roseus',
+    scientificGu: 'પાસ્ટર રોઝિયસ',
     status: Status.migratory,
     origins: [Origin.centralAsia, Origin.europe],
     seasons: [Season.monsoon],
@@ -2978,7 +3246,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Rosy Starling is first seen at Nal Sarovar in July and is regular from August. It comes from Steppes of Central Asia and South-east Europe. It is a very common winter visitor.',
-      'ગુલાબી મેના નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપના ઘાસના મેદાનો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
+      'વૈયું / ગુલાબી વૈયું નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા અને દક્ષિણ-પૂર્વ યુરોપના ઘાસના મેદાનો. તે ખૂબ સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -3015,12 +3283,17 @@ const birds = <Bird>[
       'Steppes, semi-deserts and deserts; farmland and orchards in winter',
       'ઘાસનાં વિશાળ મેદાનો, અર્ધ-રણ અને રણ પ્રદેશો; શિયાળામાં ખેતરો અને બગીચા',
     ),
+    reason: Label(
+      'Nearby open fields provide insects for seasonal feeding.',
+      'નજીકના ખુલ્લા ખેતરો ઋતુ પ્રમાણે ખોરાક માટે જંતુઓ પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/54.webp',
     audio: 'assets/audio/54.mp3',
   ),
   Bird(
-    name: Label('Whiskered Tern', 'મૂછાળી ટર્ન'),
+    name: Label('Whiskered Tern', 'કાશ્મીરી વાઘબગલી'),
     scientific: 'Chlidonias hybrida',
+    scientificGu: 'ક્લિડોનિયાસ હાઇબ્રિડા',
     status: Status.resident,
     origins: [Origin.europe],
     seasons: [Season.allYear],
@@ -3028,7 +3301,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Whiskered Tern is recorded at Nal Sarovar in all months. It comes from Europe and Asia. It is a common winter visitor.',
-      'મૂછાળી ટર્ન નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'કાશ્મીરી વાઘબગલી નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -3065,12 +3338,17 @@ const birds = <Bird>[
       'Inland marshes and shallow lakes',
       'અંદરના વિસ્તારોની ભેજવાળી જમીનો અને છીછરાં સરોવરો',
     ),
+    reason: Label(
+      'Marsh water provides insects and small fish.',
+      'કળણનું પાણી જંતુઓ અને નાની માછલીઓ પૂરી પાડે છે.',
+    ),
     photo: 'assets/birds/55.webp',
     audio: 'assets/audio/55.mp3',
   ),
   Bird(
-    name: Label('Barn Swallow', 'બાર્ન અબાબીલ'),
+    name: Label('Barn Swallow', 'શિયાળુ તટરીડું'),
     scientific: 'Hirundo rustica',
+    scientificGu: 'હિરુન્ડો રસ્ટિકા',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -3078,7 +3356,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Barn Swallow is first seen at Nal Sarovar in July and is regular from August. It comes from Europe and Asia. It is a common winter migrant.',
-      'બાર્ન અબાબીલ નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ સ્થળાંતરી છે.',
+      'શિયાળુ તટરીડું નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને ઑગસ્ટથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ સ્થળાંતરી છે.',
     ),
     arrives: Label('August', 'ઑગસ્ટ'),
     funFact: Label(
@@ -3118,12 +3396,17 @@ const birds = <Bird>[
       'Open country: farmland, villages, near water',
       'ખુલ્લા પ્રદેશો: ખેતરો, ગામડાં અને પાણીની નજીક',
     ),
+    reason: Label(
+      'Open wetland airspace offers flying insects.',
+      'ભીની જમીન ઉપરનું ખુલ્લું આકાશ ઊડતા જંતુઓ આપે છે.',
+    ),
     photo: 'assets/birds/56.webp',
     audio: 'assets/audio/56.mp3',
   ),
   Bird(
-    name: Label('Greater Spotted Eagle', 'મોટું ટપકાંવાળું ગરુડ'),
+    name: Label('Greater Spotted Eagle', 'મોટો ટપકાળો ગુમસ'),
     scientific: 'Clanga clanga',
+    scientificGu: 'ક્લેંગા ક્લેંગા',
     status: Status.migratory,
     origins: [Origin.siberia, Origin.centralAsia, Origin.europe],
     seasons: [Season.postMonsoon],
@@ -3131,7 +3414,7 @@ const birds = <Bird>[
     conservation: Conservation.vulnerable,
     about: Label(
       'Greater Spotted Eagle is first seen at Nal Sarovar in September and is regular from October. It comes from Eastern Europe, Russia and Central Asia. It is a common to uncommon winter visitor.',
-      'મોટું ટપકાંવાળું ગરુડ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપ, રશિયા અને મધ્ય એશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'મોટો ટપકાળો ગુમસ નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને ઑક્ટોબરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: પૂર્વ યુરોપ, રશિયા અને મધ્ય એશિયા. તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('October', 'ઑક્ટોબર'),
     funFact: Label(
@@ -3174,12 +3457,17 @@ const birds = <Bird>[
       'Wet woodland, floodplains, bogs, lakes surrounded by woodland',
       'ભેજવાળાં જંગલો, નદીના પૂરના મેદાનો, કળણ અને જંગલોથી ઘેરાયેલાં સરોવરો',
     ),
+    reason: Label(
+      'Wetland margins offer hunting habitat for small animals.',
+      'ભીની જમીનના કિનારા નાના પ્રાણીઓના શિકાર માટેનું રહેઠાણ આપે છે.',
+    ),
     photo: 'assets/birds/57.webp',
     audio: 'assets/audio/57.mp3',
   ),
   Bird(
-    name: Label('Green Sandpiper', 'લીલો સેન્ડપાઇપર'),
+    name: Label('Green Sandpiper', 'ઘેરપુંછ તુતવારી'),
     scientific: 'Tringa ochropus',
+    scientificGu: 'ટ્રિંગા ઓક્રોપસ',
     status: Status.migratory,
     origins: [Origin.europe],
     seasons: [Season.monsoon],
@@ -3187,7 +3475,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Green Sandpiper is first seen at Nal Sarovar in July and is regular from July. It comes from Subarctic Europe and Asia. It is a common winter visitor.',
-      'લીલો સેન્ડપાઇપર નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'ઘેરપુંછ તુતવારી નળ સરોવરમાં સૌપ્રથમ જુલાઈમાં જોવા મળે છે અને જુલાઈથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: ઉપ-આર્કટિક યુરોપ અને એશિયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('July', 'જુલાઈ'),
     funFact: Label(
@@ -3227,12 +3515,17 @@ const birds = <Bird>[
       'Forested swamps and wooded taiga bogs; fresh water margins in winter',
       'જંગલોના કળણ અને જંગલવાળા ટાઇગા પ્રદેશના દલદલ; શિયાળામાં મીઠા પાણીના કિનારા',
     ),
+    reason: Label(
+      'Shallow pools and muddy edges provide aquatic invertebrates.',
+      'છીછરા તળાવો અને કાદવવાળી ધાર જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
+    ),
     photo: 'assets/birds/58.webp',
     audio: 'assets/audio/58.mp3',
   ),
   Bird(
-    name: Label('Bar-headed Goose', 'પટ્ટીદાર હંસ'),
+    name: Label('Bar-headed Goose', 'રાજહંસ'),
     scientific: 'Anser indicus',
+    scientificGu: 'એન્સર ઇન્ડિકસ',
     status: Status.migratory,
     origins: [Origin.centralAsia],
     seasons: [Season.winter],
@@ -3240,7 +3533,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Bar-headed Goose is first seen at Nal Sarovar in November and is regular from November. It comes from Central Asia (high mountain lakes). It is a common to uncommon winter visitor.',
-      'પટ્ટીદાર હંસ નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા (ઊંચા પર્વતીય સરોવરો). તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
+      'રાજહંસ નળ સરોવરમાં સૌપ્રથમ નવેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: મધ્ય એશિયા (ઊંચા પર્વતીય સરોવરો). તે સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -3283,12 +3576,17 @@ const birds = <Bird>[
       'High-altitude lakes of Central Asia; winters in South Asian wetlands and crop fields',
       'મધ્ય એશિયાનાં ઊંચાઈ પરનાં સરોવરો; શિયાળામાં દક્ષિણ એશિયાની ભેજવાળી જમીનો અને ખેતરો',
     ),
+    reason: Label(
+      'Nearby grass and crops provide food beside open-water roosts.',
+      'ખુલ્લા પાણીની આરામની જગ્યા પાસે નજીકનું ઘાસ અને પાક ખોરાક આપે છે.',
+    ),
     photo: 'assets/birds/59.webp',
     audio: 'assets/audio/59.mp3',
   ),
   Bird(
-    name: Label('Montagu\'s Harrier', 'મોન્ટેગુનો હેરિયર'),
+    name: Label('Montagu\'s Harrier', 'પૂર્વી પટાઈ'),
     scientific: 'Circus pygargus',
+    scientificGu: 'સિર્કસ પાયગાર્ગસ',
     status: Status.migratory,
     origins: [Origin.northernEurasia],
     seasons: [Season.monsoon],
@@ -3296,7 +3594,7 @@ const birds = <Bird>[
     conservation: Conservation.leastConcern,
     about: Label(
       'Montagu\'s Harrier is first seen at Nal Sarovar in August and is regular from September. It comes from Eastern part of its Eurasian range. It is a common winter visitor.',
-      'મોન્ટેગુનો હેરિયર નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન વિસ્તારનો પૂર્વ ભાગ. તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'પૂર્વી પટાઈ નળ સરોવરમાં સૌપ્રથમ ઑગસ્ટમાં જોવા મળે છે અને સપ્ટેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તેના યુરેશિયન વિસ્તારનો પૂર્વ ભાગ. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('September', 'સપ્ટેમ્બર'),
     funFact: Label(
@@ -3341,6 +3639,10 @@ const birds = <Bird>[
     habitat: Label(
       'Open lowlands: river valleys, plains, wetlands, farmland',
       'ખુલ્લાં નીચાણવાળાં મેદાનો: નદીની ખીણો, સપાટ પ્રદેશો, ભેજવાળી જમીનો અને ખેતરો',
+    ),
+    reason: Label(
+      'Open grassland and wetland edges offer small prey for hunting.',
+      'ખુલ્લું ઘાસિયું મેદાન અને ભીની જમીનની ધાર શિકાર માટે નાનો શિકાર આપે છે.',
     ),
     photo: 'assets/birds/60.webp',
     audio: 'assets/audio/60.mp3',
