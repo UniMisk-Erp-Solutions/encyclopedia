@@ -45,5 +45,6 @@
 - [docs/plain-trend-wording.md](plain-trend-wording.md): Population trend and visitor wording no longer puts opposing words together.
 - [docs/flying-range.md](flying-range.md): An approximate flying speed range, with units, on each bird page.
 - [docs/details-card-alignment.md](details-card-alignment.md): Details cards size each row from the real text so nothing spills out.
+- [docs/vector-loading-picture.md](vector-loading-picture.md): The loading page is now a sharp still picture drawn from the SVG, replacing the animation.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

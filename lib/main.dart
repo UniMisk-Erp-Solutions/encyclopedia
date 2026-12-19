@@ -19,9 +19,6 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // The loading picture's first frame is read at the same time as the saved
-  // settings, so the moving picture starts as early as possible.
-  final warm = warmLoadingGif();
   // Open in the theme the app was closed in.
   Kiosk.light = await Prefs.loadLight();
   Kiosk.lite = await Prefs.isLowEnd();
@@ -35,7 +32,6 @@ Future<void> main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   // The loading picture is light in both themes, so the bars match it first.
   SystemChrome.setSystemUIOverlayStyle(_overlayStyle(true));
-  await warm;
   runApp(const KioskApp());
 }
 
@@ -112,8 +108,6 @@ class _KioskAppState extends State<KioskApp> {
   }
 
   void _loadingDone() {
-    // Free the animation's frames from memory.
-    loadingGif.evict();
     SystemChrome.setSystemUIOverlayStyle(_overlayStyle(_light));
     setState(() => _loading = false);
   }

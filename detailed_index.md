@@ -505,6 +505,13 @@
 - **Purpose:** aligned cards with no spilled text.
 - **Interacts with:** `lib/bird_widgets.dart`.
 
+## [docs/vector-loading-picture.md](docs/vector-loading-picture.md)
+
+- **Covers:** the still vector loading picture that replaced the animation.
+- **How it works:** `lib/loading_art.dart` draws the SVG path; `lib/loading_screen.dart` shows it for 2 seconds; the Android launch picture is a render of the same drawing.
+- **Purpose:** a sharp loading page.
+- **Interacts with:** `lib/loading_screen.dart`, `lib/main.dart`, `pubspec.yaml`; replaces the animation in `docs/animated-loading-screen.md`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.
