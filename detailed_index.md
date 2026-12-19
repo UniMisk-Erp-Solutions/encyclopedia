@@ -512,6 +512,20 @@
 - **Purpose:** a sharp loading page.
 - **Interacts with:** `lib/loading_screen.dart`, `lib/main.dart`, `pubspec.yaml`; replaces the animation in `docs/animated-loading-screen.md`.
 
+## [docs/comes-from-icon-and-flying-speed.md](docs/comes-from-icon-and-flying-speed.md)
+
+- **Covers:** showing the full Comes From text, the breeding season nest icon, the Black-tailed Godwit wording and renaming Flying range to Flying speed.
+- **How it works:** `_FactsRow` no longer limits lines; `_NestPainter` draws the icon; `tool/gen.py` drops the tagged-bird note for bird 40.
+- **Purpose:** complete, clear facts on the bird page.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/gen.py`, `tool/gujarati.py`; supersedes the heading in `docs/flying-range.md`. PDFs not regenerated.
+
+## [docs/help-card-blur.md](docs/help-card-blur.md)
+
+- **Covers:** the blurred background and solid card for Help: the guided tour card (`lib/guide.dart`) and the tips sheet.
+- **How it works:** `openHelpSheet` calls `showGlassSheet` with `focus: true`, which uses `_BlurredSheetRoute` and a 97% opaque card, also on low-end phones.
+- **Purpose:** keep attention on the help text.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/guide.dart` (opens Help after the tour).
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

@@ -1295,8 +1295,8 @@ const birds = <Bird>[
     diet: Diet.omnivore,
     conservation: Conservation.leastConcern,
     about: Label(
-      'Demoiselle Crane is first seen at Nal Sarovar in September and is regular from November. It comes from Kazakhstan (GPS-tagged birds flew to India). It is a common winter visitor.',
-      'કુંજડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'Demoiselle Crane is first seen at Nal Sarovar in September and is regular from November. It comes from Kazakhstan. It is a common winter visitor.',
+      'કુંજડી નળ સરોવરમાં સૌપ્રથમ સપ્ટેમ્બરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: કઝાખસ્તાન. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -1304,10 +1304,7 @@ const birds = <Bird>[
       'તે નળ સરોવર પહોંચવા 7,757 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑગસ્ટ.',
     ),
     startMonth: Label('August', 'ઑગસ્ટ'),
-    startLocation: Label(
-      'Kazakhstan (GPS-tagged birds flew to India)',
-      'કઝાખસ્તાન (GPS ટેગવાળાં પક્ષીઓ ભારત સુધી ઊડ્યાં)',
-    ),
+    startLocation: Label('Kazakhstan', 'કઝાખસ્તાન'),
     distance: Label('7,757 km (measured)', '7,757 કિમી (માપેલું)'),
     dietText: Label(
       'Omnivore – seeds, grain, shoots, insects, small reptiles and amphibians.',
@@ -2458,8 +2455,8 @@ const birds = <Bird>[
     diet: Diet.insectivore,
     conservation: Conservation.nearThreatened,
     about: Label(
-      'Black-tailed Godwit is recorded at Nal Sarovar in all months. It comes from South-western Siberia (one tagged bird). It is a common winter visitor.',
-      'કાળીપુંછ ગડેરો નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'Black-tailed Godwit is recorded at Nal Sarovar in all months. It comes from South-western Siberia. It is a common winter visitor.',
+      'કાળીપુંછ ગડેરો નળ સરોવરમાં બધા મહિનાઓમાં જોવા મળે છે. તે અહીં આવે છે: દક્ષિણ-પશ્ચિમ સાઇબિરીયા. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('Present all year', 'આખું વર્ષ હાજર'),
     funFact: Label(
@@ -2467,10 +2464,7 @@ const birds = <Bird>[
       'તે આખું વર્ષ નળ સરોવરમાં રહે છે.',
     ),
     startMonth: Label('July', 'જુલાઈ'),
-    startLocation: Label(
-      'South-western Siberia (one tagged bird)',
-      'દક્ષિણ-પશ્ચિમ સાઇબિરીયા (એક ટેગવાળું પક્ષી)',
-    ),
+    startLocation: Label('South-western Siberia', 'દક્ષિણ-પશ્ચિમ સાઇબિરીયા'),
     distance: Label('4,200 km (measured)', '4,200 કિમી (માપેલું)'),
     dietText: Label(
       'Insectivore/invertebrate feeder – insect larvae, worms, molluscs; seeds and rice grain in winter.',
@@ -2715,8 +2709,8 @@ const birds = <Bird>[
     diet: Diet.omnivore,
     conservation: Conservation.leastConcern,
     about: Label(
-      'Brown-headed Gull is first seen at Nal Sarovar in October and is regular from November. It comes from Tibetan Plateau (tagged birds). It is a common winter visitor.',
-      'લાલમાથો ઘોમડો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ). તે સામાન્ય શિયાળુ મહેમાન છે.',
+      'Brown-headed Gull is first seen at Nal Sarovar in October and is regular from November. It comes from Tibetan Plateau. It is a common winter visitor.',
+      'લાલમાથો ઘોમડો નળ સરોવરમાં સૌપ્રથમ ઑક્ટોબરમાં જોવા મળે છે અને નવેમ્બરથી નિયમિત જોવા મળે છે. તે અહીં આવે છે: તિબેટનો ઉચ્ચપ્રદેશ. તે સામાન્ય શિયાળુ મહેમાન છે.',
     ),
     arrives: Label('November', 'નવેમ્બર'),
     funFact: Label(
@@ -2724,10 +2718,7 @@ const birds = <Bird>[
       'તે નળ સરોવર પહોંચવા 3,000 કિમી અંતર કાપે છે. વતનથી નીકળવાનો સમય: ઑક્ટોબર.',
     ),
     startMonth: Label('October', 'ઑક્ટોબર'),
-    startLocation: Label(
-      'Tibetan Plateau (tagged birds)',
-      'તિબેટનો ઉચ્ચપ્રદેશ (ટેગવાળાં પક્ષીઓ)',
-    ),
+    startLocation: Label('Tibetan Plateau', 'તિબેટનો ઉચ્ચપ્રદેશ'),
     distance: Label('3,000 km (measured)', '3,000 કિમી (માપેલું)'),
     dietText: Label(
       'Omnivore – fish, insects, crustaceans, molluscs; scraps and carrion.',

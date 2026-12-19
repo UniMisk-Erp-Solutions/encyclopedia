@@ -4,6 +4,7 @@
 // real thing (open a bird, go back); the rest move on with Next.
 
 import 'dart:math';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
@@ -443,9 +444,11 @@ class _GuideLayerState extends State<GuideLayer>
             passThrough: step.passThrough,
             child: ClipPath(
               clipper: _HoleClipper(shape),
-              child: Frosted(
-                sigma: 14,
-                child: ColoredBox(color: Colors.black.withValues(alpha: 0.5)),
+              // A heavy blur, on low-end phones too: only the highlighted
+              // part and the card are meant to be read.
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                child: ColoredBox(color: Colors.black.withValues(alpha: 0.55)),
               ),
             ),
           ),
@@ -501,109 +504,116 @@ class _GuideLayerState extends State<GuideLayer>
     final n = _guide.index + 1;
     final total = _guide.total;
 
-    return Glass(
-      dark: true,
-      tint: 0.6,
-      radius: 56,
-      blur: 30,
-      padding: const EdgeInsets.fromLTRB(52, 36, 36, 44),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                c.t('Step $n of $total', 'પગલું $n / $total'),
-                style: Kiosk.sans(30, color: Kiosk.sage),
-              ),
-              const Spacer(),
-              if (!last)
-                TextButton(
-                  key: const Key('guide-skip'),
-                  onPressed: _guide.end,
-                  style: TextButton.styleFrom(
-                    foregroundColor: Kiosk.cream,
-                    minimumSize: const Size(0, 80),
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                  ),
-                  child: Text(
-                    c.t('Skip tour', 'માર્ગદર્શન છોડો'),
-                    style: Kiosk.sans(32, weight: FontWeight.w500),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            step.title.of(gu),
-            style: Kiosk.serif(62, weight: FontWeight.w500),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            step.text.of(gu),
-            style: Kiosk.sans(40, color: Kiosk.heroSubtitle, height: 1.4),
-          ),
-          if (waits) ...[
-            const SizedBox(height: 26),
+    // A solid card: nothing behind it shows through.
+    return Material(
+      color: Kiosk.background,
+      elevation: 16,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(56),
+        side: BorderSide(color: Kiosk.edge(0.2), width: 1.5),
+      ),
+      child: _cardBody(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Row(
               children: [
-                const Icon(Icons.touch_app, size: 44, color: _glow),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    step.action!.of(gu),
-                    style: Kiosk.sans(
-                      34,
-                      color: _glow,
-                      weight: FontWeight.w500,
-                    ),
-                  ),
+                Text(
+                  c.t('Step $n of $total', 'પગલું $n / $total'),
+                  style: Kiosk.sans(30, color: Kiosk.sage),
                 ),
-              ],
-            ),
-          ] else ...[
-            const SizedBox(height: 34),
-            Row(
-              children: [
-                if (last)
-                  GlassPill(
-                    key: const Key('guide-all-tips'),
-                    icon: Icons.menu_book_outlined,
-                    label: c.t('All tips', 'બધી ટિપ્સ'),
-                    height: 100,
-                    onTap: () {
-                      _guide.end();
-                      final nav = _guide.navigatorKey.currentContext;
-                      if (nav != null) openHelpSheet(nav, c);
-                    },
-                  ),
                 const Spacer(),
-                FilledButton(
-                  key: Key(last ? 'guide-done' : 'guide-next'),
-                  onPressed: () => _guide.next(found: found),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Kiosk.cream,
-                    foregroundColor: Kiosk.ink,
-                    minimumSize: const Size(240, 100),
-                    padding: const EdgeInsets.symmetric(horizontal: 48),
-                  ),
-                  child: Text(
-                    last ? c.t('Done', 'પૂર્ણ') : c.t('Next', 'આગળ'),
-                    style: Kiosk.sans(
-                      38,
-                      color: Kiosk.ink,
-                      weight: FontWeight.w600,
+                if (!last)
+                  TextButton(
+                    key: const Key('guide-skip'),
+                    onPressed: _guide.end,
+                    style: TextButton.styleFrom(
+                      foregroundColor: Kiosk.cream,
+                      minimumSize: const Size(0, 80),
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                    ),
+                    child: Text(
+                      c.t('Skip tour', 'માર્ગદર્શન છોડો'),
+                      style: Kiosk.sans(32, weight: FontWeight.w500),
                     ),
                   ),
-                ),
               ],
             ),
+            const SizedBox(height: 8),
+            Text(
+              step.title.of(gu),
+              style: Kiosk.serif(62, weight: FontWeight.w500),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              step.text.of(gu),
+              style: Kiosk.sans(40, color: Kiosk.heroSubtitle, height: 1.4),
+            ),
+            if (waits) ...[
+              const SizedBox(height: 26),
+              Row(
+                children: [
+                  const Icon(Icons.touch_app, size: 44, color: _glow),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      step.action!.of(gu),
+                      style: Kiosk.sans(
+                        34,
+                        color: _glow,
+                        weight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ] else ...[
+              const SizedBox(height: 34),
+              Row(
+                children: [
+                  if (last)
+                    GlassPill(
+                      key: const Key('guide-all-tips'),
+                      icon: Icons.menu_book_outlined,
+                      label: c.t('All tips', 'બધી ટિપ્સ'),
+                      height: 100,
+                      onTap: () {
+                        _guide.end();
+                        final nav = _guide.navigatorKey.currentContext;
+                        if (nav != null) openHelpSheet(nav, c);
+                      },
+                    ),
+                  const Spacer(),
+                  FilledButton(
+                    key: Key(last ? 'guide-done' : 'guide-next'),
+                    onPressed: () => _guide.next(found: found),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Kiosk.cream,
+                      foregroundColor: Kiosk.ink,
+                      minimumSize: const Size(240, 100),
+                      padding: const EdgeInsets.symmetric(horizontal: 48),
+                    ),
+                    child: Text(
+                      last ? c.t('Done', 'પૂર્ણ') : c.t('Next', 'આગળ'),
+                      style: Kiosk.sans(
+                        38,
+                        color: Kiosk.ink,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
+
+  Widget _cardBody(Widget child) =>
+      Padding(padding: const EdgeInsets.fromLTRB(52, 36, 36, 44), child: child);
 }
 
 /// A slow, even rise and fall (0 to 1) with no sudden changes.

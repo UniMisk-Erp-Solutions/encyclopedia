@@ -8,6 +8,12 @@ R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding=
 for _d in R:
     if int(_d[0]) in (5,6):
         for _k in (7,9): _d[_k]=_d[_k].replace('(Gujarat)','(Gujarat, India)')
+# Leave out the notes about tagged birds (Demoiselle Crane, Black-tailed
+# Godwit, Brown-headed Gull).
+TAG_NOTES={21:' (GPS-tagged birds flew to India)',40:' (one tagged bird)',44:' (tagged birds)'}
+for _d in R:
+    if int(_d[0]) in TAG_NOTES:
+        for _k in (7,9): _d[_k]=_d[_k].replace(TAG_NOTES[int(_d[0])],'')
 DET={d['sr']:d for d in json.load(open('C:/Users/Salomi/encyclopedia/tool/details.json',encoding='utf-8'))}
 EXTRA={int(k):v for k,v in json.load(open('C:/Users/Salomi/encyclopedia/tool/sheet_extra.json',encoding='utf-8')).items()}
 def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"

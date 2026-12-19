@@ -21,6 +21,82 @@ import 'theme.dart';
 /// that much room for it and draws it pinned on top.
 const controlsHeight = 92 + 32 + 92.0;
 
+/// A nest holding three eggs, for the breeding season card. A one-colour
+/// outline, so it matches the other card icons (white on the dark theme, dark
+/// on the light one). Drawn on a 24 x 24 grid with their 2 unit line.
+class _NestPainter extends CustomPainter {
+  const _NestPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24, size.height / 24);
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    Path egg(double x, double top, double bottom) {
+      final h = bottom - top;
+      return Path()
+        ..moveTo(x, top)
+        ..cubicTo(x + 2, top, x + 3.2, top + h * 0.34, x + 3.2, top + h * 0.6)
+        ..cubicTo(x + 3.2, top + h * 0.86, x + 1.8, bottom, x, bottom)
+        ..cubicTo(
+          x - 1.8,
+          bottom,
+          x - 3.2,
+          top + h * 0.86,
+          x - 3.2,
+          top + h * 0.6,
+        )
+        ..cubicTo(x - 3.2, top + h * 0.34, x - 2, top, x, top)
+        ..close();
+    }
+
+    // The eggs stop at the rim; the middle one also passes behind the others.
+    final left = egg(7.6, 6, 16);
+    final right = egg(16.4, 6, 16);
+    canvas.save();
+    canvas.clipRect(const Rect.fromLTRB(0, 0, 24, 13));
+    canvas.drawPath(left, line);
+    canvas.drawPath(right, line);
+    canvas.drawPath(
+      Path.combine(
+        PathOperation.difference,
+        egg(12, 3, 14),
+        Path.combine(PathOperation.union, left, right),
+      ),
+      line,
+    );
+    canvas.restore();
+
+    // The bowl of the nest, with woven twigs across it.
+    canvas.drawPath(
+      Path()
+        ..moveTo(2, 13)
+        ..lineTo(22, 13)
+        ..cubicTo(21, 18.5, 17.5, 21.5, 12, 21.5)
+        ..cubicTo(6.5, 21.5, 3, 18.5, 2, 13)
+        ..close(),
+      line,
+    );
+    final twig = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(4.5, 15.5), const Offset(15, 20), twig);
+    canvas.drawLine(const Offset(19.5, 15.5), const Offset(9, 20), twig);
+  }
+
+  @override
+  bool shouldRepaint(_NestPainter old) => old.color != color;
+}
+
 /// The Comes From text: the regions, and for India the place too, e.g.
 /// "Great Rann of Kutch, India; Central Asia".
 String _comesFrom(Bird bird, bool gu) {
@@ -751,39 +827,71 @@ Widget sheetHandle() => Container(
   ),
 );
 
-/// Opens a frosted-glass bottom sheet.
-Future<T?> showGlassSheet<T>(BuildContext context, WidgetBuilder builder) {
-  return showModalBottomSheet<T>(
-    context: context,
-    isScrollControlled: true,
-    constraints: const BoxConstraints(maxWidth: 1080),
-    backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withValues(alpha: 0.4),
-    builder: (context) {
-      final bottom = MediaQuery.paddingOf(context).bottom;
-      return ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(64)),
-        child: Frosted(
-          sigma: 36,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Kiosk.sheet.withValues(alpha: Kiosk.lite ? 0.94 : 0.72),
-              border: Border(top: BorderSide(color: Kiosk.edge(0.2))),
+/// Opens a frosted-glass bottom sheet. With [focus] the page behind is blurred
+/// heavily and the sheet is solid, so only the sheet is read (the Help card).
+Future<T?> showGlassSheet<T>(
+  BuildContext context,
+  WidgetBuilder builder, {
+  bool focus = false,
+}) {
+  const constraints = BoxConstraints(maxWidth: 1080);
+  Widget sheet(BuildContext context) {
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(64)),
+      child: Frosted(
+        sigma: 36,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Kiosk.sheet.withValues(
+              alpha: focus ? 1 : (Kiosk.lite ? 0.94 : 0.72),
             ),
-            child: Padding(
-              // Stay above the keyboard (staff password).
-              padding: EdgeInsets.fromLTRB(
-                60,
-                28,
-                60,
-                48 + bottom + MediaQuery.viewInsetsOf(context).bottom,
-              ),
-              child: SingleChildScrollView(child: builder(context)),
+            border: Border(top: BorderSide(color: Kiosk.edge(0.2))),
+          ),
+          child: Padding(
+            // Stay above the keyboard (staff password).
+            padding: EdgeInsets.fromLTRB(
+              60,
+              28,
+              60,
+              48 + bottom + MediaQuery.viewInsetsOf(context).bottom,
             ),
+            child: SingleChildScrollView(child: builder(context)),
           ),
         ),
-      );
-    },
+      ),
+    );
+  }
+
+  if (!focus) {
+    return showModalBottomSheet<T>(
+      context: context,
+      isScrollControlled: true,
+      constraints: constraints,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: 0.4),
+      builder: sheet,
+    );
+  }
+  final navigator = Navigator.of(context);
+  final localizations = MaterialLocalizations.of(context);
+  return navigator.push(
+    _BlurredSheetRoute<T>(
+      builder: sheet,
+      capturedThemes: InheritedTheme.capture(
+        from: context,
+        to: navigator.context,
+      ),
+      barrierLabel: localizations.scrimLabel,
+      barrierOnTapHint: localizations.scrimOnTapHint(
+        localizations.bottomSheetLabel,
+      ),
+      constraints: constraints,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      modalBarrierColor: Colors.black.withValues(alpha: 0.45),
+      blurOnLite: true,
+    ),
   );
 }
 
@@ -1008,6 +1116,7 @@ void openHelpSheet(BuildContext context, KioskController controller) {
 
   showGlassSheet<void>(
     context,
+    focus: true,
     (context) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1316,16 +1425,21 @@ class _BlurredSheetRoute<T> extends ModalBottomSheetRoute<T> {
     super.backgroundColor,
     super.elevation,
     super.modalBarrierColor,
+    this.blurOnLite = false,
   });
+
+  /// A heavy blur, on low-end phones too (the Help card).
+  final bool blurOnLite;
 
   @override
   Widget buildModalBarrier() {
     final barrier = super.buildModalBarrier();
-    if (Kiosk.lite) return barrier;
+    if (Kiosk.lite && !blurOnLite) return barrier;
+    final strength = blurOnLite ? 40.0 : 14.0;
     return AnimatedBuilder(
       animation: animation!,
       builder: (context, child) {
-        final sigma = 14 * Curves.easeOut.transform(animation!.value);
+        final sigma = strength * Curves.easeOut.transform(animation!.value);
         return BackdropFilter(
           filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
           child: child,
@@ -1731,6 +1845,7 @@ class _FactsRow extends StatelessWidget {
 
     Widget fact(IconData icon, String title, String value) => Expanded(
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, size: 52, color: Kiosk.cream),
           const SizedBox(width: 18),
@@ -1752,10 +1867,9 @@ class _FactsRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
+                // No line limit: a long country name must show in full.
                 Text(
                   value,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   style: Kiosk.sans(36, weight: FontWeight.w500, height: 1.2),
                 ),
               ],
@@ -1777,6 +1891,8 @@ class _FactsRow extends StatelessWidget {
       radius: 60,
       padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 34),
       child: Row(
+        // Headings line up even when one value runs to more lines.
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           fact(
             Icons.calendar_month_outlined,
@@ -1814,7 +1930,8 @@ class _DetailsCard extends StatelessWidget {
     final c = controller;
     final gu = c.gujarati;
 
-    Widget cell(IconData icon, String title, String value) => Container(
+    // A null icon is the breeding card's nest, which Material has no icon for.
+    Widget cell(IconData? icon, String title, String value) => Container(
       padding: const EdgeInsets.fromLTRB(22, 22, 20, 22),
       decoration: BoxDecoration(
         color: Kiosk.cream.withValues(alpha: 0.06),
@@ -1824,7 +1941,13 @@ class _DetailsCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 44, color: Kiosk.cream),
+          if (icon != null)
+            Icon(icon, size: 44, color: Kiosk.cream)
+          else
+            CustomPaint(
+              size: const Size.square(44),
+              painter: _NestPainter(Kiosk.cream),
+            ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -1851,7 +1974,7 @@ class _DetailsCard extends StatelessWidget {
       ),
     );
 
-    final items = <(IconData, String, String)>[
+    final items = <(IconData?, String, String)>[
       (
         Icons.flight_takeoff,
         c.t('Starts migrating', 'સ્થળાંતર શરૂ'),
@@ -1879,11 +2002,7 @@ class _DetailsCard extends StatelessWidget {
       ),
       (Icons.straighten, c.t('Size', 'કદ'), bird.size.of(gu)),
       (Icons.monitor_weight_outlined, c.t('Weight', 'વજન'), bird.weight.of(gu)),
-      (
-        Icons.egg_outlined,
-        c.t('Breeding season', 'પ્રજનન ઋતુ'),
-        bird.breeding.of(gu),
-      ),
+      (null, c.t('Breeding season', 'પ્રજનન ઋતુ'), bird.breeding.of(gu)),
       (
         Icons.favorite_border,
         c.t('Mating season', 'સમાગમ ઋતુ'),
@@ -1894,7 +2013,7 @@ class _DetailsCard extends StatelessWidget {
         c.t('Preferred habitat', 'પસંદગીનું રહેઠાણ'),
         bird.habitat.of(gu),
       ),
-      (Icons.air, c.t('Flying range', 'ઉડાન રેન્જ'), bird.flyingRange.of(gu)),
+      (Icons.air, c.t('Flying speed', 'ઉડવાની ઝડપ'), bird.flyingRange.of(gu)),
     ];
 
     return Glass(
