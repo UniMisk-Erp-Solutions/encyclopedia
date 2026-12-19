@@ -1,242 +1,302 @@
 {
  "1": {
   "name_gu": "મોટો ચોટેલી ભૂકી",
-  "reason": "Open water provides fish for diving and feeding."
+  "reason": "Open water provides fish for diving and feeding.",
+  "flying_range": "60–80"
  },
  "2": {
   "name_gu": "ગુલાબી પેણ",
-  "reason": "Shallow open water provides fish for winter feeding."
+  "reason": "Shallow open water provides fish for winter feeding.",
+  "flying_range": "45–65"
  },
  "3": {
   "name_gu": "રૂપેરી પેણ",
-  "reason": "Fish-rich water offers feeding and resting habitat."
+  "reason": "Fish-rich water offers feeding and resting habitat.",
+  "flying_range": "45–65"
  },
  "4": {
   "name_gu": "સફેદ ઠોક",
-  "reason": "Wet margins and fields provide insects and small vertebrates."
+  "reason": "Wet margins and fields provide insects and small vertebrates.",
+  "flying_range": "40–60"
  },
  "5": {
   "name_gu": "મોટો જંજ",
-  "reason": "Shallow water provides algae and small aquatic organisms."
+  "reason": "Shallow water provides algae and small aquatic organisms.",
+  "flying_range": "50–65"
  },
  "6": {
   "name_gu": "નાનો જંજ",
-  "reason": "Algae-rich shallows offer suitable filter-feeding habitat."
+  "reason": "Algae-rich shallows offer suitable filter-feeding habitat.",
+  "flying_range": "50–65"
  },
  "7": {
   "name_gu": "ગાજહંસ",
-  "reason": "Wetland vegetation and nearby fields provide grazing."
+  "reason": "Wetland vegetation and nearby fields provide grazing.",
+  "flying_range": "55–75"
  },
  "8": {
   "name_gu": "ભગવી સુરખાબ",
-  "reason": "Shallow water and nearby fields provide food and roosts."
+  "reason": "Shallow water and nearby fields provide food and roosts.",
+  "flying_range": "55–75"
  },
  "9": {
   "name_gu": "સિંગપર",
-  "reason": "Shallow winter pools provide seeds and aquatic invertebrates."
+  "reason": "Shallow winter pools provide seeds and aquatic invertebrates.",
+  "flying_range": "65–80"
  },
  "10": {
   "name_gu": "નાની મરઘાબી",
-  "reason": "Sheltered shallows offer seeds and small invertebrates."
+  "reason": "Sheltered shallows offer seeds and small invertebrates.",
+  "flying_range": "60–75"
  },
  "11": {
   "name_gu": "ગણગણો",
-  "reason": "Productive shallows provide plankton and small invertebrates."
+  "reason": "Productive shallows provide plankton and small invertebrates.",
+  "flying_range": "60–75"
  },
  "12": {
   "name_gu": "ચૈતવા",
-  "reason": "Shallow pools provide seeds and aquatic insects during migration."
+  "reason": "Shallow pools provide seeds and aquatic insects during migration.",
+  "flying_range": "60–75"
  },
  "13": {
   "name_gu": "પિયાસણ",
-  "reason": "Aquatic vegetation and nearby grass offer grazing."
+  "reason": "Aquatic vegetation and nearby grass offer grazing.",
+  "flying_range": "65–80"
  },
  "14": {
   "name_gu": "લુહાર",
-  "reason": "Vegetated shallows provide aquatic plants and seeds."
+  "reason": "Vegetated shallows provide aquatic plants and seeds.",
+  "flying_range": "60–75"
  },
  "15": {
   "name_gu": "શામોડી કારચિયા",
-  "reason": "Deeper pools provide submerged plants and invertebrates."
+  "reason": "Deeper pools provide submerged plants and invertebrates.",
+  "flying_range": "70–85"
  },
  "16": {
   "name_gu": "ચોટેલી કારચિયા",
-  "reason": "Open pools offer diving access to aquatic invertebrates."
+  "reason": "Open pools offer diving access to aquatic invertebrates.",
+  "flying_range": "65–80"
  },
  "17": {
   "name_gu": "ધોળીયામ કારચિયા",
-  "reason": "Vegetated wetland pools provide seeds and invertebrates."
+  "reason": "Vegetated wetland pools provide seeds and invertebrates.",
+  "flying_range": "60–80"
  },
  "18": {
   "name_gu": "લાલચાંચ કારચિયા",
-  "reason": "Submerged aquatic plants provide food in open pools."
+  "reason": "Submerged aquatic plants provide food in open pools.",
+  "flying_range": "65–80"
  },
  "19": {
   "name_gu": "નીલશિર",
-  "reason": "Shallow wetlands offer seeds, plants and invertebrates."
+  "reason": "Shallow wetlands offer seeds, plants and invertebrates.",
+  "flying_range": "60–75"
  },
  "20": {
   "name_gu": "કુંજ",
-  "reason": "Open roosts and nearby fields provide winter shelter and food."
+  "reason": "Open roosts and nearby fields provide winter shelter and food.",
+  "flying_range": "50–70"
  },
  "21": {
   "name_gu": "કુંજડી",
-  "reason": "Shallow roosting areas and nearby fields offer food and rest."
+  "reason": "Shallow roosting areas and nearby fields offer food and rest.",
+  "flying_range": "50–65"
  },
  "22": {
   "name_gu": "ભગતડું",
-  "reason": "Aquatic plants provide food in vegetated water."
+  "reason": "Aquatic plants provide food in vegetated water.",
+  "flying_range": "45–65"
  },
  "23": {
   "name_gu": "બેઇલોનની સાંતાકુકડી",
-  "reason": "Dense marsh vegetation offers cover and small invertebrates."
+  "reason": "Dense marsh vegetation offers cover and small invertebrates.",
+  "flying_range": "35–50"
  },
  "24": {
   "name_gu": "શ્વેતપુચ્છ ટિટોડી",
-  "reason": "Wet margins provide insects and exposed feeding ground."
+  "reason": "Wet margins provide insects and exposed feeding ground.",
+  "flying_range": "40–55"
  },
  "25": {
   "name_gu": "કાંકણવાળી શિંગણલી",
-  "reason": "Exposed shorelines provide small invertebrates during passage."
+  "reason": "Exposed shorelines provide small invertebrates during passage.",
+  "flying_range": "50–65"
  },
  "26": {
   "name_gu": "સોનેરી બાટણ",
-  "reason": "Open wet ground and nearby fields provide insects."
+  "reason": "Open wet ground and nearby fields provide insects.",
+  "flying_range": "55–70"
  },
  "27": {
   "name_gu": "ઉલટિયાંચ",
-  "reason": "Shallow mudflats provide small aquatic invertebrates."
+  "reason": "Shallow mudflats provide small aquatic invertebrates.",
+  "flying_range": "45–60"
  },
  "28": {
   "name_gu": "પંપાળું ગરપાડો / ગરપાડો",
-  "reason": "Soft wet mud provides worms and insect larvae."
+  "reason": "Soft wet mud provides worms and insect larvae.",
+  "flying_range": "55–65"
  },
  "29": {
   "name_gu": "તુતવારી",
-  "reason": "Shoreline edges provide insects and small aquatic prey."
+  "reason": "Shoreline edges provide insects and small aquatic prey.",
+  "flying_range": "40–55"
  },
  "30": {
   "name_gu": "શેપટી કીચડિયો",
-  "reason": "Exposed mud provides invertebrates during seasonal movements."
+  "reason": "Exposed mud provides invertebrates during seasonal movements.",
+  "flying_range": "50–65"
  },
  "31": {
   "name_gu": "ચકલીયો તુતવારી",
-  "reason": "Shallow pools and mud provide insects during migration."
+  "reason": "Shallow pools and mud provide insects during migration.",
+  "flying_range": "40–55"
  },
  "32": {
   "name_gu": "નાનો તિલવણ",
-  "reason": "Shallow flooded margins offer small aquatic invertebrates."
+  "reason": "Shallow flooded margins offer small aquatic invertebrates.",
+  "flying_range": "40–55"
  },
  "33": {
   "name_gu": "કાળાપગ કીચડિયો",
-  "reason": "Fine mudflats provide tiny aquatic invertebrates."
+  "reason": "Fine mudflats provide tiny aquatic invertebrates.",
+  "flying_range": "45–60"
  },
  "34": {
   "name_gu": "ઉજળાપગ કીચડિયો",
-  "reason": "Wet muddy edges provide small insects and larvae."
+  "reason": "Wet muddy edges provide small insects and larvae.",
+  "flying_range": "40–55"
  },
  "35": {
   "name_gu": "કાળાપગે કીચડિયો",
-  "reason": "Exposed mud offers worms and other invertebrates."
+  "reason": "Exposed mud offers worms and other invertebrates.",
+  "flying_range": "50–65"
  },
  "36": {
   "name_gu": "ટીલિયો",
-  "reason": "Wet marsh edges provide insects and invertebrates."
+  "reason": "Wet marsh edges provide insects and invertebrates.",
+  "flying_range": "50–65"
  },
  "37": {
   "name_gu": "ચકલીયો રાતાપગ",
-  "reason": "Shallow water offers aquatic insects and small prey."
+  "reason": "Shallow water offers aquatic insects and small prey.",
+  "flying_range": "45–60"
  },
  "38": {
   "name_gu": "મોટો તિલવણ",
-  "reason": "Shallow pools provide small fish and invertebrates."
+  "reason": "Shallow pools provide small fish and invertebrates.",
+  "flying_range": "45–60"
  },
  "39": {
   "name_gu": "રાતાપગ",
-  "reason": "Wet mud and shallow edges provide invertebrates."
+  "reason": "Wet mud and shallow edges provide invertebrates.",
+  "flying_range": "45–60"
  },
  "40": {
   "name_gu": "કાળીપુંછ ગડેરો",
-  "reason": "Soft mud provides worms and other invertebrates."
+  "reason": "Soft mud provides worms and other invertebrates.",
+  "flying_range": "55–70"
  },
  "41": {
   "name_gu": "મોટી પલળી",
-  "reason": "Exposed wet ground provides worms and invertebrates."
+  "reason": "Exposed wet ground provides worms and invertebrates.",
+  "flying_range": "50–65"
  },
  "42": {
   "name_gu": "કાંબણેશી",
-  "reason": "Shoreline debris can shelter small invertebrates during passage."
+  "reason": "Shoreline debris can shelter small invertebrates during passage.",
+  "flying_range": "50–65"
  },
  "43": {
   "name_gu": "શ્યામશિર ઘોમડો",
-  "reason": "Open water and shores provide fish and invertebrates."
+  "reason": "Open water and shores provide fish and invertebrates.",
+  "flying_range": "35–50"
  },
  "44": {
   "name_gu": "લાલમાથો ઘોમડો",
-  "reason": "Open water offers fish and other winter food."
+  "reason": "Open water offers fish and other winter food.",
+  "flying_range": "35–50"
  },
  "45": {
   "name_gu": "કાળીપીઠ ઘોમડો",
-  "reason": "Open water and shores offer fish and other food."
+  "reason": "Open water and shores offer fish and other food.",
+  "flying_range": "40–55"
  },
  "46": {
   "name_gu": "શ્વેતપંખ વાઘબગલી",
-  "reason": "Wetland surfaces provide flying insects and small prey."
+  "reason": "Wetland surfaces provide flying insects and small prey.",
+  "flying_range": "30–45"
  },
  "47": {
   "name_gu": "ઘેલી વાઘબગલી",
-  "reason": "Open wetland margins offer insects and small prey."
+  "reason": "Open wetland margins offer insects and small prey.",
+  "flying_range": "35–45"
  },
  "48": {
   "name_gu": "મોટિયા વાઘબગલી",
-  "reason": "Open water provides fish for plunge diving."
+  "reason": "Open water provides fish for plunge diving.",
+  "flying_range": "40–50"
  },
  "49": {
   "name_gu": "ધોળિયો પીળકિયો",
-  "reason": "Open shorelines provide small insects."
+  "reason": "Open shorelines provide small insects.",
+  "flying_range": "40–50"
  },
  "50": {
   "name_gu": "રાખોડી પીળકિયો",
-  "reason": "Wet edges provide insects along the shoreline."
+  "reason": "Wet edges provide insects along the shoreline.",
+  "flying_range": "35–50"
  },
  "51": {
   "name_gu": "પીળાશિર પીળકિયો",
-  "reason": "Marsh edges offer insects in wet vegetation."
+  "reason": "Marsh edges offer insects in wet vegetation.",
+  "flying_range": "35–50"
  },
  "52": {
   "name_gu": "પીળકિયો",
-  "reason": "Wet grassland and margins provide insects."
+  "reason": "Wet grassland and margins provide insects.",
+  "flying_range": "35–50"
  },
  "53": {
   "name_gu": "પાન પટાઈ",
-  "reason": "Reed beds and marshes offer shelter and hunting habitat."
+  "reason": "Reed beds and marshes offer shelter and hunting habitat.",
+  "flying_range": "35–50"
  },
  "54": {
   "name_gu": "વૈયું / ગુલાબી વૈયું",
-  "reason": "Nearby open fields provide insects for seasonal feeding."
+  "reason": "Nearby open fields provide insects for seasonal feeding.",
+  "flying_range": "55–70"
  },
  "55": {
   "name_gu": "કાશ્મીરી વાઘબગલી",
-  "reason": "Marsh water provides insects and small fish."
+  "reason": "Marsh water provides insects and small fish.",
+  "flying_range": "30–45"
  },
  "56": {
   "name_gu": "શિયાળુ તટરીડું",
-  "reason": "Open wetland airspace offers flying insects."
+  "reason": "Open wetland airspace offers flying insects.",
+  "flying_range": "30–45"
  },
  "57": {
   "name_gu": "મોટો ટપકાળો ગુમસ",
-  "reason": "Wetland margins offer hunting habitat for small animals."
+  "reason": "Wetland margins offer hunting habitat for small animals.",
+  "flying_range": "40–50"
  },
  "58": {
   "name_gu": "ઘેરપુંછ તુતવારી",
-  "reason": "Shallow pools and muddy edges provide aquatic invertebrates."
+  "reason": "Shallow pools and muddy edges provide aquatic invertebrates.",
+  "flying_range": "40–55"
  },
  "59": {
   "name_gu": "રાજહંસ",
-  "reason": "Nearby grass and crops provide food beside open-water roosts."
+  "reason": "Nearby grass and crops provide food beside open-water roosts.",
+  "flying_range": "55–75"
  },
  "60": {
   "name_gu": "પૂર્વી પટાઈ",
-  "reason": "Open grassland and wetland edges offer small prey for hunting."
+  "reason": "Open grassland and wetland edges offer small prey for hunting.",
+  "flying_range": "30–45"
  }
 }

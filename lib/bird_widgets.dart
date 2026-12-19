@@ -791,11 +791,11 @@ Future<void> openFilterSheet(
   BuildContext context,
   KioskController controller,
 ) async {
-  final result = await showGlassSheet<BirdFilter>(
+  // Each tap in the sheet applies at once, so closing it needs no result.
+  await showGlassSheet<void>(
     context,
     (_) => FilterSheet(controller: controller),
   );
-  if (result != null) controller.setFilter(result);
 }
 
 class FilterSheet extends StatefulWidget {
@@ -811,6 +811,12 @@ class _FilterSheetState extends State<FilterSheet> {
   late BirdFilter _draft = widget.controller.filter;
 
   String _t(String en, String gu) => widget.controller.t(en, gu);
+
+  /// Shows the choice in the sheet and applies it to the birds straight away.
+  void _apply(BirdFilter value) {
+    setState(() => _draft = value);
+    widget.controller.setFilter(value);
+  }
 
   Set<T> _toggle<T>(Set<T> set, T value) =>
       set.contains(value) ? ({...set}..remove(value)) : {...set, value};
@@ -842,9 +848,7 @@ class _FilterSheetState extends State<FilterSheet> {
                   _Choice(
                     label: label(value).of(gu),
                     selected: selected.contains(value),
-                    onTap: () => setState(
-                      () => _draft = update(_toggle(selected, value)),
-                    ),
+                    onTap: () => _apply(update(_toggle(selected, value))),
                   ),
               ],
             ),
@@ -901,7 +905,7 @@ class _FilterSheetState extends State<FilterSheet> {
             TextButton(
               onPressed: _draft.count == 0
                   ? null
-                  : () => setState(() => _draft = const BirdFilter()),
+                  : () => _apply(const BirdFilter()),
               style: TextButton.styleFrom(
                 foregroundColor: Kiosk.cream,
                 textStyle: Kiosk.sans(36, weight: FontWeight.w500),
@@ -914,7 +918,7 @@ class _FilterSheetState extends State<FilterSheet> {
             Expanded(
               child: FilledButton(
                 key: const Key('apply-filter'),
-                onPressed: () => Navigator.of(context).pop(_draft),
+                onPressed: () => Navigator.of(context).pop(),
                 style: FilledButton.styleFrom(
                   backgroundColor: Kiosk.cream,
                   foregroundColor: Kiosk.ink,
@@ -1890,6 +1894,7 @@ class _DetailsCard extends StatelessWidget {
         c.t('Preferred habitat', 'પસંદગીનું રહેઠાણ'),
         bird.habitat.of(gu),
       ),
+      (Icons.air, c.t('Flying range', 'ઉડાન રેન્જ'), bird.flyingRange.of(gu)),
     ];
 
     return Glass(
@@ -1908,24 +1913,28 @@ class _DetailsCard extends StatelessWidget {
             bird.reason.of(gu),
           ),
           const SizedBox(height: 20),
+          // Two cards to a row; a last card on its own takes the full width.
+          // A Table sizes each row from the cards' real layout, so the taller
+          // card sets the height and no text can spill out of either one.
           for (var i = 0; i < items.length; i += 2) ...[
             if (i > 0) const SizedBox(height: 20),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            if (i + 1 < items.length)
+              Table(
+                columnWidths: const {1: FixedColumnWidth(20)},
+                defaultVerticalAlignment:
+                    TableCellVerticalAlignment.intrinsicHeight,
                 children: [
-                  Expanded(child: cell(items[i].$1, items[i].$2, items[i].$3)),
-                  const SizedBox(width: 20),
-                  Expanded(
-                    child: cell(
-                      items[i + 1].$1,
-                      items[i + 1].$2,
-                      items[i + 1].$3,
-                    ),
+                  TableRow(
+                    children: [
+                      cell(items[i].$1, items[i].$2, items[i].$3),
+                      const SizedBox.shrink(),
+                      cell(items[i + 1].$1, items[i + 1].$2, items[i + 1].$3),
+                    ],
                   ),
                 ],
-              ),
-            ),
+              )
+            else
+              cell(items[i].$1, items[i].$2, items[i].$3),
           ],
         ],
       ),

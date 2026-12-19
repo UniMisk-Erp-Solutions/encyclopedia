@@ -100,6 +100,7 @@ class Bird {
     required this.mating,
     required this.habitat,
     required this.reason,
+    required this.flyingRange,
     required this.photo,
     this.audio,
     this.indiaPlace,
@@ -143,6 +144,9 @@ class Bird {
 
   /// Likely reason the bird uses Nal Sarovar (shown as "coming to").
   final Label reason;
+
+  /// Approximate flying speed range, e.g. "approx. 60–80 km/h".
+  final Label flyingRange;
 
   /// The scientific name in the language being read.
   String scientificOf(bool gujarati) => gujarati ? scientificGu : scientific;

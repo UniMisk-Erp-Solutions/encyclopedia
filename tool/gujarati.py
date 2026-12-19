@@ -91,13 +91,13 @@ ARRIVES['No clear winter arrival'] = 'શિયાળામાં આગમન �
 
 STATUS = {
     'Common resident': 'સામાન્ય સ્થાનિક પક્ષી',
-    'Common to uncommon winter visitor': 'સામાન્યથી ઓછું જોવા મળતું શિયાળુ મહેમાન',
+    'Common to uncommon winter visitor': 'શિયાળુ મહેમાન',
     'Common winter migrant': 'સામાન્ય શિયાળુ સ્થળાંતરી',
     'Common winter visitor': 'સામાન્ય શિયાળુ મહેમાન',
     'Rare to uncommon winter visitor': 'દુર્લભથી ઓછું જોવા મળતું શિયાળુ મહેમાન',
     'Uncommon / rare winter visitor': 'ઓછું જોવા મળતું / દુર્લભ શિયાળુ મહેમાન',
     'Uncommon passage migrant / winter visitor': 'ઓછું જોવા મળતું માર્ગી સ્થળાંતરી / શિયાળુ મહેમાન',
-    'Uncommon to common resident and local migrant': 'ઓછાથી સામાન્ય સ્થાનિક પક્ષી અને સ્થાનિક સ્થળાંતરી',
+    'Uncommon to common resident and local migrant': 'સ્થાનિક પક્ષી, જે આસપાસ પણ ફરે',
     'Uncommon to rare winter visitor': 'ઓછું જોવા મળતું થી દુર્લભ શિયાળુ મહેમાન',
     'Uncommon winter visitor': 'ઓછું જોવા મળતું શિયાળુ મહેમાન',
     'Very common winter visitor': 'ખૂબ સામાન્ય શિયાળુ મહેમાન',
@@ -214,14 +214,21 @@ CONSERVATION = {
     'Vulnerable (VU) – high risk of extinction in the wild': 'સંવેદનશીલ (VU) – જંગલમાં લુપ્ત થવાનું ઊંચું જોખમ',
 }
 
+# Trends as shown in English, where the sheet puts two opposing words together.
+TREND_EN = {
+    'Stable (declining in Europe)': 'Stable worldwide',
+    'Stable to increasing': 'Stable',
+    'Stable (uncertain)': 'Uncertain',
+}
+
 TREND = {
     'Stable': 'સ્થિર',
     'Increasing': 'વધતી',
     'Decreasing': 'ઘટતી',
-    'Stable (declining in Europe)': 'સ્થિર (યુરોપમાં ઘટતી)',
-    'Stable to increasing': 'સ્થિરથી વધતી',
+    'Stable (declining in Europe)': 'વિશ્વભરમાં સ્થિર',
+    'Stable to increasing': 'સ્થિર',
     'Decreasing (slowly)': 'ઘટતી (ધીમે ધીમે)',
-    'Stable (uncertain)': 'સ્થિર (અનિશ્ચિત)',
+    'Stable (uncertain)': 'અનિશ્ચિત',
     'Decreasing (30–49% in 15 years)': 'ઘટતી (15 વર્ષમાં 30–49%)',
     'Decreasing (~25% in 3 generations)': 'ઘટતી (3 પેઢીમાં ~25%)',
     'Decreasing (rapid)': 'ઘટતી (ઝડપથી)',
@@ -399,6 +406,10 @@ def clean_about(en):
         st = m.group(1)
         art = 'an' if st[0].upper() in 'AEIOU' else 'a'
         s = s[:m.start()] + f'It is {art} {st[0].lower() + st[1:]}.'
+    # No opposing words side by side ("common to uncommon").
+    s = s.replace('It is a common to uncommon winter visitor.', 'It is a winter visitor.')
+    s = s.replace('It is an uncommon to common resident and local migrant.',
+                  'It is a resident that also moves around nearby areas.')
     return s.strip()
 
 

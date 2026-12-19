@@ -41,5 +41,9 @@
 - [docs/details-card-blur-and-sort-icon.md](details-card-blur-and-sort-icon.md): Lighter text and bigger headings in the details card, a blurred background behind the bird sheet, and a round A-Z / Z-A sort button.
 - [docs/india-in-start-location.md](india-in-start-location.md): Start locations in India (the two flamingos) now say "India", matching "Comes From".
 - [docs/reasons-and-gujarati-names.md](reasons-and-gujarati-names.md): New sheet data: the reason each bird comes to Nal Sarovar, updated Gujarati names, and scientific names in Gujarati letters.
+- [docs/instant-filters.md](instant-filters.md): Filter choices and Clear all apply as soon as they are tapped; the buttons stay.
+- [docs/plain-trend-wording.md](plain-trend-wording.md): Population trend and visitor wording no longer puts opposing words together.
+- [docs/flying-range.md](flying-range.md): An approximate flying speed range, with units, on each bird page.
+- [docs/details-card-alignment.md](details-card-alignment.md): Details cards size each row from the real text so nothing spills out.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

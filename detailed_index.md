@@ -477,6 +477,34 @@
 - **Purpose:** tell visitors why each bird uses the wetland, and read fully in Gujarati.
 - **Interacts with:** `lib/birds.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/gen.py`; the PDFs and old Excel are not regenerated.
 
+## [docs/instant-filters.md](docs/instant-filters.md)
+
+- **Covers:** filters applying without pressing the Show button.
+- **How it works:** `_FilterSheetState._apply` in `lib/bird_widgets.dart` calls `KioskController.setFilter` on every choice and on Clear all; Show only closes the sheet.
+- **Purpose:** the list matches the ticked filters however the sheet is closed.
+- **Interacts with:** `lib/bird_widgets.dart`, `lib/kiosk_controller.dart`.
+
+## [docs/plain-trend-wording.md](docs/plain-trend-wording.md)
+
+- **Covers:** replacing contradictory wording such as "Stable (uncertain)" and "common to uncommon".
+- **How it works:** `tool/gujarati.py` (`TREND_EN`, `TREND`, `STATUS`, `clean_about`) and `tool/gen.py` produce the new text in `lib/birds_data.dart`.
+- **Purpose:** facts that visitors can read without confusion.
+- **Interacts with:** `tool/gen.py`, `tool/gujarati.py`, `tool/pdf_data.json`; the PDFs and Excel are not regenerated.
+
+## [docs/flying-range.md](docs/flying-range.md)
+
+- **Covers:** the "Flying range" card on each bird page and the final Excel.
+- **How it works:** `tool/gen.py` reads `flying_range` from `tool/sheet_extra.json` into `Bird.flyingRange`; `_DetailsCard` shows it as a full-width last card. All values are marked approximate.
+- **Purpose:** tell visitors how fast each bird flies.
+- **Interacts with:** `lib/birds.dart`, `lib/bird_widgets.dart`, `lib/birds_data.dart`, `tool/gen.py`; the PDFs are not regenerated.
+
+## [docs/details-card-alignment.md](docs/details-card-alignment.md)
+
+- **Covers:** keeping text inside the details cards on the bird page.
+- **How it works:** each pair of cards in `_DetailsCard` is a one-row `Table` sized from real layout.
+- **Purpose:** aligned cards with no spilled text.
+- **Interacts with:** `lib/bird_widgets.dart`.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

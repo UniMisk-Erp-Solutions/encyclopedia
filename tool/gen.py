@@ -69,7 +69,7 @@ for d in R:
     out.append(f"    distance: {lab2(clean(d.get(8,'')),dist_gu)},")
     out.append(f"    dietText: {lab2(dt,G.DIET[n])},")
     out.append(f"    conservationText: {lab2(ct,G.CONSERVATION[ct])},")
-    out.append(f"    trend: {lab2(trend,G.TREND[trend])},")
+    out.append(f"    trend: {lab2(G.TREND_EN.get(trend,trend),G.TREND[trend])},")
     out.append(f"    population: {lab2(G.pop_en(pop),G.pop_gu(pop))},")
     x=DET[n]
     ST={'resident':('Resident','સ્થાનિક'),'migratory':('Migratory','સ્થળાંતરી')}[status]
@@ -77,7 +77,7 @@ for d in R:
       'name':(d[1].strip(),name_gu),'status':ST,'arrives':(arr.strip(),G.ARRIVES[arr.strip()]),
       'about':(G.clean_about(d[9].strip()),G.about(d[9].strip(),name_gu,loc_gu)),
       'fun':(fun,fun_gu),'start':(f"{sm} · {loc}",f"{sm_gu} · {loc_gu}"),'distance':(clean(d.get(8,'')),dist_gu),
-      'diet':(dt,G.DIET[n]),'conservation':(ct,G.CONSERVATION[ct]),'trend':(trend,G.TREND[trend]),
+      'diet':(dt,G.DIET[n]),'conservation':(ct,G.CONSERVATION[ct]),'trend':(G.TREND_EN.get(trend,trend),G.TREND[trend]),
       'population':(G.pop_en(pop),G.pop_gu(pop)),'size':(x['height_en'],x['height_gu']),'weight':(x['weight_en'],x['weight_gu']),
       'breeding':(x['breeding_en'],x['breeding_gu']),'mating':(x['mating_en'],x['mating_gu']),'habitat':(x['habitat_en'],x['habitat_gu'])}})
     out.append(f"    size: {lab2(x['height_en'],x['height_gu'])},")
@@ -86,6 +86,8 @@ for d in R:
     out.append(f"    mating: {lab2(x['mating_en'],x['mating_gu'])},")
     out.append(f"    habitat: {lab2(x['habitat_en'],x['habitat_gu'])},")
     out.append(f"    reason: {lab2(EXTRA[n]['reason'],RG.REASON_GU[n])},")
+    fr=EXTRA[n]['flying_range']
+    out.append(f"    flyingRange: {lab2(f'approx. {fr} km/h',f'આશરે {fr} કિમી/કલાક')},")
     out.append(f"    photo: {q(pic)},")
     if aud: out.append(f"    audio: {q(aud)},")
     if n in INDIA_PLACE: out.append(f"    indiaPlace: {lab2(*INDIA_PLACE[n])},")
