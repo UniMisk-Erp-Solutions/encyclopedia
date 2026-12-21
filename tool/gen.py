@@ -2,6 +2,7 @@ import json,re,sys,os
 sys.path.insert(0,'C:/Users/Salomi/encyclopedia/tool')
 import gujarati as G
 import reasons_gu as RG
+import behaviour as BH
 sys.stdout.reconfigure(encoding='utf-8')
 R=[{int(k):v for k,v in d.items()} for d in json.load(open('rows.json',encoding='utf-8'))]
 # The sheet rows say "(Gujarat)"; birds 5 and 6 are shown as "(Gujarat, India)".
@@ -17,6 +18,7 @@ for _d in R:
 DET={d['sr']:d for d in json.load(open('C:/Users/Salomi/encyclopedia/tool/details.json',encoding='utf-8'))}
 EXTRA={int(k):v for k,v in json.load(open('C:/Users/Salomi/encyclopedia/tool/sheet_extra.json',encoding='utf-8')).items()}
 def q(s): return "'"+s.replace('\\','\\\\').replace("'","\\'").replace('$','\\$').replace('\n',' ')+"'"
+def _q2(s): return q(s.replace('\n','\x00')).replace('\x00','\\n')
 def lab(s): return f"Label.same({q(s)})"
 def lab2(en,gu): return f"Label({q(en)}, {q(gu)})"
 # Where in India a bird comes from, shown in Comes From as "<place>, India".
@@ -94,6 +96,10 @@ for d in R:
     out.append(f"    reason: {lab2(EXTRA[n]['reason'],RG.REASON_GU[n])},")
     fr=EXTRA[n]['flying_range']
     out.append(f"    flyingRange: {lab2(f'approx. {fr} km/h',f'આશરે {fr} કિમી/કલાક')},")
+    for _f,_k in (('activity','activity'),('foraging','foraging'),('social','social'),('nest','nest'),('role','role'),('bestTime','best')):
+        _en,_gu=BH.get(n)[_k]
+        # Behaviour text may have line breaks (the Ecological role lines).
+        out.append(f"    {_f}: Label({_q2(_en)}, {_q2(_gu)}),")
     out.append(f"    photo: {q(pic)},")
     if aud: out.append(f"    audio: {q(aud)},")
     if n in INDIA_PLACE: out.append(f"    indiaPlace: {lab2(*INDIA_PLACE[n])},")

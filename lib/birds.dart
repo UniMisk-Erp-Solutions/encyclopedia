@@ -101,6 +101,12 @@ class Bird {
     required this.habitat,
     required this.reason,
     required this.flyingRange,
+    required this.activity,
+    required this.foraging,
+    required this.social,
+    required this.nest,
+    required this.role,
+    required this.bestTime,
     required this.photo,
     this.audio,
     this.indiaPlace,
@@ -147,6 +153,15 @@ class Bird {
 
   /// Approximate flying speed range, e.g. "approx. 60–80 km/h".
   final Label flyingRange;
+
+  /// Behaviour: when it is active, how it feeds, how it lives with others, its
+  /// nest and eggs, its role in the wetland and the best time to see it.
+  final Label activity;
+  final Label foraging;
+  final Label social;
+  final Label nest;
+  final Label role;
+  final Label bestTime;
 
   /// The scientific name in the language being read.
   String scientificOf(bool gujarati) => gujarati ? scientificGu : scientific;

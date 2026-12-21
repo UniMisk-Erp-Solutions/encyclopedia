@@ -2014,6 +2014,36 @@ class _DetailsCard extends StatelessWidget {
         bird.habitat.of(gu),
       ),
       (Icons.air, c.t('Flying speed', 'ઉડવાની ઝડપ'), bird.flyingRange.of(gu)),
+      (
+        Icons.wb_twilight,
+        c.t('Activity pattern', 'સક્રિય સમય'),
+        bird.activity.of(gu),
+      ),
+      (
+        Icons.set_meal_outlined,
+        c.t('Hunting method', 'શિકારની રીત'),
+        bird.foraging.of(gu),
+      ),
+      (
+        Icons.groups_outlined,
+        c.t('Social behavior', 'સામાજિક વર્તન'),
+        bird.social.of(gu),
+      ),
+      (
+        Icons.home_outlined,
+        c.t('Nest and eggs', 'માળો અને ઈંડાં'),
+        bird.nest.of(gu),
+      ),
+      (
+        Icons.eco_outlined,
+        c.t('Ecological role', 'પર્યાવરણીય ભૂમિકા'),
+        bird.role.of(gu),
+      ),
+      (
+        Icons.schedule,
+        c.t('Best time to spot', 'જોવાનો શ્રેષ્ઠ સમય'),
+        bird.bestTime.of(gu),
+      ),
     ];
 
     return Glass(

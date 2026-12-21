@@ -66,6 +66,30 @@ const birds = <Bird>[
       'ખુલ્લું પાણી ડૂબકી મારીને માછલી પકડવા અને ખોરાક મેળવવા માટે માછલીઓ આપે છે.',
     ),
     flyingRange: Label('approx. 60–80 km/h', 'આશરે 60–80 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; spends most of the day on open water, diving for fish and resting on the surface',
+      'દિવસે સક્રિય; મોટા ભાગનો દિવસ ખુલ્લા પાણી પર વિતાવે છે, માછલી માટે ડૂબકી મારે છે અને સપાટી પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Dives and chases fish and insects underwater',
+      'પાણીમાં ડૂબકી મારીને માછલી અને જીવજંતુનો પીછો કરે છે',
+    ),
+    social: Label(
+      'Pairs or small groups; larger groups in winter',
+      'જોડીમાં અથવા નાના જૂથમાં; શિયાળામાં મોટાં જૂથ',
+    ),
+    nest: Label(
+      'Floating nest of reeds and water plants; usually 3–4 eggs',
+      'નેતર અને જળવનસ્પતિનો તરતો માળો; સામાન્ય રીતે 3–4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: small fish, aquatic insects, crustaceans, tadpoles and snails\nEaten by: eggs and chicks by gulls, harriers and large fish; adults by birds of prey\nBenefit: helps regulate fish numbers; its presence shows clean, undisturbed open water',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: નાની માછલી, જળચર જીવજંતુ, કવચધારી જીવ, માછલીનાં બચ્ચાં અને શંખલા\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં ગલ, ખેરખટ્ટા અને મોટી માછલી દ્વારા; પુખ્ત શિકારી પક્ષીઓ દ્વારા\nફાયદો: માછલીઓની સંખ્યા નિયંત્રિત રાખવામાં મદદ કરે છે; તેની હાજરી સ્વચ્છ, શાંત ખુલ્લું પાણી દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/1.webp',
     audio: 'assets/audio/1.mp3',
   ),
@@ -131,6 +155,30 @@ const birds = <Bird>[
       'છીછરું ખુલ્લું પાણી શિયાળામાં ખોરાક માટે માછલીઓ પૂરી પાડે છે.',
     ),
     flyingRange: Label('approx. 45–65 km/h', 'આશરે 45–65 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; fishes by day, then rests and preens on the shore or on the water',
+      'દિવસે સક્રિય; દિવસે માછલી પકડે છે, પછી કિનારે કે પાણી પર આરામ કરે છે અને પીંછાં સાફ કરે છે',
+    ),
+    foraging: Label(
+      'Fishes in groups, herding fish into the shallows and scooping them up in its pouch',
+      'ટોળામાં માછલી પકડે છે, માછલીઓને છીછરા પાણીમાં ધકેલીને ચાંચની કોથળીમાં ભરે છે',
+    ),
+    social: Label(
+      'Large flocks that fish together',
+      'મોટાં ટોળાં, જે સાથે મળીને માછલી પકડે છે',
+    ),
+    nest: Label(
+      'Heap of plants on the ground, in colonies; usually 2 eggs',
+      'જમીન પર વનસ્પતિનો ઢગલો, વસાહતમાં; સામાન્ય રીતે 2 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: fish\nEaten by: adults have few enemies; eggs and chicks may be taken by gulls, crows and other predators\nBenefit: keeps fish numbers in balance; large groups show a rich, quiet wetland',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માછલી\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં ગલ, કાગડા અને બીજા શિકારી લઈ જઈ શકે છે\nફાયદો: માછલીઓની સંખ્યા સંતુલિત રાખે છે; મોટાં ટોળાં સમૃદ્ધ, શાંત ભીની જમીન દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/2.webp',
     audio: 'assets/audio/2.mp3',
   ),
@@ -193,6 +241,30 @@ const birds = <Bird>[
       'માછલીઓથી ભરપૂર પાણી ખોરાક અને આરામ માટેનું રહેઠાણ આપે છે.',
     ),
     flyingRange: Label('approx. 45–65 km/h', 'આશરે 45–65 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; fishes by day, then rests and preens at the water\'s edge',
+      'દિવસે સક્રિય; દિવસે માછલી પકડે છે, પછી પાણીના કિનારે આરામ કરે છે અને પીંછાં સાફ કરે છે',
+    ),
+    foraging: Label(
+      'Scoops fish into its throat pouch, often fishing alone or in small groups',
+      'ગળાની કોથળીમાં માછલી ભરે છે, ઘણી વાર એકલું અથવા નાના જૂથમાં માછલી પકડે છે',
+    ),
+    social: Label(
+      'Small flocks, sometimes alone',
+      'નાનાં ટોળાં, ક્યારેક એકલું',
+    ),
+    nest: Label(
+      'Heap of reeds on the ground or floating, in colonies; usually 2 eggs',
+      'જમીન પર કે પાણી પર તરતો નેતરનો ઢગલો, વસાહતમાં; સામાન્ય રીતે 2 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: fish\nEaten by: adults have few enemies; eggs and chicks may be taken by gulls, crows and other predators\nBenefit: keeps fish numbers in balance; large groups show a rich, quiet wetland',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માછલી\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં ગલ, કાગડા અને બીજા શિકારી લઈ જઈ શકે છે\nફાયદો: માછલીઓની સંખ્યા સંતુલિત રાખે છે; મોટાં ટોળાં સમૃદ્ધ, શાંત ભીની જમીન દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/3.webp',
     audio: 'assets/audio/3.mp3',
   ),
@@ -252,6 +324,30 @@ const birds = <Bird>[
       'ભીના કિનારા અને ખેતરો જીવજંતુઓ અને નાના કરોડરજ્જુવાળા પ્રાણીઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 40–60 km/h', 'આશરે 40–60 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; forages on foot in fields and shallows by day and roosts on trees or buildings at night',
+      'દિવસે સક્રિય; દિવસે ખેતરો અને છીછરા પાણીમાં ચાલીને ખોરાક શોધે છે અને રાત્રે વૃક્ષો કે મકાનો પર રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Walks slowly and stabs at frogs, insects and rodents in grass and shallows',
+      'ધીમે ચાલીને ઘાસ અને છીછરા પાણીમાં દેડકા, જીવજંતુ અને ઉંદર પર ચાંચ મારે છે',
+    ),
+    social: Label(
+      'Pairs or flocks; large flocks on migration',
+      'જોડી અથવા ટોળામાં; સ્થળાંતર વખતે મોટાં ટોળાં',
+    ),
+    nest: Label(
+      'Large stick nest on trees, buildings or poles; usually 3–5 eggs',
+      'વૃક્ષો, મકાનો કે થાંભલા પર લાકડાંનો મોટો માળો; સામાન્ય રીતે 3–5 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: frogs, locusts and other insects, rodents, small reptiles and fish\nEaten by: adults have few enemies; eggs and chicks may be taken by crows and other predators\nBenefit: eats crop pests such as locusts and rodents, which helps farmers',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: દેડકા, તીડ અને બીજાં જીવજંતુ, ઉંદર, નાનાં સરીસૃપ અને માછલી\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં કાગડા અને બીજા શિકારી લઈ જઈ શકે છે\nફાયદો: તીડ અને ઉંદર જેવી પાકની જીવાત ખાય છે, જે ખેડૂતોને મદદરૂપ છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/4.webp',
     audio: 'assets/audio/4.mp3',
   ),
@@ -308,6 +404,27 @@ const birds = <Bird>[
       'છીછરું પાણી શેવાળ અને નાના જળચર જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds for hours in shallow water, often more at night, and rests standing on one leg',
+      'દિવસ અને રાત્રે સક્રિય; છીછરા પાણીમાં કલાકો સુધી ખોરાક શોધે છે, ઘણી વાર રાત્રે વધુ, અને એક પગે ઊભાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Wades with its head upside down, filtering food from mud and water; stirs up mud with its feet',
+      'માથું ઊંધું રાખીને પાણી અને કાદવમાંથી ખોરાક ગાળે છે; પગથી કાદવ ખળભળાવે છે',
+    ),
+    social: Label('Large, dense flocks', 'મોટાં, ગીચ ટોળાં'),
+    nest: Label(
+      'Cone-shaped mud mound in shallow water, in colonies; usually 1 egg',
+      'છીછરા પાણીમાં માટીનો શંકુ આકારનો ટેકરો, વસાહતમાં; સામાન્ય રીતે 1 ઈંડું',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: algae, tiny crustaceans such as brine shrimp, and small water animals\nEaten by: eggs and chicks by gulls and eagles; adults sometimes by large birds of prey\nBenefit: stirs up bottom mud and recycles nutrients; its presence shows a healthy shallow wetland with plenty of food',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: શેવાળ, ઝીણાં કવચધારી જીવ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં ગલ અને ગરુડ દ્વારા; પુખ્ત ક્યારેક મોટાં શિકારી પક્ષીઓ દ્વારા\nફાયદો: તળિયાનો કાદવ ખળભળાવે છે અને પોષક તત્ત્વો ફરી વહેતાં કરે છે; તેની હાજરી ભરપૂર ખોરાકવાળી સ્વસ્થ છીછરી ભીની જમીન દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/5.webp',
     audio: 'assets/audio/5.mp3',
     indiaPlace: Label('Great Rann of Kutch', 'કચ્છનું મોટું રણ'),
@@ -374,6 +491,30 @@ const birds = <Bird>[
       'શેવાળથી ભરપૂર છીછરું પાણી ગાળીને ખોરાક લેવા માટે યોગ્ય રહેઠાણ આપે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds for long hours in shallow, salty water and rests in large flocks',
+      'દિવસ અને રાત્રે સક્રિય; છીછરા ખારા પાણીમાં લાંબા સમય સુધી ખોરાક શોધે છે અને મોટાં ટોળામાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Filters algae and tiny life from the water surface with its bill',
+      'ચાંચથી પાણીની સપાટી પરથી શેવાળ અને સૂક્ષ્મ જીવો ગાળે છે',
+    ),
+    social: Label(
+      'Very large flocks, sometimes thousands',
+      'બહુ મોટાં ટોળાં, ક્યારેક હજારો',
+    ),
+    nest: Label(
+      'Cone-shaped mud mound in shallow water, in colonies; usually 1 egg',
+      'છીછરા પાણીમાં માટીનો શંકુ આકારનો ટેકરો, વસાહતમાં; સામાન્ય રીતે 1 ઈંડું',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: algae, tiny crustaceans such as brine shrimp, and small water animals\nEaten by: eggs and chicks by gulls and eagles; adults sometimes by large birds of prey\nBenefit: stirs up bottom mud and recycles nutrients; its presence shows a healthy shallow wetland with plenty of food',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: શેવાળ, ઝીણાં કવચધારી જીવ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં ગલ અને ગરુડ દ્વારા; પુખ્ત ક્યારેક મોટાં શિકારી પક્ષીઓ દ્વારા\nફાયદો: તળિયાનો કાદવ ખળભળાવે છે અને પોષક તત્ત્વો ફરી વહેતાં કરે છે; તેની હાજરી ભરપૂર ખોરાકવાળી સ્વસ્થ છીછરી ભીની જમીન દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/6.webp',
     audio: 'assets/audio/6.mp3',
     indiaPlace: Label('Rann of Kutch', 'કચ્છનું રણ'),
@@ -437,6 +578,30 @@ const birds = <Bird>[
       'ભીની જમીનની વનસ્પતિ અને નજીકના ખેતરો ચરવા માટે ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 55–75 km/h', 'આશરે 55–75 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; grazes in fields by day, flying out at dawn and returning to roost on water at dusk',
+      'દિવસે સક્રિય; દિવસે ખેતરોમાં ચરે છે, સવારે ઊડીને જાય છે અને સાંજે પાણી પર રાત વિતાવવા પાછું આવે છે',
+    ),
+    foraging: Label(
+      'Grazes on grass, grain and roots in fields and wetlands',
+      'ખેતરો અને ભીની જમીનમાં ઘાસ, અનાજ અને મૂળ ચરે છે',
+    ),
+    social: Label(
+      'Family groups and large flocks',
+      'પરિવારનાં જૂથ અને મોટાં ટોળાં',
+    ),
+    nest: Label(
+      'Ground nest in reeds or grass, lined with down; usually 4–6 eggs',
+      'નેતર કે ઘાસમાં જમીન પરનો માળો, નરમ રુંવાટીથી મઢેલો; સામાન્ય રીતે 4–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Primary consumer (eats plants)\nFeeds on: grass, sedges, roots, shoots and grain\nEaten by: eggs and goslings by foxes, crows and gulls; adults by eagles\nBenefit: spreads seeds in its droppings, and its grazing shapes plant growth',
+      'ભૂમિકા: પ્રથમ ભક્ષક (વનસ્પતિ ખાનાર)\nખોરાક: ઘાસ, ઝાડી-ઘાસ, મૂળ, કૂંપળો અને અનાજ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં શિયાળ, કાગડા અને ગલ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: ચરકમાં બીજ ફેલાવે છે અને તેના ચરવાથી વનસ્પતિની વૃદ્ધિને આકાર મળે છે',
+    ),
+    bestTime: Label(
+      'At dawn and dusk, when flocks fly out to feed or return to roost',
+      'સવારે અને સાંજે, જ્યારે ટોળાં ચરવા જાય છે અથવા રાત્રિવિશ્રામ માટે પાછાં આવે છે',
+    ),
     photo: 'assets/birds/7.webp',
     audio: 'assets/audio/7.mp3',
   ),
@@ -499,6 +664,27 @@ const birds = <Bird>[
       'છીછરું પાણી અને નજીકના ખેતરો ખોરાક અને રાત્રિ-આરામની જગ્યા આપે છે.',
     ),
     flyingRange: Label('approx. 55–75 km/h', 'આશરે 55–75 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; grazes and dabbles by day and rests on water or sandbanks at night',
+      'દિવસે સક્રિય; દિવસે ચરે છે અને છીછરા પાણીમાં ખોરાક શોધે છે, રાત્રે પાણી કે રેતીના પટ પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Grazes on land and dabbles in shallow water',
+      'જમીન પર ચરે છે અને છીછરા પાણીમાં ચાંચ ડુબાડીને ખોરાક શોધે છે',
+    ),
+    social: Label('Pairs and small flocks', 'જોડી અને નાનાં ટોળાં'),
+    nest: Label(
+      'Hole in a cliff, tree or burrow; usually 8–12 eggs',
+      'ખડક, ઝાડ કે દરમાં બખોલ; સામાન્ય રીતે 8–12 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/8.webp',
     audio: 'assets/audio/8.mp3',
   ),
@@ -567,6 +753,30 @@ const birds = <Bird>[
       'શિયાળાના છીછરા તળાવો બીજ અને જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 65–80 km/h', 'આશરે 65–80 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Upends in shallow water and dabbles for seeds and plants',
+      'છીછરા પાણીમાં પૂંછડી ઉપર કરીને બીજ અને વનસ્પતિ શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 7–9 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 7–9 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/9.webp',
     audio: 'assets/audio/9.mp3',
   ),
@@ -635,6 +845,30 @@ const birds = <Bird>[
       'સુરક્ષિત છીછરું પાણી બીજ અને નાના અપૃષ્ઠવંશી જીવો આપે છે.',
     ),
     flyingRange: Label('approx. 60–75 km/h', 'આશરે 60–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dabbles in very shallow water and mud for seeds and small animals',
+      'બહુ છીછરા પાણી અને કાદવમાં બીજ અને નાનાં જીવ શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 8–11 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 8–11 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/10.webp',
     audio: 'assets/audio/10.mp3',
   ),
@@ -697,6 +931,30 @@ const birds = <Bird>[
       'ફળદ્રુપ છીછરું પાણી પ્લવક અને નાના અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 60–75 km/h', 'આશરે 60–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Sweeps its broad bill from side to side, filtering tiny food from the surface',
+      'પહોળી ચાંચ આમતેમ ફેરવીને સપાટી પરથી નાનો ખોરાક ગાળે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 9–11 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 9–11 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/11.webp',
     audio: 'assets/audio/11.mp3',
   ),
@@ -759,6 +1017,30 @@ const birds = <Bird>[
       'સ્થળાંતર દરમિયાન છીછરા તળાવો બીજ અને જળચર જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 60–75 km/h', 'આશરે 60–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dabbles and skims the surface for insects and seeds',
+      'સપાટી પર તરતાં તરતાં જીવજંતુ અને બીજ ચૂંટે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 8–9 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 8–9 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/12.webp',
     audio: 'assets/audio/12.mp3',
   ),
@@ -827,6 +1109,27 @@ const birds = <Bird>[
       'જળવનસ્પતિ અને નજીકનું ઘાસ ચરવા માટે ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 65–80 km/h', 'આશરે 65–80 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Grazes on grass on land and on water plants in the shallows',
+      'જમીન પર ઘાસ અને છીછરા પાણીમાં જળવનસ્પતિ ચરે છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 8–9 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 8–9 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Primary consumer (eats plants)\nFeeds on: grass, sedges, roots, shoots and grain\nEaten by: eggs and goslings by foxes, crows and gulls; adults by eagles\nBenefit: spreads seeds in its droppings, and its grazing shapes plant growth',
+      'ભૂમિકા: પ્રથમ ભક્ષક (વનસ્પતિ ખાનાર)\nખોરાક: ઘાસ, ઝાડી-ઘાસ, મૂળ, કૂંપળો અને અનાજ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં શિયાળ, કાગડા અને ગલ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: ચરકમાં બીજ ફેલાવે છે અને તેના ચરવાથી વનસ્પતિની વૃદ્ધિને આકાર મળે છે',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/13.webp',
     audio: 'assets/audio/13.mp3',
   ),
@@ -898,6 +1201,27 @@ const birds = <Bird>[
       'વનસ્પતિવાળું છીછરું પાણી જળવનસ્પતિ અને બીજ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 60–75 km/h', 'આશરે 60–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dabbles for water plants; often takes plants brought up by diving birds',
+      'જળવનસ્પતિ શોધે છે; ડૂબકી મારતાં પક્ષીઓએ ઉપર લાવેલી વનસ્પતિ પણ લઈ લે છે',
+    ),
+    social: Label('Pairs and small flocks', 'જોડી અને નાનાં ટોળાં'),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 8–12 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 8–12 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/14.webp',
     audio: 'assets/audio/14.mp3',
   ),
@@ -963,6 +1287,30 @@ const birds = <Bird>[
       'ઊંડા તળાવો પાણીમાં ડૂબેલી વનસ્પતિ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 70–85 km/h', 'આશરે 70–85 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on open water by day and dives for food mostly at dusk and at night',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે ખુલ્લા પાણી પર આરામ કરે છે અને મોટે ભાગે સાંજે અને રાત્રે ડૂબકી મારીને ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dives for water plants, roots and small animals',
+      'ડૂબકી મારીને જળવનસ્પતિ, મૂળ અને નાનાં જીવ શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Basket nest among reeds over water; usually 6–10 eggs',
+      'પાણી ઉપર નેતરની વચ્ચે ટોપલી જેવો માળો; સામાન્ય રીતે 6–10 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: water plants, snails, mussels and insects\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: recycles nutrients from the bottom and keeps snail and insect numbers in check',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જળવનસ્પતિ, શંખલા, છીપ અને જીવજંતુ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: તળિયેથી પોષક તત્ત્વો ફરી વહેતાં કરે છે અને શંખલા તથા જીવજંતુની સંખ્યા કાબૂમાં રાખે છે',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/15.webp',
     audio: 'assets/audio/15.mp3',
   ),
@@ -1028,6 +1376,30 @@ const birds = <Bird>[
       'ખુલ્લા તળાવોમાં ડૂબકી મારીને જળચર અપૃષ્ઠવંશી જીવો સુધી પહોંચી શકાય છે.',
     ),
     flyingRange: Label('approx. 65–80 km/h', 'આશરે 65–80 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; dives for food at any time, most at dusk and at night',
+      'દિવસ અને રાત્રે સક્રિય; ગમે ત્યારે ડૂબકી મારીને ખોરાક શોધે છે, સૌથી વધુ સાંજે અને રાત્રે',
+    ),
+    foraging: Label(
+      'Dives deep for snails, mussels and small animals',
+      'ઊંડી ડૂબકી મારીને શંખલા, છીપ અને નાનાં જીવ શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Ground nest near water, often on islands; usually 8–11 eggs',
+      'પાણી પાસે જમીન પરનો માળો, ઘણી વાર ટાપુઓ પર; સામાન્ય રીતે 8–11 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: water plants, snails, mussels and insects\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: recycles nutrients from the bottom and keeps snail and insect numbers in check',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જળવનસ્પતિ, શંખલા, છીપ અને જીવજંતુ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: તળિયેથી પોષક તત્ત્વો ફરી વહેતાં કરે છે અને શંખલા તથા જીવજંતુની સંખ્યા કાબૂમાં રાખે છે',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/16.webp',
     audio: 'assets/audio/16.mp3',
   ),
@@ -1093,6 +1465,30 @@ const birds = <Bird>[
       'વનસ્પતિવાળા ભીની જમીનના તળાવો બીજ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 60–80 km/h', 'આશરે 60–80 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on open water by day and dives for food mostly at dusk and at night',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે ખુલ્લા પાણી પર આરામ કરે છે અને મોટે ભાગે સાંજે અને રાત્રે ડૂબકી મારીને ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dives and dabbles for plants, seeds and insects, usually close to cover',
+      'ડૂબકી મારીને અને સપાટી પર વનસ્પતિ, બીજ અને જીવજંતુ શોધે છે, સામાન્ય રીતે આડશ પાસે',
+    ),
+    social: Label(
+      'Single birds or small groups; shy',
+      'એકલું અથવા નાના જૂથમાં; શરમાળ',
+    ),
+    nest: Label(
+      'Nest in reeds at the water\'s edge; usually 8–10 eggs',
+      'પાણીના કિનારે નેતરમાં માળો; સામાન્ય રીતે 8–10 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: water plants, snails, mussels and insects\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: recycles nutrients from the bottom and keeps snail and insect numbers in check',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જળવનસ્પતિ, શંખલા, છીપ અને જીવજંતુ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: તળિયેથી પોષક તત્ત્વો ફરી વહેતાં કરે છે અને શંખલા તથા જીવજંતુની સંખ્યા કાબૂમાં રાખે છે',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/17.webp',
     audio: 'assets/audio/17.mp3',
   ),
@@ -1155,6 +1551,30 @@ const birds = <Bird>[
       'ખુલ્લા તળાવોમાં ડૂબેલી જળવનસ્પતિ ખોરાક પૂરો પાડે છે.',
     ),
     flyingRange: Label('approx. 65–80 km/h', 'આશરે 65–80 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on open water by day and dives for food mostly at dusk and at night',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે ખુલ્લા પાણી પર આરામ કરે છે અને મોટે ભાગે સાંજે અને રાત્રે ડૂબકી મારીને ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dives and upends for water plants',
+      'ડૂબકી મારીને અને પૂંછડી ઉપર કરીને જળવનસ્પતિ શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other ducks',
+      'ટોળામાં, ઘણી વાર બીજી બતકો સાથે',
+    ),
+    nest: Label(
+      'Nest in reeds at the water\'s edge; usually 8–10 eggs',
+      'પાણીના કિનારે નેતરમાં માળો; સામાન્ય રીતે 8–10 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: water plants, snails, mussels and insects\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: recycles nutrients from the bottom and keeps snail and insect numbers in check',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જળવનસ્પતિ, શંખલા, છીપ અને જીવજંતુ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: તળિયેથી પોષક તત્ત્વો ફરી વહેતાં કરે છે અને શંખલા તથા જીવજંતુની સંખ્યા કાબૂમાં રાખે છે',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/18.webp',
     audio: 'assets/audio/18.mp3',
   ),
@@ -1220,6 +1640,27 @@ const birds = <Bird>[
       'છીછરી ભીની જમીન બીજ, વનસ્પતિ અને અપૃષ્ઠવંશી જીવો આપે છે.',
     ),
     flyingRange: Label('approx. 60–75 km/h', 'આશરે 60–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; rests on the water by day and feeds most at dusk and after dark',
+      'દિવસ અને રાત્રે સક્રિય; દિવસે પાણી પર આરામ કરે છે અને સાંજે તથા અંધારા પછી સૌથી વધુ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dabbles and upends for seeds and plants; also grazes on land',
+      'બીજ અને વનસ્પતિ શોધે છે; જમીન પર પણ ચરે છે',
+    ),
+    social: Label('Pairs and flocks', 'જોડી અને ટોળાંમાં'),
+    nest: Label(
+      'Ground nest hidden in grass near water; usually 9–13 eggs',
+      'પાણી પાસે ઘાસમાં સંતાડેલો જમીન પરનો માળો; સામાન્ય રીતે 9–13 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: seeds, water plants, insects and small water animals\nEaten by: eggs and ducklings by crows, gulls and foxes; adults by eagles, harriers and falcons\nBenefit: spreads seeds of water plants and eats insect larvae; an important food for birds of prey',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: બીજ, જળવનસ્પતિ, જીવજંતુ અને પાણીનાં નાનાં જીવ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ, ખેરખટ્ટા અને બાજ દ્વારા\nફાયદો: જળવનસ્પતિનાં બીજ ફેલાવે છે અને જીવાતની ઇયળ ખાય છે; શિકારી પક્ષીઓ માટે મહત્ત્વનો ખોરાક',
+    ),
+    bestTime: Label(
+      'Early morning and around sunset, when flocks are on the move',
+      'વહેલી સવારે અને સૂર્યાસ્ત આસપાસ, જ્યારે ટોળાં હલનચલન કરે છે',
+    ),
     photo: 'assets/birds/19.webp',
     audio: 'assets/audio/19.mp3',
   ),
@@ -1282,6 +1723,27 @@ const birds = <Bird>[
       'ખુલ્લી આરામની જગ્યાઓ અને નજીકના ખેતરો શિયાળામાં આશ્રય અને ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 50–70 km/h', 'આશરે 50–70 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in fields and marshes by day and roosts standing in shallow water at dusk',
+      'દિવસે સક્રિય; દિવસે ખેતરો અને ભીની જમીનમાં ખોરાક શોધે છે અને સાંજે છીછરા પાણીમાં ઊભાં રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Walks over fields and marshes, picking up grain, roots and insects',
+      'ખેતરો અને ભીની જમીનમાં ચાલીને અનાજ, મૂળ અને જીવજંતુ વીણે છે',
+    ),
+    social: Label('Family groups and flocks', 'પરિવારનાં જૂથ અને ટોળાં'),
+    nest: Label(
+      'Platform of plants on the ground in marshes; usually 2 eggs',
+      'ભીની જમીન પર વનસ્પતિનો મંચ; સામાન્ય રીતે 2 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: grain, roots, seeds, insects and small animals\nEaten by: adults have few enemies; eggs and chicks by foxes, crows and dogs\nBenefit: eats spilled grain and insects; a sign of healthy wetlands and farmland',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: અનાજ, મૂળ, બીજ, જીવજંતુ અને નાનાં પ્રાણીઓ\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં શિયાળ, કાગડા અને કૂતરા દ્વારા\nફાયદો: વધેલું અનાજ અને જીવજંતુ ખાય છે; સ્વસ્થ ભીની જમીન અને ખેતરોની નિશાની',
+    ),
+    bestTime: Label(
+      'At dawn and dusk, when flocks fly out to feed or return to roost',
+      'સવારે અને સાંજે, જ્યારે ટોળાં ચરવા જાય છે અથવા રાત્રિવિશ્રામ માટે પાછાં આવે છે',
+    ),
     photo: 'assets/birds/20.webp',
     audio: 'assets/audio/20.mp3',
   ),
@@ -1335,6 +1797,27 @@ const birds = <Bird>[
       'છીછરી આરામની જગ્યાઓ અને નજીકના ખેતરો ખોરાક અને આરામ આપે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in fields and steppe by day and rests in shallow water or on sandbanks at night',
+      'દિવસે સક્રિય; દિવસે ખેતરો અને મેદાનમાં ખોરાક શોધે છે અને રાત્રે છીછરા પાણી કે રેતીના પટ પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Walks over dry fields and steppe, picking up seeds, grain and insects',
+      'સૂકાં ખેતરો અને મેદાનમાં ચાલીને બીજ, અનાજ અને જીવજંતુ વીણે છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Bare scrape on the ground in dry steppe; usually 2 eggs',
+      'સૂકાં મેદાનમાં જમીન પર ખોતરેલો ખાડો; સામાન્ય રીતે 2 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: grain, roots, seeds, insects and small animals\nEaten by: adults have few enemies; eggs and chicks by foxes, crows and dogs\nBenefit: eats spilled grain and insects; a sign of healthy wetlands and farmland',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: અનાજ, મૂળ, બીજ, જીવજંતુ અને નાનાં પ્રાણીઓ\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં શિયાળ, કાગડા અને કૂતરા દ્વારા\nફાયદો: વધેલું અનાજ અને જીવજંતુ ખાય છે; સ્વસ્થ ભીની જમીન અને ખેતરોની નિશાની',
+    ),
+    bestTime: Label(
+      'At dawn and dusk, when flocks fly out to feed or return to roost',
+      'સવારે અને સાંજે, જ્યારે ટોળાં ચરવા જાય છે અથવા રાત્રિવિશ્રામ માટે પાછાં આવે છે',
+    ),
     photo: 'assets/birds/21.webp',
     audio: 'assets/audio/21.mp3',
   ),
@@ -1400,6 +1883,27 @@ const birds = <Bird>[
       'વનસ્પતિવાળા પાણીમાં જળવનસ્પતિ ખોરાક પૂરો પાડે છે.',
     ),
     flyingRange: Label('approx. 45–65 km/h', 'આશરે 45–65 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; spends the day swimming, diving and grazing on open water; also feeds at night',
+      'દિવસે સક્રિય; દિવસ તરવામાં, ડૂબકી મારવામાં અને ખુલ્લા પાણી પર ચરવામાં વિતાવે છે; રાત્રે પણ ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Dives and grazes for water plants; also picks food from the shore',
+      'ડૂબકી મારીને અને ચરીને જળવનસ્પતિ ખાય છે; કિનારે પણ ખોરાક વીણે છે',
+    ),
+    social: Label('Large flocks in winter', 'શિયાળામાં મોટાં ટોળાં'),
+    nest: Label(
+      'Floating nest of reeds and water plants; usually 5–10 eggs',
+      'નેતર અને જળવનસ્પતિનો તરતો માળો; સામાન્ય રીતે 5–10 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: water plants, algae, snails and insects\nEaten by: eggs and chicks by harriers, gulls and crows; adults by eagles and harriers\nBenefit: grazes water plants and keeps them from overgrowing the water',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જળવનસ્પતિ, શેવાળ, શંખલા અને જીવજંતુ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં ખેરખટ્ટા, ગલ અને કાગડા દ્વારા; પુખ્ત ગરુડ અને ખેરખટ્ટા દ્વારા\nફાયદો: જળવનસ્પતિ ચરે છે અને તેને પાણીમાં વધુ પડતી ફેલાતી અટકાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/22.webp',
     audio: 'assets/audio/22.mp3',
   ),
@@ -1462,6 +1966,27 @@ const birds = <Bird>[
       'ઘટ્ટ કળણની વનસ્પતિ છુપાવાની જગ્યા અને નાના અપૃષ્ઠવંશી જીવો આપે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Crepuscular; hides in dense reeds by day and is most active at dawn and dusk',
+      'સવાર-સાંજ સક્રિય; દિવસે ગાઢ નેતરમાં સંતાઈને રહે છે અને સવાર તથા સાંજે સૌથી વધુ સક્રિય હોય છે',
+    ),
+    foraging: Label(
+      'Creeps through dense reeds, picking up insects and seeds',
+      'ગાઢ નેતરમાં સંતાઈને ફરે છે અને જીવજંતુ અને બીજ વીણે છે',
+    ),
+    social: Label('Solitary and secretive', 'એકલું અને સંતાઈને રહેનારું'),
+    nest: Label(
+      'Hidden cup nest in dense marsh plants; usually 6–8 eggs',
+      'ગાઢ ભીની વનસ્પતિમાં સંતાડેલો વાટકી જેવો માળો; સામાન્ય રીતે 6–8 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: insects and their larvae, small snails and seeds\nEaten by: snakes, harriers and owls\nBenefit: eats marsh insects; its presence is a sign of undisturbed reed beds',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: જીવજંતુ અને તેની ઇયળ, નાના શંખલા અને બીજ\nતેને કોણ ખાય છે: સાપ, ખેરખટ્ટા અને ઘુવડ\nફાયદો: ભીની જમીનનાં જીવજંતુ ખાય છે; તેની હાજરી અડચણ વિનાના નેતરની નિશાની છે',
+    ),
+    bestTime: Label(
+      'Dawn and dusk; stays near reed edges, so listen for its call',
+      'સવાર અને સાંજ; નેતરની કિનારે રહે છે, તેથી તેનો અવાજ સાંભળો',
+    ),
     photo: 'assets/birds/23.webp',
     audio: 'assets/audio/23.mp3',
   ),
@@ -1518,6 +2043,27 @@ const birds = <Bird>[
       'ભીના કિનારા જંતુઓ અને ખુલ્લી ખોરાક શોધવાની જમીન આપે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds on wet mud and rests in flocks at the water\'s edge in the heat of the day',
+      'દિવસે સક્રિય; ભીના કાદવમાં ખોરાક શોધે છે અને ગરમીમાં પાણીના કિનારે ટોળામાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Runs, stops and pecks at insects on wet mud',
+      'દોડીને અટકી જાય છે અને ભીના કાદવમાં જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Pairs and small flocks', 'જોડી અને નાનાં ટોળાં'),
+    nest: Label(
+      'Shallow scrape on the ground near water; usually 4 eggs',
+      'પાણી પાસે જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/24.webp',
     audio: 'assets/audio/24.mp3',
   ),
@@ -1580,6 +2126,30 @@ const birds = <Bird>[
       'સ્થળાંતર દરમિયાન ખુલ્લા કિનારા નાના અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds on mud and sand in short runs and rests in groups between feeds',
+      'દિવસ અને રાત્રે સક્રિય; કાદવ અને રેતી પર ટૂંકી દોડ સાથે ખોરાક શોધે છે અને વચ્ચે વચ્ચે જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Runs, stops and pecks at insects and worms on mud and sand',
+      'દોડીને અટકી જાય છે અને કાદવ અને રેતીમાં જીવજંતુ અને કૃમિ ચૂંટે છે',
+    ),
+    social: Label(
+      'Small flocks, often with other waders',
+      'નાનાં ટોળાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on sand or shingle; usually 4 eggs',
+      'રેતી કે કાંકરા પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/25.webp',
     audio: 'assets/audio/25.mp3',
   ),
@@ -1642,6 +2212,30 @@ const birds = <Bird>[
       'ખુલ્લી ભીની જમીન અને નજીકના ખેતરો જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 55–70 km/h', 'આશરે 55–70 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds on mud and in fields and rests in flocks between feeds',
+      'દિવસ અને રાત્રે સક્રિય; કાદવ અને ખેતરોમાં ખોરાક શોધે છે અને વચ્ચે વચ્ચે ટોળામાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Runs, stops and pecks at insects and worms on mud and in fields',
+      'દોડીને અટકી જાય છે અને કાદવ અને ખેતરોમાં જીવજંતુ અને કૃમિ ચૂંટે છે',
+    ),
+    social: Label(
+      'Small flocks, often with other waders',
+      'નાનાં ટોળાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on the ground in open tundra; usually 4 eggs',
+      'ખુલ્લા ટુંડ્રમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/26.webp',
     audio: 'assets/audio/26.mp3',
   ),
@@ -1698,6 +2292,30 @@ const birds = <Bird>[
       'છીછરા કાદવવાળા સપાટ પ્રદેશો નાના જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 45–60 km/h', 'આશરે 45–60 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; sweeps its bill through shallow water to feed and rests standing on one leg',
+      'દિવસ અને રાત્રે સક્રિય; છીછરા પાણીમાં ચાંચ ફેરવીને ખોરાક શોધે છે અને એક પગે ઊભાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Sweeps its upturned bill from side to side through shallow water',
+      'ઉપર વળેલી ચાંચ છીછરા પાણીમાં આમતેમ ફેરવીને ખોરાક શોધે છે',
+    ),
+    social: Label(
+      'Flocks, often with other waders',
+      'ટોળામાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on mud or sand, in colonies; usually 3–4 eggs',
+      'કાદવ કે રેતી પર છીછરો ખાડો, વસાહતમાં; સામાન્ય રીતે 3–4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/27.webp',
     audio: 'assets/audio/27.mp3',
   ),
@@ -1760,6 +2378,27 @@ const birds = <Bird>[
       'નરમ ભીનો કાદવ કૃમિ અને જંતુઓની ઇયળો પૂરી પાડે છે.',
     ),
     flyingRange: Label('approx. 55–65 km/h', 'આશરે 55–65 કિમી/કલાક'),
+    activity: Label(
+      'Crepuscular; hides in wet vegetation by day and feeds mostly at dawn, dusk and at night',
+      'સવાર-સાંજ સક્રિય; દિવસે ભીની વનસ્પતિમાં સંતાઈને રહે છે અને મોટે ભાગે સવારે, સાંજે અને રાત્રે ખોરાક શોધે છે',
+    ),
+    foraging: Label(
+      'Probes deep into soft mud with its long bill',
+      'લાંબી ચાંચ નરમ કાદવમાં ઊંડે ઉતારીને ખોરાક શોધે છે',
+    ),
+    social: Label('Solitary or in loose groups', 'એકલું અથવા ઢીલાં જૂથમાં'),
+    nest: Label(
+      'Nest in a tuft of grass in wet meadows; usually 4 eggs',
+      'ભીનાં ઘાસિયા મેદાનમાં ઘાસના ઝુંડમાં માળો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Dawn and dusk; stays near reed edges, so listen for its call',
+      'સવાર અને સાંજ; નેતરની કિનારે રહે છે, તેથી તેનો અવાજ સાંભળો',
+    ),
     photo: 'assets/birds/28.webp',
     audio: 'assets/audio/28.mp3',
   ),
@@ -1825,6 +2464,27 @@ const birds = <Bird>[
       'કિનારાની ધાર જંતુઓ અને નાના જળચર શિકાર પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds along the water\'s edge by day and roosts alone or in small groups',
+      'દિવસે સક્રિય; દિવસે પાણીના કિનારે ખોરાક શોધે છે અને એકલું કે નાના જૂથમાં રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Picks insects at the water\'s edge, bobbing as it walks',
+      'પાણીના કિનારે ઉપર-નીચે હલતાં ચાલીને જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape on the ground near water; usually 4 eggs',
+      'પાણી પાસે જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/29.webp',
     audio: 'assets/audio/29.mp3',
   ),
@@ -1887,6 +2547,30 @@ const birds = <Bird>[
       'ઋતુ પ્રમાણે થતી અવરજવર દરમિયાન ખુલ્લો કાદવ અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds on mud in flocks and rests together between feeds',
+      'દિવસ અને રાત્રે સક્રિય; ટોળામાં કાદવ પર ખોરાક શોધે છે અને વચ્ચે વચ્ચે સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Probes mud and shallow water for worms and small animals',
+      'કાદવ અને છીછરા પાણીમાં ચાંચ ઉતારીને કૃમિ અને નાનાં જીવ શોધે છે',
+    ),
+    social: Label(
+      'Small flocks, often with other waders',
+      'નાનાં ટોળાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on the ground in open tundra; usually 4 eggs',
+      'ખુલ્લા ટુંડ્રમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/30.webp',
     audio: 'assets/audio/30.mp3',
   ),
@@ -1946,6 +2630,27 @@ const birds = <Bird>[
       'સ્થળાંતર દરમિયાન છીછરા તળાવો અને કાદવ જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in shallow water by day and rests in small groups at night',
+      'દિવસે સક્રિય; દિવસે છીછરા પાણીમાં ખોરાક શોધે છે અને રાત્રે નાના જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Picks insects from shallow water and muddy edges',
+      'છીછરા પાણી અને કાદવિયા કિનારે જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape in bogs, sometimes an old tree nest; usually 4 eggs',
+      'ભીની જમીનમાં છીછરો ખાડો, ક્યારેક ઝાડ પર જૂનો માળો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/31.webp',
     audio: 'assets/audio/31.mp3',
   ),
@@ -2008,6 +2713,30 @@ const birds = <Bird>[
       'પાણીથી ભરાયેલા છીછરા કિનારા નાના જળચર અપૃષ્ઠવંશી જીવો આપે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; wades and feeds by day and rests in small groups at midday',
+      'દિવસે સક્રિય; દિવસે પાણીમાં ચાલીને ખોરાક શોધે છે અને બપોરે નાના જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Wades in deeper water, picking up insects and small crustaceans',
+      'થોડા ઊંડા પાણીમાં ચાલીને જીવજંતુ અને નાનાં કવચધારી જીવ ચૂંટે છે',
+    ),
+    social: Label(
+      'Small flocks, often with other waders',
+      'નાનાં ટોળાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on the ground in wet grassland; usually 4 eggs',
+      'ભીનાં ઘાસિયા મેદાનમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/32.webp',
     audio: 'assets/audio/32.mp3',
   ),
@@ -2067,6 +2796,30 @@ const birds = <Bird>[
       'બારીક કાદવવાળા સપાટ પ્રદેશો નાના જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 45–60 km/h', 'આશરે 45–60 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds busily on mud in flocks and rests together between feeds',
+      'દિવસ અને રાત્રે સક્રિય; ટોળામાં કાદવ પર ઝડપથી ખોરાક શોધે છે અને વચ્ચે વચ્ચે સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Quickly picks tiny insects and small animals from mud',
+      'કાદવમાંથી ઝડપથી નાનાં જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label(
+      'Small flocks, often with other waders',
+      'નાનાં ટોળાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape on the ground in open tundra; usually 4 eggs',
+      'ખુલ્લા ટુંડ્રમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/33.webp',
     audio: 'assets/audio/33.mp3',
   ),
@@ -2123,6 +2876,27 @@ const birds = <Bird>[
       'ભીની કાદવવાળી ધાર નાના જંતુઓ અને ઇયળો પૂરી પાડે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds slowly alone or in small groups by day and stays close to cover',
+      'દિવસે સક્રિય; દિવસે એકલું કે નાના જૂથમાં ધીમે ધીમે ખોરાક શોધે છે અને આડશ પાસે રહે છે',
+    ),
+    foraging: Label(
+      'Slowly picks insects from mud and the water\'s edge',
+      'કાદવ અને પાણીના કિનારેથી ધીમે ધીમે જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape on the ground near water; usually 4 eggs',
+      'પાણી પાસે જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/34.webp',
     audio: 'assets/audio/34.mp3',
   ),
@@ -2191,6 +2965,27 @@ const birds = <Bird>[
       'ખુલ્લો કાદવ કૃમિ અને બીજા અપૃષ્ઠવંશી જીવો આપે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds in large flocks on mud and rests together between feeds',
+      'દિવસ અને રાત્રે સક્રિય; મોટાં ટોળામાં કાદવ પર ખોરાક શોધે છે અને વચ્ચે વચ્ચે સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Probes mud and sand for worms and small animals',
+      'કાદવ અને રેતીમાં ચાંચ ઉતારીને કૃમિ અને નાનાં જીવ શોધે છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Shallow scrape on the ground in open tundra; usually 4 eggs',
+      'ખુલ્લા ટુંડ્રમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/35.webp',
     audio: 'assets/audio/35.mp3',
   ),
@@ -2259,6 +3054,30 @@ const birds = <Bird>[
       'ભીના કળણની ધાર જંતુઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds in flocks on mud and wet fields and rests between feeds',
+      'દિવસ અને રાત્રે સક્રિય; ટોળામાં કાદવ અને ભીનાં ખેતરોમાં ખોરાક શોધે છે અને વચ્ચે વચ્ચે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Probes and picks at soft mud and shallow water',
+      'નરમ કાદવ અને છીછરા પાણીમાં ચાંચ ઉતારે છે અને ચૂંટે છે',
+    ),
+    social: Label(
+      'Flocks, often with other waders',
+      'ટોળામાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Shallow scrape hidden in grass in wet meadows; usually 4 eggs',
+      'ભીનાં ઘાસિયા મેદાનમાં ઘાસમાં છુપાવેલો છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/36.webp',
     audio: 'assets/audio/36.mp3',
   ),
@@ -2318,6 +3137,27 @@ const birds = <Bird>[
       'છીછરું પાણી જળચર જંતુઓ અને નાનો શિકાર આપે છે.',
     ),
     flyingRange: Label('approx. 45–60 km/h', 'આશરે 45–60 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; wades and swims in deeper water by day and rests with other waders',
+      'દિવસે સક્રિય; દિવસે ઊંડા પાણીમાં ચાલે છે અને તરે છે, અને બીજાં કિનારાનાં પક્ષીઓ સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Wades in deep water and sometimes swims, chasing small fish and insects',
+      'ઊંડા પાણીમાં ચાલે છે અને ક્યારેક તરે છે; નાની માછલી અને જીવજંતુનો પીછો કરે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape in tundra and forest bogs; usually 4 eggs',
+      'ટુંડ્ર અને જંગલની ભીની જમીનમાં છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/37.webp',
     audio: 'assets/audio/37.mp3',
   ),
@@ -2377,6 +3217,27 @@ const birds = <Bird>[
       'છીછરા તળાવો નાની માછલીઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 45–60 km/h', 'આશરે 45–60 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; wades in shallow water by day, chasing prey, and rests with other waders',
+      'દિવસે સક્રિય; દિવસે છીછરા પાણીમાં ચાલીને શિકારનો પીછો કરે છે અને બીજાં કિનારાનાં પક્ષીઓ સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Wades and runs after small fish and insects',
+      'પાણીમાં ચાલીને અને દોડીને નાની માછલી અને જીવજંતુનો પીછો કરે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape in bogs, often beside a log or rock; usually 4 eggs',
+      'ભીની જમીનમાં છીછરો ખાડો, ઘણી વાર ઠૂંઠા કે પથ્થર પાસે; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/38.webp',
     audio: 'assets/audio/38.mp3',
   ),
@@ -2442,6 +3303,30 @@ const birds = <Bird>[
       'ભીનો કાદવ અને છીછરી ધાર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 45–60 km/h', 'આશરે 45–60 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds on mud in any light and rests in groups; very alert and quick to call an alarm',
+      'દિવસ અને રાત્રે સક્રિય; કાદવ પર ગમે ત્યારે ખોરાક શોધે છે અને જૂથમાં આરામ કરે છે; બહુ સાવધ છે અને તરત ચેતવણીનો અવાજ કરે છે',
+    ),
+    foraging: Label(
+      'Probes mud and picks prey from the surface',
+      'કાદવમાં ચાંચ ઉતારે છે અને સપાટી પરથી શિકાર ચૂંટે છે',
+    ),
+    social: Label(
+      'Small groups; flocks at roosts',
+      'નાનાં જૂથ; રાત્રિવિશ્રામ સ્થળે ટોળાં',
+    ),
+    nest: Label(
+      'Nest in a tuft of grass, with the grass bent over it; usually 4 eggs',
+      'ઘાસના ઝુંડમાં માળો, ઉપર ઘાસ વાળેલું; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/39.webp',
     audio: 'assets/audio/39.mp3',
   ),
@@ -2504,6 +3389,30 @@ const birds = <Bird>[
       'નરમ કાદવ કૃમિ અને બીજા અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 55–70 km/h', 'આશરે 55–70 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; probes mud and shallows in flocks and rests together between feeds',
+      'દિવસ અને રાત્રે સક્રિય; ટોળામાં કાદવ અને છીછરા પાણીમાં ચાંચ ઉતારે છે અને વચ્ચે વચ્ચે સાથે આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Probes deep into mud and shallow water with its long bill',
+      'લાંબી ચાંચ કાદવ અને છીછરા પાણીમાં ઊંડે ઉતારે છે',
+    ),
+    social: Label(
+      'Flocks, often with other waders',
+      'ટોળામાં, ઘણી વાર બીજાં કિનારાનાં પક્ષીઓ સાથે',
+    ),
+    nest: Label(
+      'Nest in a tuft of grass in wet meadows; usually 4 eggs',
+      'ભીનાં ઘાસિયા મેદાનમાં ઘાસના ઝુંડમાં માળો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/40.webp',
     audio: 'assets/audio/40.mp3',
   ),
@@ -2566,6 +3475,30 @@ const birds = <Bird>[
       'ખુલ્લી ભીની જમીન કૃમિ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; feeds on mud and in fields and roosts in flocks',
+      'દિવસ અને રાત્રે સક્રિય; કાદવ અને ખેતરોમાં ખોરાક શોધે છે અને ટોળામાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Probes mud with its long curved bill; also takes crabs',
+      'લાંબી વળેલી ચાંચ કાદવમાં ઉતારે છે; કરચલા પણ ખાય છે',
+    ),
+    social: Label(
+      'Solitary or in small groups; flocks at roosts',
+      'એકલું અથવા નાના જૂથમાં; રાત્રિવિશ્રામ સ્થળે ટોળાં',
+    ),
+    nest: Label(
+      'Shallow scrape in tall grass in meadows and moors; usually 4 eggs',
+      'ઘાસિયા મેદાનમાં ઊંચા ઘાસમાં છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/41.webp',
     audio: 'assets/audio/41.mp3',
   ),
@@ -2628,6 +3561,30 @@ const birds = <Bird>[
       'સ્થળાંતર દરમિયાન કિનારા પરનો કચરો નાના અપૃષ્ઠવંશી જીવોને આશ્રય આપી શકે છે.',
     ),
     flyingRange: Label('approx. 50–65 km/h', 'આશરે 50–65 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; turns over stones and seaweed along the shore by day and rests in small groups',
+      'દિવસે સક્રિય; દિવસે કિનારે પથ્થર અને શેવાળ પલટાવે છે અને નાના જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Flips over stones, shells and seaweed to find food',
+      'પથ્થર, છીપલાં અને દરિયાઈ શેવાળ પલટાવીને ખોરાક શોધે છે',
+    ),
+    social: Label(
+      'Small groups; flocks at roosts',
+      'નાનાં જૂથ; રાત્રિવિશ્રામ સ્થળે ટોળાં',
+    ),
+    nest: Label(
+      'Shallow scrape on the ground on coasts and tundra; usually 4 eggs',
+      'દરિયાકિનારા અને ટુંડ્રમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/42.webp',
     audio: 'assets/audio/42.mp3',
   ),
@@ -2696,6 +3653,27 @@ const birds = <Bird>[
       'ખુલ્લું પાણી અને કિનારા માછલીઓ અને અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds over water and land by day and gathers in flocks to roost on water at night',
+      'દિવસે સક્રિય; દિવસે પાણી અને જમીન પર ખોરાક શોધે છે અને રાત્રે ટોળામાં પાણી પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Picks food from water and land, catches insects in the air and scavenges',
+      'પાણી અને જમીન પરથી ખોરાક ચૂંટે છે, હવામાં જીવજંતુ પકડે છે અને મરેલાં પ્રાણીઓ ખાય છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Ground nest of plants in colonies on marshes and islands; usually 2–3 eggs',
+      'ભીની જમીન અને ટાપુઓ પર વસાહતમાં વનસ્પતિનો જમીન પરનો માળો; સામાન્ય રીતે 2–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: fish, insects, earthworms, small animals, dead animals and waste\nEaten by: eggs and chicks by crows, other gulls and foxes; adults by eagles\nBenefit: cleans up dead fish and waste and eats insects, keeping the wetland clean',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: માછલી, જીવજંતુ, અળસિયાં, નાનાં પ્રાણીઓ, મરેલાં પ્રાણીઓ અને કચરો\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, બીજા ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: મરેલી માછલી અને કચરો ખાય છે અને જીવજંતુ ખાય છે, જેથી ભીની જમીન સ્વચ્છ રહે છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/43.webp',
     audio: 'assets/audio/43.mp3',
   ),
@@ -2749,6 +3727,27 @@ const birds = <Bird>[
       'ખુલ્લું પાણી માછલીઓ અને શિયાળાનો બીજો ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds over water and land by day and gathers in flocks to roost on water at night',
+      'દિવસે સક્રિય; દિવસે પાણી અને જમીન પર ખોરાક શોધે છે અને રાત્રે ટોળામાં પાણી પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Picks food from water and land, catches insects in the air and scavenges',
+      'પાણી અને જમીન પરથી ખોરાક ચૂંટે છે, હવામાં જીવજંતુ પકડે છે અને મરેલાં પ્રાણીઓ ખાય છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Ground nest in colonies on islands and lake shores; usually 2–3 eggs',
+      'ટાપુઓ અને તળાવકિનારે વસાહતમાં જમીન પરનો માળો; સામાન્ય રીતે 2–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: fish, insects, earthworms, small animals, dead animals and waste\nEaten by: eggs and chicks by crows, other gulls and foxes; adults by eagles\nBenefit: cleans up dead fish and waste and eats insects, keeping the wetland clean',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: માછલી, જીવજંતુ, અળસિયાં, નાનાં પ્રાણીઓ, મરેલાં પ્રાણીઓ અને કચરો\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, બીજા ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: મરેલી માછલી અને કચરો ખાય છે અને જીવજંતુ ખાય છે, જેથી ભીની જમીન સ્વચ્છ રહે છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/44.webp',
     audio: 'assets/audio/44.mp3',
   ),
@@ -2808,6 +3807,30 @@ const birds = <Bird>[
       'ખુલ્લું પાણી અને કિનારા માછલીઓ અને બીજો ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hunts and scavenges by day, then rests in groups on water, sandbars or islands',
+      'દિવસે સક્રિય; દિવસે શિકાર કરે છે અને મરેલાં પ્રાણીઓ ખાય છે, પછી પાણી, રેતીના પટ કે ટાપુ પર જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Scavenges, and hunts fish and small animals; also steals food from other birds',
+      'મરેલાં પ્રાણીઓ ખાય છે અને માછલી અને નાનાં પ્રાણીઓનો શિકાર કરે છે; બીજાં પક્ષીઓનો ખોરાક પણ આંચકી લે છે',
+    ),
+    social: Label(
+      'Small groups, often with other gulls',
+      'નાનાં જૂથ, ઘણી વાર બીજા ગલ સાથે',
+    ),
+    nest: Label(
+      'Ground nest in colonies on islands and coasts; usually 2–3 eggs',
+      'ટાપુઓ અને દરિયાકિનારે વસાહતમાં જમીન પરનો માળો; સામાન્ય રીતે 2–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: fish, insects, earthworms, small animals, dead animals and waste\nEaten by: eggs and chicks by crows, other gulls and foxes; adults by eagles\nBenefit: cleans up dead fish and waste and eats insects, keeping the wetland clean',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: માછલી, જીવજંતુ, અળસિયાં, નાનાં પ્રાણીઓ, મરેલાં પ્રાણીઓ અને કચરો\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં કાગડા, બીજા ગલ અને શિયાળ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: મરેલી માછલી અને કચરો ખાય છે અને જીવજંતુ ખાય છે, જેથી ભીની જમીન સ્વચ્છ રહે છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/45.webp',
     audio: 'assets/audio/45.mp3',
   ),
@@ -2867,6 +3890,27 @@ const birds = <Bird>[
       'ભીની જમીનની સપાટી ઊડતા જંતુઓ અને નાનો શિકાર પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 30–45 km/h', 'આશરે 30–45 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hawks for insects low over water by day and rests in flocks',
+      'દિવસે સક્રિય; દિવસે પાણી પર નીચે ઊડીને જીવજંતુ પકડે છે અને ટોળામાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Flies low over water, dipping to pick insects from the surface',
+      'પાણી પર નીચે ઊડીને સપાટી પરથી જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Flocks', 'ટોળામાં'),
+    nest: Label(
+      'Floating nest of plants on marsh water, in colonies; usually 3 eggs',
+      'ભીની જમીનના પાણી પર વનસ્પતિનો તરતો માળો, વસાહતમાં; સામાન્ય રીતે 3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flying insects, with some tadpoles and small fish\nEaten by: adults by falcons and harriers; eggs and chicks by gulls, crows and snakes\nBenefit: eats many mosquitoes, midges and other insects over the water',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: ઊડતાં જીવજંતુ, સાથે થોડાં નાનાં દેડકાં-બચ્ચાં અને નાની માછલી\nતેને કોણ ખાય છે: પુખ્ત બાજ અને ખેરખટ્ટા દ્વારા; ઈંડાં અને બચ્ચાં ગલ, કાગડા અને સાપ દ્વારા\nફાયદો: પાણી પર ઘણા મચ્છર, ઝીણી માખી અને બીજાં જીવજંતુ ખાય છે',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, when insects are active over water',
+      'સવારે અને મોડી બપોરે, જ્યારે પાણી પર જીવજંતુ સક્રિય હોય છે',
+    ),
     photo: 'assets/birds/46.webp',
     audio: 'assets/audio/46.mp3',
   ),
@@ -2929,6 +3973,27 @@ const birds = <Bird>[
       'ખુલ્લી ભીની જમીનના કિનારા જંતુઓ અને નાનો શિકાર આપે છે.',
     ),
     flyingRange: Label('approx. 35–45 km/h', 'આશરે 35–45 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hunts over fields and marshes by day and rests in groups on mudbanks',
+      'દિવસે સક્રિય; દિવસે ખેતરો અને ભીની જમીન પર શિકાર કરે છે અને કાદવના પટ પર જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Hawks insects over fields and marshes, or snatches prey from the ground',
+      'ખેતરો અને ભીની જમીન પર ઊડતાં જીવજંતુ પકડે છે, અથવા જમીન પરથી શિકાર ઝડપે છે',
+    ),
+    social: Label('Pairs and small flocks', 'જોડી અને નાનાં ટોળાં'),
+    nest: Label(
+      'Shallow scrape on the ground in colonies; usually 2–3 eggs',
+      'વસાહતમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 2–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flying insects, with some tadpoles and small fish\nEaten by: adults by falcons and harriers; eggs and chicks by gulls, crows and snakes\nBenefit: eats many mosquitoes, midges and other insects over the water',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: ઊડતાં જીવજંતુ, સાથે થોડાં નાનાં દેડકાં-બચ્ચાં અને નાની માછલી\nતેને કોણ ખાય છે: પુખ્ત બાજ અને ખેરખટ્ટા દ્વારા; ઈંડાં અને બચ્ચાં ગલ, કાગડા અને સાપ દ્વારા\nફાયદો: પાણી પર ઘણા મચ્છર, ઝીણી માખી અને બીજાં જીવજંતુ ખાય છે',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/47.webp',
     audio: 'assets/audio/47.mp3',
   ),
@@ -2991,6 +4056,27 @@ const birds = <Bird>[
       'ખુલ્લું પાણી ઝંપલાવીને ડૂબકી મારવા માટે માછલીઓ પૂરી પાડે છે.',
     ),
     flyingRange: Label('approx. 40–50 km/h', 'આશરે 40–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; fishes by day with plunge-dives, resting between times on sandbanks or islands',
+      'દિવસે સક્રિય; દિવસે ઝંપલાવીને માછલી પકડે છે અને વચ્ચે વચ્ચે રેતીના પટ કે ટાપુ પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Plunge-dives for fish from the air',
+      'હવામાંથી ઝંપલાવીને માછલી પકડે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Shallow scrape on the ground in colonies; usually 1–3 eggs',
+      'વસાહતમાં જમીન પર છીછરો ખાડો; સામાન્ય રીતે 1–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: fish\nEaten by: eggs and chicks by gulls and other predators; adults have few enemies\nBenefit: helps keep fish numbers in balance; a sign of a healthy fish stock',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માછલી\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં ગલ અને બીજા શિકારી દ્વારા; પુખ્તને ઓછા દુશ્મન હોય છે\nફાયદો: માછલીઓની સંખ્યા સંતુલિત રાખવામાં મદદ કરે છે; માછલીના સ્વસ્થ ભંડારની નિશાની',
+    ),
+    bestTime: Label(
+      'Throughout the day; resting flocks are easy to see at midday',
+      'આખો દિવસ; બપોરે આરામ કરતાં ટોળાં સહેલાઈથી દેખાય છે',
+    ),
     photo: 'assets/birds/48.webp',
     audio: 'assets/audio/48.mp3',
   ),
@@ -3050,6 +4136,30 @@ const birds = <Bird>[
       'ખુલ્લા કિનારા નાના જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 40–50 km/h', 'આશરે 40–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds on the ground all day and gathers in noisy flocks to roost at dusk',
+      'દિવસે સક્રિય; આખો દિવસ જમીન પર ખોરાક શોધે છે અને સાંજે અવાજ કરતાં ટોળામાં રાત વિતાવવા ભેગાં થાય છે',
+    ),
+    foraging: Label(
+      'Walks quickly picking up insects, and chases flies, wagging its tail',
+      'ઝડપથી ચાલીને જીવજંતુ ચૂંટે છે અને પૂંછડી હલાવતાં માખીઓનો પીછો કરે છે',
+    ),
+    social: Label(
+      'Solitary, in pairs, or in flocks at roosts',
+      'એકલું, જોડીમાં અથવા રાત્રિવિશ્રામ સ્થળે ટોળામાં',
+    ),
+    nest: Label(
+      'Cup nest in a hole, crevice or on a ledge; usually 4–6 eggs',
+      'બખોલ, તિરાડ કે છજા પર વાટકી જેવો માળો; સામાન્ય રીતે 4–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flies, beetles, small insects and spiders\nEaten by: adults by sparrowhawks and falcons; eggs and chicks by crows, snakes and cats\nBenefit: eats many flies and other insects, including pests around cattle and crops',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માખી, ભમરા જેવાં જીવડાં, નાનાં જીવજંતુ અને કરોળિયા\nતેને કોણ ખાય છે: પુખ્ત શિકરા અને બાજ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, સાપ અને બિલાડી દ્વારા\nફાયદો: ઘણી માખી અને બીજાં જીવજંતુ ખાય છે, જેમાં ઢોર અને પાક પાસેની જીવાત પણ આવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/49.webp',
     audio: 'assets/audio/49.mp3',
   ),
@@ -3103,6 +4213,30 @@ const birds = <Bird>[
       'ભીની ધાર કિનારે જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds beside streams and water all day, usually alone',
+      'દિવસે સક્રિય; આખો દિવસ ઝરણાં અને પાણી પાસે ખોરાક શોધે છે, સામાન્ય રીતે એકલું',
+    ),
+    foraging: Label(
+      'Picks insects from stones and shallow water, wagging its tail',
+      'પથ્થરો અને છીછરા પાણીમાંથી જીવજંતુ ચૂંટે છે, પૂંછડી હલાવતું રહે છે',
+    ),
+    social: Label(
+      'Usually solitary or in pairs',
+      'સામાન્ય રીતે એકલું અથવા જોડીમાં',
+    ),
+    nest: Label(
+      'Cup nest in a crevice or bank beside running water; usually 4–6 eggs',
+      'વહેતા પાણી પાસે તિરાડ કે કાંઠામાં વાટકી જેવો માળો; સામાન્ય રીતે 4–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flies, beetles, small insects and spiders\nEaten by: adults by sparrowhawks and falcons; eggs and chicks by crows, snakes and cats\nBenefit: eats many flies and other insects, including pests around cattle and crops',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માખી, ભમરા જેવાં જીવડાં, નાનાં જીવજંતુ અને કરોળિયા\nતેને કોણ ખાય છે: પુખ્ત શિકરા અને બાજ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, સાપ અને બિલાડી દ્વારા\nફાયદો: ઘણી માખી અને બીજાં જીવજંતુ ખાય છે, જેમાં ઢોર અને પાક પાસેની જીવાત પણ આવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/50.webp',
   ),
   Bird(
@@ -3158,6 +4292,27 @@ const birds = <Bird>[
       'કળણની ધાર ભીની વનસ્પતિમાં જંતુઓ આપે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in wet grass and mud by day, often roosting with other wagtails',
+      'દિવસે સક્રિય; દિવસે ભીના ઘાસ અને કાદવમાં ખોરાક શોધે છે, ઘણી વાર બીજાં સમાન પક્ષીઓ સાથે રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Walks in wet grass and mud, picking up insects',
+      'ભીના ઘાસ અને કાદવમાં ચાલીને જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Solitary or in small groups', 'એકલું અથવા નાના જૂથમાં'),
+    nest: Label(
+      'Cup nest on the ground in a tuft of grass; usually 4–5 eggs',
+      'ઘાસના ઝુંડમાં જમીન પર વાટકી જેવો માળો; સામાન્ય રીતે 4–5 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flies, beetles, small insects and spiders\nEaten by: adults by sparrowhawks and falcons; eggs and chicks by crows, snakes and cats\nBenefit: eats many flies and other insects, including pests around cattle and crops',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માખી, ભમરા જેવાં જીવડાં, નાનાં જીવજંતુ અને કરોળિયા\nતેને કોણ ખાય છે: પુખ્ત શિકરા અને બાજ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, સાપ અને બિલાડી દ્વારા\nફાયદો: ઘણી માખી અને બીજાં જીવજંતુ ખાય છે, જેમાં ઢોર અને પાક પાસેની જીવાત પણ આવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/51.webp',
     audio: 'assets/audio/51.mp3',
   ),
@@ -3217,6 +4372,27 @@ const birds = <Bird>[
       'ભીનું ઘાસિયું મેદાન અને કિનારા જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in grass and among cattle by day and roosts in flocks in reeds at night',
+      'દિવસે સક્રિય; દિવસે ઘાસ અને ઢોર વચ્ચે ખોરાક શોધે છે અને રાત્રે નેતરમાં ટોળામાં રહે છે',
+    ),
+    foraging: Label(
+      'Walks among grass and cattle, picking up insects they disturb',
+      'ઘાસ અને ઢોરની વચ્ચે ચાલીને તેમનાથી ઊડતાં જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Flocks, often among cattle', 'ટોળામાં, ઘણી વાર ઢોરની વચ્ચે'),
+    nest: Label(
+      'Cup nest on the ground in a tuft of grass; usually 4–6 eggs',
+      'ઘાસના ઝુંડમાં જમીન પર વાટકી જેવો માળો; સામાન્ય રીતે 4–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flies, beetles, small insects and spiders\nEaten by: adults by sparrowhawks and falcons; eggs and chicks by crows, snakes and cats\nBenefit: eats many flies and other insects, including pests around cattle and crops',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માખી, ભમરા જેવાં જીવડાં, નાનાં જીવજંતુ અને કરોળિયા\nતેને કોણ ખાય છે: પુખ્ત શિકરા અને બાજ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, સાપ અને બિલાડી દ્વારા\nફાયદો: ઘણી માખી અને બીજાં જીવજંતુ ખાય છે, જેમાં ઢોર અને પાક પાસેની જીવાત પણ આવે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/52.webp',
     audio: 'assets/audio/52.mp3',
   ),
@@ -3276,6 +4452,27 @@ const birds = <Bird>[
       'બરુના ઝુંડ અને કળણ આશ્રય અને શિકાર માટેનું રહેઠાણ આપે છે.',
     ),
     flyingRange: Label('approx. 35–50 km/h', 'આશરે 35–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hunts by flying low over reeds in the morning and afternoon and roosts in reed beds',
+      'દિવસે સક્રિય; સવારે અને બપોર પછી નેતર પર નીચે ઊડીને શિકાર કરે છે અને નેતરમાં રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Flies low over reeds and fields, then drops onto prey',
+      'નેતર અને ખેતરો પર નીચે ઊડે છે અને શિકાર પર ઝપટ મારે છે',
+    ),
+    social: Label('Solitary or in pairs', 'એકલું અથવા જોડીમાં'),
+    nest: Label(
+      'Platform of reeds in dense reed beds; usually 4–5 eggs',
+      'ગાઢ નેતરમાં નેતરનો મંચ; સામાન્ય રીતે 4–5 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Top predator\nFeeds on: small mammals, birds, eggs, frogs and insects\nEaten by: adults have few enemies; eggs and chicks by foxes and crows\nBenefit: controls rodents and removes weak or sick animals',
+      'ભૂમિકા: ટોચનો શિકારી\nખોરાક: નાનાં સસ્તન પ્રાણી, પક્ષી, ઈંડાં, દેડકા અને જીવજંતુ\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં શિયાળ અને કાગડા દ્વારા\nફાયદો: ઉંદર પર નિયંત્રણ રાખે છે અને નબળાં કે બીમાર પ્રાણીઓને દૂર કરે છે',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, flying over reeds and open fields',
+      'સવારે અને મોડી બપોરે, નેતર અને ખુલ્લાં ખેતરો પર ઊડતાં',
+    ),
     photo: 'assets/birds/53.webp',
     audio: 'assets/audio/53.mp3',
   ),
@@ -3332,6 +4529,27 @@ const birds = <Bird>[
       'નજીકના ખુલ્લા ખેતરો ઋતુ પ્રમાણે ખોરાક માટે જંતુઓ પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 55–70 km/h', 'આશરે 55–70 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds in flocks by day and gathers in large roosts in trees or reeds at night',
+      'દિવસે સક્રિય; દિવસે ટોળામાં ખોરાક શોધે છે અને રાત્રે ઝાડ કે નેતરમાં મોટા ટોળામાં ભેગાં થાય છે',
+    ),
+    foraging: Label(
+      'Feeds in flocks on locusts and grasshoppers; also eats fruit',
+      'ટોળામાં તીડ અને તીતીઘોડા ખાય છે; ફળો પણ ખાય છે',
+    ),
+    social: Label('Large flocks', 'મોટાં ટોળાં'),
+    nest: Label(
+      'Nest in rock crevices, in large colonies; usually 4–6 eggs',
+      'ખડકની તિરાડોમાં માળો, મોટી વસાહતમાં; સામાન્ય રીતે 4–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Omnivore (eats plants and animals)\nFeeds on: locusts, grasshoppers and other insects, plus fruit and nectar\nEaten by: adults by falcons and other birds of prey; eggs and chicks by snakes and crows\nBenefit: eats locusts and grasshoppers, helping control crop pests',
+      'ભૂમિકા: સર્વભક્ષી (વનસ્પતિ અને પ્રાણીઓ બંને ખાય છે)\nખોરાક: તીડ, તીતીઘોડા અને બીજાં જીવજંતુ, સાથે ફળ અને ફૂલોનો રસ\nતેને કોણ ખાય છે: પુખ્ત બાજ અને બીજાં શિકારી પક્ષીઓ દ્વારા; ઈંડાં અને બચ્ચાં સાપ અને કાગડા દ્વારા\nફાયદો: તીડ અને તીતીઘોડા ખાય છે, જે પાકની જીવાત પર નિયંત્રણ રાખે છે',
+    ),
+    bestTime: Label(
+      'Early morning (about 6:30–9:00) and late afternoon',
+      'વહેલી સવારે (લગભગ 6:30–9:00) અને મોડી બપોરે',
+    ),
     photo: 'assets/birds/54.webp',
     audio: 'assets/audio/54.mp3',
   ),
@@ -3388,6 +4606,27 @@ const birds = <Bird>[
       'કળણનું પાણી જંતુઓ અને નાની માછલીઓ પૂરી પાડે છે.',
     ),
     flyingRange: Label('approx. 30–45 km/h', 'આશરે 30–45 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; flies low over marshes hunting insects by day and rests in groups',
+      'દિવસે સક્રિય; દિવસે ભીની જમીન પર નીચે ઊડીને જીવજંતુ પકડે છે અને જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Flies low over marshes, dipping to snatch insects and small fish',
+      'ભીની જમીન પર નીચે ઊડીને જીવજંતુ અને નાની માછલી ઝડપે છે',
+    ),
+    social: Label('Flocks', 'ટોળામાં'),
+    nest: Label(
+      'Floating nest of plants on marsh water, in colonies; usually 2–3 eggs',
+      'ભીની જમીનના પાણી પર વનસ્પતિનો તરતો માળો, વસાહતમાં; સામાન્ય રીતે 2–3 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flying insects, with some tadpoles and small fish\nEaten by: adults by falcons and harriers; eggs and chicks by gulls, crows and snakes\nBenefit: eats many mosquitoes, midges and other insects over the water',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: ઊડતાં જીવજંતુ, સાથે થોડાં નાનાં દેડકાં-બચ્ચાં અને નાની માછલી\nતેને કોણ ખાય છે: પુખ્ત બાજ અને ખેરખટ્ટા દ્વારા; ઈંડાં અને બચ્ચાં ગલ, કાગડા અને સાપ દ્વારા\nફાયદો: પાણી પર ઘણા મચ્છર, ઝીણી માખી અને બીજાં જીવજંતુ ખાય છે',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, when insects are active over water',
+      'સવારે અને મોડી બપોરે, જ્યારે પાણી પર જીવજંતુ સક્રિય હોય છે',
+    ),
     photo: 'assets/birds/55.webp',
     audio: 'assets/audio/55.mp3',
   ),
@@ -3447,6 +4686,30 @@ const birds = <Bird>[
       'ભીની જમીન ઉપરનું ખુલ્લું આકાશ ઊડતા જંતુઓ આપે છે.',
     ),
     flyingRange: Label('approx. 30–45 km/h', 'આશરે 30–45 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds on the wing for most of the day and gathers in large roosts in reeds at night',
+      'દિવસે સક્રિય; મોટા ભાગનો દિવસ ઊડતાં ખોરાક પકડે છે અને રાત્રે નેતરમાં મોટા ટોળામાં ભેગાં થાય છે',
+    ),
+    foraging: Label(
+      'Catches insects in flight, low over water and fields',
+      'પાણી અને ખેતરો પર નીચે ઊડતાં હવામાં જીવજંતુ પકડે છે',
+    ),
+    social: Label(
+      'Flocks, often perched on wires',
+      'ટોળામાં, ઘણી વાર તાર પર બેઠેલાં',
+    ),
+    nest: Label(
+      'Mud cup stuck to a beam or wall, usually on buildings; usually 4–5 eggs',
+      'બીમ કે દીવાલ પર ચોંટાડેલો માટીનો વાટકી જેવો માળો, સામાન્ય રીતે મકાનો પર; સામાન્ય રીતે 4–5 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: flying insects such as flies, beetles and mosquitoes\nEaten by: adults by falcons and sparrowhawks; eggs and chicks by snakes and crows\nBenefit: eats large numbers of mosquitoes and crop pests',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: માખી, ભમરા જેવાં જીવડાં અને મચ્છર જેવાં ઊડતાં જીવજંતુ\nતેને કોણ ખાય છે: પુખ્ત બાજ અને શિકરા દ્વારા; ઈંડાં અને બચ્ચાં સાપ અને કાગડા દ્વારા\nફાયદો: મચ્છર અને પાકની જીવાત મોટી સંખ્યામાં ખાય છે',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, when insects are active over water',
+      'સવારે અને મોડી બપોરે, જ્યારે પાણી પર જીવજંતુ સક્રિય હોય છે',
+    ),
     photo: 'assets/birds/56.webp',
     audio: 'assets/audio/56.mp3',
   ),
@@ -3509,6 +4772,27 @@ const birds = <Bird>[
       'ભીની જમીનના કિનારા નાના પ્રાણીઓના શિકાર માટેનું રહેઠાણ આપે છે.',
     ),
     flyingRange: Label('approx. 40–50 km/h', 'આશરે 40–50 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hunts from perches and in soaring flight by day and roosts in trees',
+      'દિવસે સક્રિય; દિવસે ડાળી પરથી અને ઊંચે ઊડતાં શિકાર કરે છે અને ઝાડ પર રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Hunts from a perch or in low flight; also steals food from other birds',
+      'ડાળી પરથી અથવા નીચે ઊડીને શિકાર કરે છે; બીજાં પક્ષીઓનો શિકાર પણ આંચકી લે છે',
+    ),
+    social: Label('Solitary or in pairs', 'એકલું અથવા જોડીમાં'),
+    nest: Label(
+      'Large stick nest in tall forest trees; usually 2 eggs',
+      'જંગલનાં ઊંચાં ઝાડ પર લાકડાંનો મોટો માળો; સામાન્ય રીતે 2 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Top predator\nFeeds on: small mammals, waterbirds, frogs and reptiles\nEaten by: adults have almost no natural enemies; eggs and chicks may be lost to crows and other eagles\nBenefit: controls rodents and removes weak or sick animals; a sign of a healthy wetland',
+      'ભૂમિકા: ટોચનો શિકારી\nખોરાક: નાનાં સસ્તન પ્રાણી, જળપક્ષીઓ, દેડકા અને સરીસૃપ\nતેને કોણ ખાય છે: પુખ્તને લગભગ કોઈ કુદરતી દુશ્મન નથી; ઈંડાં અને બચ્ચાં કાગડા અને બીજા ગરુડ લઈ જઈ શકે છે\nફાયદો: ઉંદર પર નિયંત્રણ રાખે છે અને નબળાં કે બીમાર પ્રાણીઓને દૂર કરે છે; સ્વસ્થ ભીની જમીનની નિશાની',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, flying over reeds and open fields',
+      'સવારે અને મોડી બપોરે, નેતર અને ખુલ્લાં ખેતરો પર ઊડતાં',
+    ),
     photo: 'assets/birds/57.webp',
     audio: 'assets/audio/57.mp3',
   ),
@@ -3568,6 +4852,27 @@ const birds = <Bird>[
       'છીછરા તળાવો અને કાદવવાળી ધાર જળચર અપૃષ્ઠવંશી જીવો પૂરા પાડે છે.',
     ),
     flyingRange: Label('approx. 40–55 km/h', 'આશરે 40–55 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; feeds alone on muddy pool edges by day and rests alone or in small groups at night',
+      'દિવસે સક્રિય; દિવસે તળાવોના કાદવિયા કિનારે એકલું ખોરાક શોધે છે અને રાત્રે એકલું કે નાના જૂથમાં આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Wades in shallow water, picking insects from the mud and water\'s edge',
+      'છીછરા પાણીમાં ચાલીને કાદવ અને કિનારેથી જીવજંતુ ચૂંટે છે',
+    ),
+    social: Label('Usually solitary', 'સામાન્ય રીતે એકલું'),
+    nest: Label(
+      'Old nest of another bird in a tree; usually 4 eggs',
+      'ઝાડ પર બીજા પક્ષીનો જૂનો માળો; સામાન્ય રીતે 4 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Secondary consumer (eats animals)\nFeeds on: worms, insects and their larvae, snails and small crustaceans\nEaten by: adults by falcons, harriers and eagles; eggs and chicks by crows, foxes and gulls\nBenefit: keeps mud-living worms and insect larvae in check; healthy flocks show rich mudflats',
+      'ભૂમિકા: દ્વિતીય ભક્ષક (પ્રાણીઓ ખાનાર)\nખોરાક: કૃમિ, જીવજંતુ અને તેની ઇયળ, શંખલા અને નાનાં કવચધારી જીવ\nતેને કોણ ખાય છે: પુખ્ત બાજ, ખેરખટ્ટા અને ગરુડ દ્વારા; ઈંડાં અને બચ્ચાં કાગડા, શિયાળ અને ગલ દ્વારા\nફાયદો: કાદવમાં રહેતા કૃમિ અને જીવાતની ઇયળને કાબૂમાં રાખે છે; તંદુરસ્ત ટોળાં સમૃદ્ધ કાદવિયા કિનારા દર્શાવે છે',
+    ),
+    bestTime: Label(
+      'Early morning, when the mud flats are busy and the light is soft',
+      'વહેલી સવારે, જ્યારે કાદવિયા કિનારે ચહલપહલ હોય છે અને પ્રકાશ નરમ હોય છે',
+    ),
     photo: 'assets/birds/58.webp',
     audio: 'assets/audio/58.mp3',
   ),
@@ -3630,6 +4935,27 @@ const birds = <Bird>[
       'ખુલ્લા પાણીની આરામની જગ્યા પાસે નજીકનું ઘાસ અને પાક ખોરાક આપે છે.',
     ),
     flyingRange: Label('approx. 55–75 km/h', 'આશરે 55–75 કિમી/કલાક'),
+    activity: Label(
+      'Active day and night; grazes mostly at dawn, dusk and at night and rests on water by day',
+      'દિવસ અને રાત્રે સક્રિય; મોટે ભાગે સવારે, સાંજે અને રાત્રે ચરે છે અને દિવસે પાણી પર આરામ કરે છે',
+    ),
+    foraging: Label(
+      'Grazes on grass, shoots and grain in fields and wetlands',
+      'ખેતરો અને ભીની જમીનમાં ઘાસ, કૂંપળો અને અનાજ ચરે છે',
+    ),
+    social: Label('Flocks', 'ટોળામાં'),
+    nest: Label(
+      'Ground nest on lake islands or cliff ledges; usually 3–6 eggs',
+      'તળાવના ટાપુઓ કે ખડકના છજા પર જમીન પરનો માળો; સામાન્ય રીતે 3–6 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Primary consumer (eats plants)\nFeeds on: grass, sedges, roots, shoots and grain\nEaten by: eggs and goslings by foxes, crows and gulls; adults by eagles\nBenefit: spreads seeds in its droppings, and its grazing shapes plant growth',
+      'ભૂમિકા: પ્રથમ ભક્ષક (વનસ્પતિ ખાનાર)\nખોરાક: ઘાસ, ઝાડી-ઘાસ, મૂળ, કૂંપળો અને અનાજ\nતેને કોણ ખાય છે: ઈંડાં અને બચ્ચાં શિયાળ, કાગડા અને ગલ દ્વારા; પુખ્ત ગરુડ દ્વારા\nફાયદો: ચરકમાં બીજ ફેલાવે છે અને તેના ચરવાથી વનસ્પતિની વૃદ્ધિને આકાર મળે છે',
+    ),
+    bestTime: Label(
+      'At dawn and dusk, when flocks fly out to feed or return to roost',
+      'સવારે અને સાંજે, જ્યારે ટોળાં ચરવા જાય છે અથવા રાત્રિવિશ્રામ માટે પાછાં આવે છે',
+    ),
     photo: 'assets/birds/59.webp',
     audio: 'assets/audio/59.mp3',
   ),
@@ -3695,6 +5021,30 @@ const birds = <Bird>[
       'ખુલ્લું ઘાસિયું મેદાન અને ભીની જમીનની ધાર શિકાર માટે નાનો શિકાર આપે છે.',
     ),
     flyingRange: Label('approx. 30–45 km/h', 'આશરે 30–45 કિમી/કલાક'),
+    activity: Label(
+      'Diurnal; hunts low over fields and grass by day and roosts on the ground',
+      'દિવસે સક્રિય; દિવસે ખેતરો અને ઘાસ પર નીચે ઊડીને શિકાર કરે છે અને જમીન પર રાત વિતાવે છે',
+    ),
+    foraging: Label(
+      'Glides low over crops and grass, dropping onto small mammals, birds and insects',
+      'પાક અને ઘાસ પર નીચે ઊડીને નાનાં સસ્તન પ્રાણી, પક્ષી અને જીવજંતુ પર ઝપટ મારે છે',
+    ),
+    social: Label(
+      'Solitary, in pairs, or in loose groups',
+      'એકલું, જોડીમાં અથવા ઢીલાં જૂથમાં',
+    ),
+    nest: Label(
+      'Ground nest in crops or grass; usually 4–5 eggs',
+      'પાક કે ઘાસમાં જમીન પરનો માળો; સામાન્ય રીતે 4–5 ઈંડાં',
+    ),
+    role: Label(
+      'Role: Top predator\nFeeds on: small mammals, birds, eggs, frogs and insects\nEaten by: adults have few enemies; eggs and chicks by foxes and crows\nBenefit: controls rodents and removes weak or sick animals',
+      'ભૂમિકા: ટોચનો શિકારી\nખોરાક: નાનાં સસ્તન પ્રાણી, પક્ષી, ઈંડાં, દેડકા અને જીવજંતુ\nતેને કોણ ખાય છે: પુખ્તને ઓછા દુશ્મન હોય છે; ઈંડાં અને બચ્ચાં શિયાળ અને કાગડા દ્વારા\nફાયદો: ઉંદર પર નિયંત્રણ રાખે છે અને નબળાં કે બીમાર પ્રાણીઓને દૂર કરે છે',
+    ),
+    bestTime: Label(
+      'Morning and late afternoon, flying over reeds and open fields',
+      'સવારે અને મોડી બપોરે, નેતર અને ખુલ્લાં ખેતરો પર ઊડતાં',
+    ),
     photo: 'assets/birds/60.webp',
     audio: 'assets/audio/60.mp3',
   ),

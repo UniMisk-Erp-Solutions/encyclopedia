@@ -48,5 +48,6 @@
 - [docs/vector-loading-picture.md](vector-loading-picture.md): The loading page is now a sharp still picture drawn from the SVG, replacing the animation.
 - [docs/comes-from-icon-and-flying-speed.md](comes-from-icon-and-flying-speed.md): Full Comes From text, a nest icon for breeding season, Godwit wording and the Flying speed heading.
 - [docs/help-card-blur.md](help-card-blur.md): The Help tour card and tips card are solid, with the page behind them blurred.
+- [docs/behaviour-details.md](behaviour-details.md): Six new cards for every bird: activity pattern, foraging, social behavior, nest and eggs, ecological role and best time to spot.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

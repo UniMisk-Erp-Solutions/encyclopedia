@@ -526,6 +526,13 @@
 - **Purpose:** keep attention on the help text.
 - **Interacts with:** `lib/bird_widgets.dart`, `lib/guide.dart` (opens Help after the tour).
 
+## [docs/behaviour-details.md](docs/behaviour-details.md)
+
+- **Covers:** the six behaviour cards added to every bird's About section.
+- **How it works:** `tool/behaviour.json` (copied from the v3 Excel) holds the English and Gujarati text and `tool/behaviour.py` loads it; `tool/gen.py` writes them into `lib/birds_data.dart`; `_DetailsCard` in `lib/bird_widgets.dart` shows them.
+- **Purpose:** tell visitors when and how each bird lives, and when to look for it.
+- **Interacts with:** `lib/birds.dart` (new `Bird` fields), `lib/birds_data.dart`, `tool/gen.py`. Values are general knowledge and unchecked; Gujarati needs a native check; PDFs not regenerated.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.
