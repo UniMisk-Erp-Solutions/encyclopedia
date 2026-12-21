@@ -30,3 +30,7 @@ The text is the project Excel `Nal_Sarovar_60_Updated_Behaviour_Details_v3.xlsx`
 ## Steps
 1. Edit the Excel and copy it into `tool/behaviour.json`.
 2. Run `tool/gen.py` from the scratchpad folder, then `dart format lib`, build and install.
+
+## Update: Ecological role layout
+
+Ecological role is a full-width card, the last one on the page. Each line (Role, Feeds on, Eaten by, Benefit) is on its own line with the topic in bold (`_cellText` in `lib/bird_widgets.dart`). Best time to spot now sits next to Nest and eggs.

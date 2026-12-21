@@ -1227,6 +1227,7 @@ class _BackButton extends StatelessWidget {
     this.buttonKey = const Key('back'),
     this.onTap,
     this.language = false,
+    this.gujarati = false,
   });
 
   final ScrollController scroll;
@@ -1237,6 +1238,9 @@ class _BackButton extends StatelessWidget {
 
   /// Shows the language picture instead of the back arrow.
   final bool language;
+
+  /// The language being read (for the language picture's swap).
+  final bool gujarati;
 
   @override
   Widget build(BuildContext context) {
@@ -1270,8 +1274,9 @@ class _BackButton extends StatelessWidget {
             ),
             IgnorePointer(
               child: language
-                  ? LanguageIcon(
-                      size: 60,
+                  ? SwapLanguageIcon(
+                      gujarati: gujarati,
+                      size: 68,
                       color: Color.lerp(Kiosk.cream, iconColor, t),
                     )
                   : Icon(
@@ -1567,6 +1572,7 @@ class _BirdSheetState extends State<BirdSheet> {
                               scroll: scroll,
                               buttonKey: const Key('sheet-language'),
                               language: true,
+                              gujarati: widget.controller.gujarati,
                               onTap: () => widget.controller.setGujarati(
                                 !widget.controller.gujarati,
                               ),
@@ -1919,6 +1925,42 @@ class _FactsRow extends StatelessWidget {
 
 /// Where it starts, what it eats, how it is doing, size, seasons and habitat:
 /// ten small cards in two columns.
+/// The text of a details card. A value with line breaks (Ecological role) is
+/// shown one line per topic, with the topic ("Role:", "Feeds on:" ...) in bold.
+Widget _cellText(String value) {
+  final base = Kiosk.sans(30, weight: FontWeight.w300, height: 1.3);
+  if (!value.contains('\n')) return Text(value, style: base);
+  final lines = value.split('\n');
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (var i = 0; i < lines.length; i++)
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 14),
+          child: Text.rich(_topicLine(lines[i], base)),
+        ),
+    ],
+  );
+}
+
+TextSpan _topicLine(String line, TextStyle base) {
+  final colon = line.indexOf(': ');
+  if (colon < 0) return TextSpan(text: line, style: base);
+  return TextSpan(
+    style: base,
+    children: [
+      TextSpan(
+        text: line.substring(0, colon + 1),
+        style: base.copyWith(
+          fontWeight: FontWeight.w800,
+          color: Kiosk.brandSubtitle,
+        ),
+      ),
+      TextSpan(text: line.substring(colon + 1)),
+    ],
+  );
+}
+
 class _DetailsCard extends StatelessWidget {
   const _DetailsCard({required this.bird, required this.controller});
 
@@ -1963,10 +2005,7 @@ class _DetailsCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  value,
-                  style: Kiosk.sans(30, weight: FontWeight.w300, height: 1.3),
-                ),
+                _cellText(value),
               ],
             ),
           ),
@@ -2035,14 +2074,14 @@ class _DetailsCard extends StatelessWidget {
         bird.nest.of(gu),
       ),
       (
-        Icons.eco_outlined,
-        c.t('Ecological role', 'પર્યાવરણીય ભૂમિકા'),
-        bird.role.of(gu),
-      ),
-      (
         Icons.schedule,
         c.t('Best time to spot', 'જોવાનો શ્રેષ્ઠ સમય'),
         bird.bestTime.of(gu),
+      ),
+      (
+        Icons.eco_outlined,
+        c.t('Ecological role', 'પર્યાવરણીય ભૂમિકા'),
+        bird.role.of(gu),
       ),
     ];
 

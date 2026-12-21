@@ -533,6 +533,13 @@
 - **Purpose:** tell visitors when and how each bird lives, and when to look for it.
 - **Interacts with:** `lib/birds.dart` (new `Bird` fields), `lib/birds_data.dart`, `tool/gen.py`. Values are general knowledge and unchecked; Gujarati needs a native check; PDFs not regenerated.
 
+## [docs/language-swap-animation.md](docs/language-swap-animation.md)
+
+- **Covers:** the swap animation (circular arrows between the letters, which turn, and sliding letters) on the language button, on the home page and in the bird card.
+- **How it works:** `SwapLanguageIcon` (`lib/theme.dart`) places "A" and "અ" with `AnimatedPositioned`; the home bar (`lib/main.dart`) passes it the current language, so a switch makes one letter slide down and the other up.
+- **Purpose:** show visitors that the language changed.
+- **Interacts with:** `KioskController.gujarati`; the bird card's language button uses the same widget.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

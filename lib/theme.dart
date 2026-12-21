@@ -3,6 +3,7 @@
 // Sizes are in canvas units: the canvas is always 1080 wide, so 1 design px on
 // a 390-pt-wide phone mock-up is about 2.77 units here.
 
+import 'dart:math' show cos, pi, sin;
 import 'dart:ui' show ImageFilter;
 
 import 'package:google_fonts/google_fonts.dart';
@@ -303,6 +304,135 @@ class LanguageIcon extends StatelessWidget {
     filterQuality: FilterQuality.high,
     cacheWidth: 192,
   );
+}
+
+/// The language button's picture: an "A" and the Gujarati letter "અ" with small
+/// circular arrows between them. When the language changes the letters swap
+/// places (the one on top slides down as the other slides up) and the arrows
+/// turn half a circle. [gujarati] is the language being shown.
+class SwapLanguageIcon extends StatefulWidget {
+  const SwapLanguageIcon({
+    super.key,
+    required this.gujarati,
+    this.size = 68,
+    this.color,
+  });
+
+  final bool gujarati;
+  final double size;
+  final Color? color;
+
+  @override
+  State<SwapLanguageIcon> createState() => _SwapLanguageIconState();
+}
+
+class _SwapLanguageIconState extends State<SwapLanguageIcon> {
+  static const _slide = Duration(milliseconds: 520);
+
+  /// Half a turn for every switch, always the same way round.
+  double _turns = 0;
+
+  @override
+  void didUpdateWidget(SwapLanguageIcon old) {
+    super.didUpdateWidget(old);
+    if (old.gujarati != widget.gujarati) _turns += 0.5;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = widget.size;
+    final color = widget.color ?? Kiosk.cream;
+    final letter = size * 0.46;
+    final low = size - letter;
+    final gujarati = widget.gujarati;
+    Widget glyph(String text) => SizedBox.square(
+      dimension: letter,
+      child: FittedBox(
+        child: Text(
+          text,
+          style: Kiosk.sans(40, color: color, weight: FontWeight.w800),
+        ),
+      ),
+    );
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: AnimatedRotation(
+              turns: _turns,
+              duration: _slide,
+              curve: Curves.easeInOutCubic,
+              child: CustomPaint(painter: _CycleArrows(color)),
+            ),
+          ),
+          // English on top and Gujarati below, or the other way round.
+          AnimatedPositioned(
+            duration: _slide,
+            curve: Curves.easeInOutCubic,
+            left: 0,
+            top: gujarati ? low : 0,
+            child: glyph('A'),
+          ),
+          AnimatedPositioned(
+            duration: _slide,
+            curve: Curves.easeInOutCubic,
+            right: 0,
+            top: gujarati ? 0 : low,
+            child: glyph('અ'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Two small curved arrows chasing each other round a circle, in the middle
+/// of the button (between the two letters).
+class _CycleArrows extends CustomPainter {
+  const _CycleArrows(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final width = size.width * 0.05;
+    final radius = size.width * 0.125;
+    final centre = size.center(Offset.zero);
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round;
+    final fill = Paint()..color = color;
+    const sweep = 2.3; // radians, a bit less than half a circle
+    for (final start in [-2.6, pi - 2.6]) {
+      canvas.drawArc(
+        Rect.fromCircle(center: centre, radius: radius),
+        start,
+        sweep,
+        false,
+        line,
+      );
+      // Arrow head at the end of the arc, pointing along it.
+      final end = start + sweep;
+      final tip = centre + Offset(cos(end), sin(end)) * radius;
+      final along = Offset(-sin(end), cos(end));
+      final out = Offset(cos(end), sin(end));
+      final head = width * 2.0;
+      canvas.drawPath(
+        Path()
+          ..moveTo(tip.dx + along.dx * head, tip.dy + along.dy * head)
+          ..lineTo(tip.dx + out.dx * head * 0.75, tip.dy + out.dy * head * 0.75)
+          ..lineTo(tip.dx - out.dx * head * 0.75, tip.dy - out.dy * head * 0.75)
+          ..close(),
+        fill,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CycleArrows old) => old.color != color;
 }
 
 class GlassCircle extends StatelessWidget {

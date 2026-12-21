@@ -49,5 +49,6 @@
 - [docs/comes-from-icon-and-flying-speed.md](comes-from-icon-and-flying-speed.md): Full Comes From text, a nest icon for breeding season, Godwit wording and the Flying speed heading.
 - [docs/help-card-blur.md](help-card-blur.md): The Help tour card and tips card are solid, with the page behind them blurred.
 - [docs/behaviour-details.md](behaviour-details.md): Six new cards for every bird: activity pattern, foraging, social behavior, nest and eggs, ecological role and best time to spot.
+- [docs/language-swap-animation.md](language-swap-animation.md): The A and Gujarati letter on the language button swap places and the circular arrows between them turn when the language changes.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.

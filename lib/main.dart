@@ -443,7 +443,7 @@ class _Header extends StatelessWidget {
             GlassCircle(
               key: const Key('language'),
               onTap: () => c.setGujarati(!c.gujarati),
-              child: const LanguageIcon(size: 68),
+              child: SwapLanguageIcon(gujarati: c.gujarati, size: 68),
             ),
           ),
           const SizedBox(width: 20),
