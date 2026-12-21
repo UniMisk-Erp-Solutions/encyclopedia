@@ -1210,6 +1210,8 @@ void openHelpSheet(BuildContext context, KioskController controller) {
           ),
           child: Text(c.t('Got it', 'સમજાયું')),
         ),
+        const SizedBox(height: 36),
+        const PoweredBy(),
       ],
     ),
   );
@@ -1724,6 +1726,8 @@ class _BirdSheetState extends State<BirdSheet> {
             _FunFact(bird: bird, controller: c),
             const SizedBox(height: 48),
             _QrCard(bird: bird, controller: c),
+            const SizedBox(height: 56),
+            const PoweredBy(),
           ],
         ),
       ),

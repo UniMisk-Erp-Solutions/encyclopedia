@@ -326,6 +326,8 @@ class _StaffSettings extends StatelessWidget {
                 style: Kiosk.sans(38, color: _danger, weight: FontWeight.w600),
               ),
             ),
+            const SizedBox(height: 36),
+            const PoweredBy(),
           ],
         );
       },

@@ -540,6 +540,13 @@
 - **Purpose:** show visitors that the language changed.
 - **Interacts with:** `KioskController.gujarati`; the bird card's language button uses the same widget.
 
+## [docs/powered-by-footer.md](docs/powered-by-footer.md)
+
+- **Covers:** the "POWERED BY BYTEOSAURUS | © 2026" line at the end of pages.
+- **How it works:** the `PoweredBy` widget (`lib/theme.dart`) is the last item of the home list (`lib/main.dart`), the bird page (`lib/bird_widgets.dart`), the Help card and the staff settings (`lib/settings.dart`).
+- **Purpose:** credit the maker on every page, as on the start screen.
+- **Interacts with:** the theme colours (`Kiosk.cream`); pop-ups such as filters and the exit question do not show it.
+
 ## [CLAUDE.md](CLAUDE.md)
 
 - **Covers:** the mandatory documentation rule.

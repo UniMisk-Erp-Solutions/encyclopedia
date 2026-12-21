@@ -435,6 +435,24 @@ class _CycleArrows extends CustomPainter {
   bool shouldRepaint(_CycleArrows old) => old.color != color;
 }
 
+/// "POWERED BY BYTEOSAURUS | © 2026", the small line at the end of every page.
+class PoweredBy extends StatelessWidget {
+  const PoweredBy({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Text(
+      'POWERED BY BYTEOSAURUS  |  © 2026',
+      textAlign: TextAlign.center,
+      style: Kiosk.sans(
+        26,
+        color: Kiosk.cream.withValues(alpha: 0.6),
+        weight: FontWeight.w400,
+      ).copyWith(letterSpacing: 3.2),
+    ),
+  );
+}
+
 class GlassCircle extends StatelessWidget {
   const GlassCircle({
     super.key,

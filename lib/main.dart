@@ -794,6 +794,9 @@ class _HomeTabState extends State<HomeTab> {
                     // top (see _PinnedBar) so they can stay at the top.
                     const SizedBox(height: 48 + controlsHeight + 40),
                     BirdGrid(controller: c),
+                    const SizedBox(height: 56),
+                    const PoweredBy(),
+                    const SizedBox(height: 24),
                     // Room for the Gujarati keyboard, so the last birds can be
                     // scrolled above it.
                     if (c.gujaratiKeyboard)
