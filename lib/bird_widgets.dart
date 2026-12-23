@@ -2,9 +2,12 @@
 // grid), the bird card and the glass sheets (Filter, Help, bird details).
 
 import 'dart:convert' show utf8;
+import 'dart:math' show min;
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 
@@ -13,6 +16,8 @@ import 'bird_audio.dart';
 import 'birds.dart';
 import 'guide.dart';
 import 'kiosk_controller.dart';
+import 'bird_card_html.dart';
+import 'open_html.dart';
 import 'pdf_link.dart';
 import 'theme.dart';
 
@@ -375,17 +380,6 @@ class _MenuCard extends StatelessWidget {
                       value: 'language',
                       icon: Icons.translate,
                       label: c.gujarati ? 'English' : 'ગુજરાતી',
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 28,
-                        vertical: 4,
-                      ),
-                      child: Divider(
-                        height: 2,
-                        thickness: 1.5,
-                        color: Kiosk.edge(0.14),
-                      ),
                     ),
                     _MenuRow(
                       value: 'home',
@@ -782,6 +776,8 @@ class BirdCard extends StatelessWidget {
                     label: bird.status.label.of(c.gujarati),
                     fontSize: 30 * k,
                     height: 70 * k,
+                    // No backdrop blur: 60 cards would mean 60 blur layers.
+                    blur: 0,
                   ),
                 ),
                 Positioned(
@@ -834,7 +830,10 @@ Future<T?> showGlassSheet<T>(
   WidgetBuilder builder, {
   bool focus = false,
 }) {
-  const constraints = BoxConstraints(maxWidth: 1080);
+  // 1080 on a phone; wider on a desktop window (the canvas is wider there).
+  final constraints = BoxConstraints(
+    maxWidth: min(MediaQuery.sizeOf(context).width, 1500),
+  );
   Widget sheet(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return ClipRRect(
@@ -1079,9 +1078,19 @@ class _Choice extends StatelessWidget {
                   Icon(Icons.check, size: 36, color: color),
                   const SizedBox(width: 10),
                 ],
-                Text(
-                  label,
-                  style: Kiosk.sans(33, color: color, weight: FontWeight.w500),
+                // Shrinks with an ellipsis if a long label is wider than the
+                // sheet (phones).
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Kiosk.sans(
+                      33,
+                      color: color,
+                      weight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -1379,6 +1388,11 @@ class _MoreBelowState extends State<_MoreBelow>
 /// How much of the screen the bird sheet covers when it opens.
 const _sheetStart = 0.68;
 
+/// On a wide (desktop) window the sheet opens almost full height and fully
+/// solid, so the details are easy to read.
+const _wideCanvas = 1300.0;
+const _sheetStartWide = 0.92;
+
 /// Opens the bird's details as a glass sheet that slides up from the bottom
 /// over whatever is on screen. Dragging it up makes it full screen; back (or
 /// dragging it down) closes it and leaves the list exactly where it was.
@@ -1387,6 +1401,7 @@ void openBirdSheet(
   Bird bird,
   KioskController controller,
 ) {
+  final wide = MediaQuery.sizeOf(context).width > _wideCanvas;
   FocusScope.of(context).unfocus();
   Guide.instance.birdOpened();
   // Once the sheet is up, add the rest of the birds behind it.
@@ -1396,7 +1411,13 @@ void openBirdSheet(
   navigator
       .push(
         _BlurredSheetRoute<void>(
-          builder: (_) => BirdSheet(bird: bird, controller: controller),
+          // On a wide window the sheet is solid, so its blurs (the sheet and
+          // every card in it) are switched off: they only slowed scrolling.
+          builder: (_) {
+            final sheet = BirdSheet(bird: bird, controller: controller);
+            return wide ? NoBlur(child: sheet) : sheet;
+          },
+          blurBackdrop: !wide,
           capturedThemes: InheritedTheme.capture(
             from: context,
             to: navigator.context,
@@ -1406,12 +1427,14 @@ void openBirdSheet(
             localizations.bottomSheetLabel,
           ),
           isScrollControlled: true,
-          constraints: const BoxConstraints(maxWidth: 1080),
+          constraints: BoxConstraints(
+            maxWidth: min(MediaQuery.sizeOf(context).width, 1500),
+          ),
           backgroundColor: Colors.transparent,
           elevation: 0,
           // A low-end phone cannot blur, so it dims more instead.
           modalBarrierColor: Colors.black.withValues(
-            alpha: Kiosk.lite ? 0.6 : 0.3,
+            alpha: Kiosk.lite ? 0.6 : (wide ? 0.78 : 0.3),
           ),
         ),
       )
@@ -1433,15 +1456,19 @@ class _BlurredSheetRoute<T> extends ModalBottomSheetRoute<T> {
     super.elevation,
     super.modalBarrierColor,
     this.blurOnLite = false,
+    this.blurBackdrop = true,
   });
 
   /// A heavy blur, on low-end phones too (the Help card).
   final bool blurOnLite;
 
+  /// Blur the page behind the sheet. Off on wide windows (a plain dim instead).
+  final bool blurBackdrop;
+
   @override
   Widget buildModalBarrier() {
     final barrier = super.buildModalBarrier();
-    if (Kiosk.lite && !blurOnLite) return barrier;
+    if ((Kiosk.lite || !blurBackdrop) && !blurOnLite) return barrier;
     final strength = blurOnLite ? 40.0 : 14.0;
     return AnimatedBuilder(
       animation: animation!,
@@ -1470,6 +1497,21 @@ class BirdSheet extends StatefulWidget {
 class _BirdSheetState extends State<BirdSheet> {
   /// How much of the screen the sheet covers (0 to 1).
   final _extent = ValueNotifier<double>(_sheetStart);
+  double _start = _sheetStart;
+  bool _wide = false;
+  bool _sized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_sized) return;
+    _sized = true;
+    _wide = MediaQuery.sizeOf(context).width > _wideCanvas;
+    if (_wide) {
+      _start = _sheetStartWide;
+      _extent.value = _start;
+    }
+  }
 
   @override
   void dispose() {
@@ -1488,11 +1530,11 @@ class _BirdSheetState extends State<BirdSheet> {
       },
       child: DraggableScrollableSheet(
         expand: false,
-        initialChildSize: _sheetStart,
+        initialChildSize: _start,
         minChildSize: 0.3,
         maxChildSize: 1,
         snap: true,
-        snapSizes: const [_sheetStart],
+        snapSizes: [_start],
         builder: (context, scroll) => ValueListenableBuilder<double>(
           valueListenable: _extent,
           // Near full screen, the corners square off and the content moves
@@ -1503,13 +1545,14 @@ class _BirdSheetState extends State<BirdSheet> {
             // behind no longer shows through the top.
             // Mostly solid (a little see-through) at half height, so the page behind does not
             // show through; the frosted blur is kept.
-            final solid =
-                0.75 +
-                0.25 *
-                    ((extent - _sheetStart) / (0.94 - _sheetStart)).clamp(
-                      0.0,
-                      1.0,
-                    );
+            final solid = _wide
+                ? 1.0
+                : 0.75 +
+                      0.25 *
+                          ((extent - _sheetStart) / (0.94 - _sheetStart)).clamp(
+                            0.0,
+                            1.0,
+                          );
             // The whole sheet is what the guided tour's swipe step shows.
             return guideTarget(
               GuideTarget.sheet,
@@ -1615,6 +1658,8 @@ class _BirdSheetState extends State<BirdSheet> {
     final c = widget.controller;
     final gu = c.gujarati;
     final migratory = bird.status == Status.migratory;
+    // A phone canvas is narrower, so the header is scaled down to fit.
+    final narrow = MediaQuery.sizeOf(context).width < 1000;
 
     return [
       const SizedBox(height: 28),
@@ -1646,7 +1691,7 @@ class _BirdSheetState extends State<BirdSheet> {
                     // names. Line height leaves room for g, p, y and
                     // Gujarati marks.
                     style: Kiosk.serif(
-                      76,
+                      narrow ? 58 : 76,
                       weight: FontWeight.w600,
                       height: 1.2,
                     ),
@@ -1668,8 +1713,8 @@ class _BirdSheetState extends State<BirdSheet> {
             ),
             const SizedBox(width: 20),
             SizedBox(
-              width: 440,
-              height: 400,
+              width: narrow ? 290 : 440,
+              height: narrow ? 264 : 400,
               child: Image.asset(
                 bird.photo,
                 fit: BoxFit.contain,
@@ -1725,7 +1770,12 @@ class _BirdSheetState extends State<BirdSheet> {
             const SizedBox(height: 48),
             _FunFact(bird: bird, controller: c),
             const SizedBox(height: 48),
-            _QrCard(bird: bird, controller: c),
+            // On the web the visitor is already on their own device, so a
+            // download button replaces the kiosk's QR code.
+            if (kIsWeb)
+              _DownloadCard(bird: bird, controller: c)
+            else
+              _QrCard(bird: bird, controller: c),
             const SizedBox(height: 56),
             const PoweredBy(),
           ],
@@ -1853,7 +1903,10 @@ class _FactsRow extends StatelessWidget {
     final c = controller;
     final gu = c.gujarati;
 
-    Widget fact(IconData icon, String title, String value) => Expanded(
+    final narrow = MediaQuery.sizeOf(context).width < 1000;
+
+    Widget fact(IconData icon, String title, String value) => _maybeExpanded(
+      expand: !narrow,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1896,36 +1949,55 @@ class _FactsRow extends StatelessWidget {
       color: Kiosk.edge(0.18),
     );
 
+    final facts = <Widget>[
+      fact(
+        Icons.calendar_month_outlined,
+        c.t('Arrives', 'આવે છે'),
+        bird.arrives.of(gu),
+      ),
+      fact(
+        Icons.location_on_outlined,
+        c.t('Comes From', 'ક્યાંથી આવે'),
+        _comesFrom(bird, gu),
+      ),
+      fact(
+        Icons.straighten,
+        c.t('Distance', 'અંતર'),
+        bird.distance.of(gu).split('(').first.trim(),
+      ),
+    ];
     return Glass(
       tint: 0.08,
       radius: 60,
       padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 34),
-      child: Row(
-        // Headings line up even when one value runs to more lines.
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          fact(
-            Icons.calendar_month_outlined,
-            c.t('Arrives', 'આવે છે'),
-            bird.arrives.of(gu),
-          ),
-          divider(),
-          fact(
-            Icons.location_on_outlined,
-            c.t('Comes From', 'ક્યાંથી આવે'),
-            _comesFrom(bird, gu),
-          ),
-          divider(),
-          fact(
-            Icons.straighten,
-            c.t('Distance', 'અંતર'),
-            bird.distance.of(gu).split('(').first.trim(),
-          ),
-        ],
-      ),
+      child: narrow
+          // On a phone the three facts are stacked, so none is squeezed.
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < facts.length; i++) ...[
+                  if (i > 0)
+                    Container(
+                      height: 1.5,
+                      margin: const EdgeInsets.symmetric(vertical: 22),
+                      color: Kiosk.edge(0.18),
+                    ),
+                  facts[i],
+                ],
+              ],
+            )
+          : Row(
+              // Headings line up even when one value runs to more lines.
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [facts[0], divider(), facts[1], divider(), facts[2]],
+            ),
     );
   }
 }
+
+/// [Expanded] inside a row; plain in a column (where Expanded would stretch).
+Widget _maybeExpanded({required bool expand, required Widget child}) =>
+    expand ? Expanded(child: child) : child;
 
 /// Where it starts, what it eats, how it is doing, size, seasons and habitat:
 /// ten small cards in two columns.
@@ -2274,6 +2346,133 @@ class _QrCard extends StatelessWidget {
               color: Kiosk.cream,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Web version of the QR card: download this bird's PDF directly, or copy its
+/// link to share.
+class _DownloadCard extends StatefulWidget {
+  const _DownloadCard({required this.bird, required this.controller});
+
+  final Bird bird;
+  final KioskController controller;
+
+  @override
+  State<_DownloadCard> createState() => _DownloadCardState();
+}
+
+class _DownloadCardState extends State<_DownloadCard> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: pdfUrl(widget.bird.number)));
+    if (!mounted) return;
+    setState(() => _copied = true);
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (mounted) setState(() => _copied = false);
+  }
+
+  /// Opens the bird card (English, then Gujarati) ready to save as a PDF.
+  void _download() {
+    final bird = widget.bird;
+    openHtmlPage(
+      birdCardHtml(
+        bird,
+        assetBase: Uri.base.resolve('assets/').toString(),
+        comesFromEn: _comesFrom(bird, false),
+        comesFromGu: _comesFrom(bird, true),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return Glass(
+      mint: true,
+      tint: 0.1,
+      radius: 56,
+      padding: const EdgeInsets.all(40),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 96,
+                height: 96,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Kiosk.edge(0.4), width: 1.5),
+                ),
+                child: Icon(
+                  Icons.file_download_outlined,
+                  size: 52,
+                  color: Kiosk.cream,
+                ),
+              ),
+              const SizedBox(width: 28),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      c.t('Download Bird Card', 'બર્ડ કાર્ડ ડાઉનલોડ કરો'),
+                      style: Kiosk.sans(
+                        42,
+                        weight: FontWeight.w700,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      c.t(
+                        'Save offline details & field guide as a PDF',
+                        'ઑફલાઇન માહિતી અને ફીલ્ડ ગાઇડ PDF તરીકે સાચવો',
+                      ),
+                      style: Kiosk.sans(
+                        28,
+                        color: Kiosk.heroSubtitle,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          // Full width, one under the other, so the labels always fit on a
+          // phone.
+          SizedBox(
+            width: double.infinity,
+            child: GlassPill(
+              label: c.t('Download PDF', 'PDF ડાઉનલોડ'),
+              icon: Icons.file_download_outlined,
+              fontSize: 32,
+              height: 90,
+              highlighted: true,
+              onTap: _download,
+            ),
+          ),
+          if (pdfFileIds.containsKey(widget.bird.number)) ...[
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: GlassPill(
+                label: _copied
+                    ? c.t('Link copied', 'લિંક કૉપિ થઈ')
+                    : c.t('Copy link', 'લિંક કૉપિ કરો'),
+                icon: _copied ? Icons.check : Icons.link,
+                fontSize: 32,
+                height: 90,
+                onTap: _copy,
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Byteosaurus - Nal Sarovar Bird Sanctuary encyclopedia: explore the birds in English and Gujarati.">
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -35,16 +35,45 @@
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="nal_sarovar_kiosk">
+  <meta name="apple-mobile-web-app-title" content="byteosaurus">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>nal_sarovar_kiosk</title>
+  <title>Byteosaurus | Nal Sarovar Birds</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Start fetching the hero photo while the app code downloads. -->
+  <link rel="preload" as="image" href="assets/assets/images/nal_sarovar_sunset.jpg">
+
+  <!-- Launch picture: shows at once, before any app code has loaded, in the
+       same cream colour as the app's own loading screen. Removed by the
+       script below on the first app frame. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #fcf2dc; }
+    #launch {
+      position: fixed; inset: 0; z-index: 10; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 42%, #ffe3a2 0%, #fff0cd 55%, #fcf2dc 100%);
+      color: #07400f; font-family: Georgia, 'Times New Roman', serif;
+      text-align: center; transition: opacity .5s ease;
+    }
+    #launch b { font-size: clamp(34px, 7vw, 64px); letter-spacing: .04em; font-weight: 700; }
+    #launch span { margin-top: 14px; font: 600 clamp(12px, 2vw, 18px) sans-serif; letter-spacing: .3em; }
+  </style>
+
 </head>
 <body>
+  <div id="launch"><b>Nal Sarovar</b><span>BIRD SANCTUARY</span></div>
+  <script>
+    window.addEventListener("flutter-first-frame", function () {
+      var el = document.getElementById("launch");
+      if (!el) return;
+      el.style.opacity = "0";
+      setTimeout(function () { el.remove(); }, 600);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

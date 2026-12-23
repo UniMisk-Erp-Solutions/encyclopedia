@@ -7,14 +7,13 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'bird_widgets.dart';
-import 'exit_dialog.dart';
 import 'gujarati_keyboard.dart';
 import 'guide.dart';
-import 'idle.dart';
 import 'kiosk_controller.dart';
 import 'loading_screen.dart';
-import 'settings.dart';
+import 'perf_guard.dart';
 import 'prefs.dart';
+import 'settings.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -33,6 +32,8 @@ Future<void> main() async {
   // The loading picture is light in both themes, so the bars match it first.
   SystemChrome.setSystemUIOverlayStyle(_overlayStyle(true));
   runApp(const KioskApp());
+  // After the loading picture, watch for a slow computer.
+  Future.delayed(const Duration(seconds: 3), PerfGuard.start);
 }
 
 /// Status and navigation bar icons: light on the dark theme, dark on light.
@@ -47,17 +48,24 @@ SystemUiOverlayStyle _overlayStyle(bool light) => SystemUiOverlayStyle(
 
 /// Every screen is laid out on a canvas 1080 units wide. Its height follows
 /// the real screen's shape, so the app fills the whole screen with no bars.
-const _canvasWidth = 1080.0;
+/// Phones: the canvas is this many units wide, so 1 unit is about half a pixel
+/// and text is readable. (The kiosk used 1080, which is far too small for a
+/// phone held in the hand.)
+const _canvasWidth = 820.0;
+
+/// Widest the app column gets on a desktop window, in real pixels.
+const _maxColumnWidth = 1200.0;
+
+/// Windows up to this wide get the phone layout.
+const _phoneBreak = 650.0;
+
+/// Real pixels per canvas unit on desktop windows.
+const _desktopScale = 0.6;
 
 class KioskApp extends StatefulWidget {
-  const KioskApp({
-    super.key,
-    this.idleTimeout = defaultIdleTimeout,
-    this.showLoading = true,
-  });
+  const KioskApp({super.key, this.showLoading = true});
 
   /// How long with no touches before returning to the home page.
-  final Duration idleTimeout;
 
   /// Whether the animated loading picture plays first (tests turn it off).
   final bool showLoading;
@@ -77,6 +85,7 @@ class _KioskAppState extends State<KioskApp> {
   /// its work does not make the first turn of the animation stutter.
   late bool _homeReady = !widget.showLoading;
   Timer? _homeTimer;
+  int? _autoCols;
 
   @override
   void initState() {
@@ -120,16 +129,6 @@ class _KioskAppState extends State<KioskApp> {
     super.dispose();
   }
 
-  /// Back to the home page from wherever the visitor left the app: the tour
-  /// and every sheet close, the keyboard hides, and search, filters and sort
-  /// are cleared.
-  void _goHome() {
-    Guide.instance.end();
-    FocusManager.instance.primaryFocus?.unfocus();
-    Guide.instance.navigatorKey.currentState?.popUntil((r) => r.isFirst);
-    _controller.resetToHome();
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -147,26 +146,41 @@ class _KioskAppState extends State<KioskApp> {
       builder: (context, child) {
         final media = MediaQuery.of(context);
         if (media.size.isEmpty) return child!;
-        final scale = media.size.width / _canvasWidth;
-        final canvas = Size(_canvasWidth, media.size.height / scale);
-        return FittedBox(
-          fit: BoxFit.fill,
-          child: SizedBox.fromSize(
-            size: canvas,
-            child: MediaQuery(
-              data: media.copyWith(
-                size: canvas,
-                devicePixelRatio: media.devicePixelRatio * scale,
-                padding: media.padding / scale,
-                viewPadding: media.viewPadding / scale,
-                viewInsets: media.viewInsets / scale,
-              ),
-              // The guided tour sits above every page and sheet. IdleReset
-              // sees touches on all of them.
-              child: IdleReset(
-                timeout: widget.idleTimeout,
-                activity: _controller,
-                onIdle: _goHome,
+        // On a wide window (desktop) the app is a centred column that fills
+        // the window height; the blurred sunset photo fills the sides.
+        final colWidth = min(media.size.width, _maxColumnWidth);
+        // Phones use the 1080-wide kiosk canvas; on larger windows the
+        // canvas grows (fixed scale) so there is room for more bird columns.
+        final phone = media.size.width <= _phoneBreak;
+        final scale = phone ? colWidth / _canvasWidth : _desktopScale;
+        final canvasW = colWidth / scale;
+        final canvas = Size(canvasW, media.size.height / scale);
+        final cols = canvasW >= 1700 ? 4 : (canvasW >= 1300 ? 3 : 2);
+        // Set when the window size changes, not on every build, so a choice
+        // made in the staff settings (2 or 3 columns) is kept.
+        if (_autoCols != cols) {
+          _autoCols = cols;
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => _controller.setColumns(cols),
+          );
+        }
+        final wide = media.size.width > colWidth + 1;
+        final app = SizedBox(
+          width: colWidth,
+          height: media.size.height,
+          child: FittedBox(
+            fit: BoxFit.fill,
+            child: SizedBox.fromSize(
+              size: canvas,
+              child: MediaQuery(
+                data: media.copyWith(
+                  size: canvas,
+                  devicePixelRatio: media.devicePixelRatio * scale,
+                  padding: media.padding / scale,
+                  viewPadding: media.viewPadding / scale,
+                  viewInsets: media.viewInsets / scale,
+                ),
+                // The guided tour sits above every page and sheet.
                 child: Stack(
                   children: [
                     _homeReady ? child! : const SizedBox.expand(),
@@ -180,6 +194,44 @@ class _KioskAppState extends State<KioskApp> {
               ),
             ),
           ),
+        );
+        if (!wide) return app;
+        return Stack(
+          children: [
+            Positioned.fill(
+              // Cached as one layer so the blur is not redone every frame.
+              child: RepaintBoundary(
+                child: Kiosk.lite
+                    ? Image.asset(
+                        Kiosk.photo,
+                        fit: BoxFit.cover,
+                        cacheWidth: 640,
+                        filterQuality: FilterQuality.low,
+                      )
+                    : ImageFiltered(
+                        imageFilter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                        child: Image.asset(
+                          Kiosk.photo,
+                          fit: BoxFit.cover,
+                          cacheWidth: 640,
+                          filterQuality: FilterQuality.low,
+                        ),
+                      ),
+              ),
+            ),
+            Positioned.fill(
+              child: ColoredBox(color: Colors.black.withValues(alpha: 0.45)),
+            ),
+            Center(
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  boxShadow: [BoxShadow(color: Colors.black54, blurRadius: 60)],
+                ),
+                // Its own layer: scrolling inside does not repaint the shadow.
+                child: RepaintBoundary(child: app),
+              ),
+            ),
+          ],
         );
       },
       home: KioskShell(controller: _controller),
@@ -197,7 +249,7 @@ class KioskShell extends StatefulWidget {
   State<KioskShell> createState() => _KioskShellState();
 }
 
-class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
+class _KioskShellState extends State<KioskShell> {
   KioskController get _controller => widget.controller;
 
   /// How far the home screen is scrolled; blurs the photo.
@@ -207,22 +259,6 @@ class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _controller.startStaging();
-    WidgetsBinding.instance.addObserver(this);
-    // Tell Android that the app handles Back itself (the exit question and
-    // closing sheets). Flutter sends this too, but if its message comes
-    // before the app has fully started it is ignored and Back would close the
-    // app at once, so it is repeated a moment later and on every return.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _claimBack());
-    Future.delayed(const Duration(milliseconds: 1500), _claimBack);
-  }
-
-  void _claimBack() {
-    if (mounted) SystemNavigator.setFrameworkHandlesBack(true);
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _claimBack();
   }
 
   @override
@@ -233,20 +269,8 @@ class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _homeScroll.dispose();
     super.dispose();
-  }
-
-  bool _asking = false;
-
-  /// Back was pressed on the home page: ask before leaving the app.
-  Future<void> _confirmExit(BuildContext context) async {
-    if (_asking) return;
-    _asking = true;
-    final leave = await askToExit(context, _controller);
-    _asking = false;
-    if (leave) SystemNavigator.pop();
   }
 
   @override
@@ -255,28 +279,22 @@ class _KioskShellState extends State<KioskShell> with WidgetsBindingObserver {
       listenable: _controller,
       builder: (context, _) {
         final c = _controller;
-        return PopScope(
-          canPop: false,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) _confirmExit(context);
-          },
-          child: Scaffold(
-            backgroundColor: Kiosk.background,
-            body: Stack(
-              children: [
-                Positioned.fill(child: _Backdrop(scroll: _homeScroll)),
-                Positioned.fill(
-                  child: HomeTab(controller: c, scroll: _homeScroll),
+        return Scaffold(
+          backgroundColor: Kiosk.background,
+          body: Stack(
+            children: [
+              Positioned.fill(child: _Backdrop(scroll: _homeScroll)),
+              Positioned.fill(
+                child: HomeTab(controller: c, scroll: _homeScroll),
+              ),
+              if (c.gujaratiKeyboard)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: GujaratiKeyboard(controller: c),
                 ),
-                if (c.gujaratiKeyboard)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: GujaratiKeyboard(controller: c),
-                  ),
-              ],
-            ),
+            ],
           ),
         );
       },
@@ -590,14 +608,18 @@ class _PinnedBar extends StatelessWidget {
                   child: IgnorePointer(
                     child: t == 0
                         ? const SizedBox()
-                        : Frosted(
-                            sigma: 30 * t,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: solid.withValues(alpha: solid.a * t),
-                                border: Border(
-                                  bottom: BorderSide(
-                                    color: Kiosk.edge(0.14 * t),
+                        // Clip the blur to the bar, or it spreads over
+                        // everything behind it (the whole bird list).
+                        : ClipRect(
+                            child: Frosted(
+                              sigma: 30 * t,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: solid.withValues(alpha: solid.a * t),
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: Kiosk.edge(0.14 * t),
+                                    ),
                                   ),
                                 ),
                               ),

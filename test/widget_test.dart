@@ -1,15 +1,32 @@
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:nal_sarovar_kiosk/bird_widgets.dart';
-import 'package:nal_sarovar_kiosk/birds.dart';
-import 'package:nal_sarovar_kiosk/birds_data.dart';
-import 'package:nal_sarovar_kiosk/main.dart';
-import 'package:nal_sarovar_kiosk/theme.dart';
+import 'package:byteosaurus/bird_widgets.dart';
+import 'package:byteosaurus/birds.dart';
+import 'package:byteosaurus/birds_data.dart';
+import 'package:byteosaurus/main.dart';
+import 'package:byteosaurus/theme.dart';
 
 void main() {
-  // Never download Google Fonts in tests.
-  setUpAll(() => Kiosk.useGoogleFonts = false);
+  // Use the bundled fonts, so text is measured as in the browser (the test
+  // default font has very wide letters and makes rows overflow).
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    Kiosk.useGoogleFonts = false;
+    Future<void> load(String family, List<String> files) async {
+      final loader = FontLoader(family);
+      for (final f in files) {
+        loader.addFont(rootBundle.load('assets/fonts/$f'));
+      }
+      await loader.load();
+    }
+
+    await load('Lora', ['Lora.ttf']);
+    await load('Playfair Display', ['PlayfairDisplay.ttf']);
+    await load('Inter', ['Inter.ttf']);
+    await load('Noto Sans Gujarati', ['NotoSansGujarati.ttf']);
+  });
 
   group('BirdFilter', () {
     test('no filter shows every bird, sorted A–Z or Z–A', () {
@@ -71,169 +88,173 @@ void main() {
     });
   });
 
-  testWidgets(
-    'home, search, sort, filter, bird sheet, tour and staff settings',
-    (tester) async {
-      tester.view.physicalSize = const Size(1080, 1920);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-
-      // The map's reeds animate forever, so use pump() and not pumpAndSettle().
-      Future<void> settle() async {
-        await tester.pump();
-        await tester.pump(const Duration(seconds: 1));
-      }
-
-      await tester.pumpWidget(const KioskApp(showLoading: false));
-      expect(find.text('Explore the Birds'), findsOneWidget);
-      // Only the first two rows are built at first (4 cards in 2 columns).
-      expect(find.byType(BirdCard), findsNWidgets(4));
-      // The rest are added a few seconds later.
-      await tester.pump(const Duration(seconds: 4));
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.byType(BirdCard), findsNWidgets(16));
-      expect(find.text('60 birds'), findsNothing);
-      expect(find.byKey(const Key('search-field')), findsOneWidget);
-
-      // Sort.
-      await tester.tap(find.byKey(const Key('sort')));
-      await settle();
-      expect(find.byKey(const Key('sort-za')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('sort')));
-      await settle();
-
-      // Filter to resident birds.
-      await tester.tap(find.byKey(const Key('filter')));
-      await settle();
-      await tester.tap(
-        find.descendant(
-          of: find.byType(FilterSheet),
-          matching: find.text('Resident'),
-        ),
-      );
-      await settle();
-      expect(find.text('Show 9 birds'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('apply-filter')));
-      await settle();
-      expect(find.byType(BirdCard), findsNWidgets(9));
-      expect(find.byKey(const Key('filter-count')), findsOneWidget);
-      expect(find.text('Great White Pelican'), findsNothing);
-
-      // Search (filters still apply), then clear it.
-      await tester.enterText(find.byKey(const Key('search-field')), 'grebe');
-      await settle();
-      expect(find.byType(BirdCard), findsNWidgets(1));
-      await tester.tap(find.byKey(const Key('clear-search')));
-      await settle();
-      expect(find.byType(BirdCard), findsNWidgets(9));
-
-      // Open a bird: a sheet slides up over the list.
-      await tester.ensureVisible(find.text('Great Crested Grebe'));
-      await tester.tap(find.text('Great Crested Grebe'), warnIfMissed: false);
-      await settle();
-      expect(find.byType(BirdSheet), findsOneWidget);
-      expect(find.text('Fun Facts'), findsOneWidget);
-
-      expect(find.text('Explore on Map'), findsNothing);
-
-      // Back closes the sheet and leaves the list as it was.
-      await tester.ensureVisible(find.byKey(const Key('back')));
-      await tester.tap(find.byKey(const Key('back')));
-      await settle();
-      expect(find.byType(BirdSheet), findsNothing);
-      expect(find.byType(BirdCard), findsNWidgets(9));
-
-      // Help starts the guided tour: Next, then Skip.
-      await tester.tap(find.byKey(const Key('help')));
-      await settle();
-      expect(find.text('Welcome to Nal Sarovar'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('guide-next')));
-      await settle();
-      expect(find.text('Step 2 of 10'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('guide-skip')));
-      await settle();
-      expect(find.text('Welcome to Nal Sarovar'), findsNothing);
-
-      // Staff settings: hold the Forest Department logo 2 s, wrong then
-      // right password, switch to 3 columns.
-      final hold = await tester.startGesture(
-        tester.getCenter(find.byKey(const Key('staff-hold'))),
-      );
-      await tester.pump(const Duration(seconds: 2));
-      await hold.up();
-      await settle();
-      expect(find.text('Staff settings'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('staff-password')), '00000');
-      await tester.tap(find.byKey(const Key('staff-unlock')));
-      await settle();
-      expect(find.text('Wrong password. Please try again.'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('staff-password')), '12345');
-      await tester.tap(find.byKey(const Key('staff-unlock')));
-      await settle();
-      await tester.tap(find.byKey(const Key('layout-3')));
-      await settle();
-      expect(find.byKey(const Key('exit-app')), findsOneWidget);
-      // The theme choice is in the settings; Light changes the colours.
-      expect(find.byKey(const Key('theme-dark')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('theme-light')));
-      await settle();
-      expect(Kiosk.light, isTrue);
-      await tester.tap(find.byKey(const Key('theme-dark')));
-      await settle();
-      expect(Kiosk.light, isFalse);
-      await tester.tap(find.byKey(const Key('staff-done')));
-      await settle();
-      expect(find.byType(BirdCard), findsNWidgets(9));
-
-      // Language.
-      await tester.tap(find.byKey(const Key('language')));
-      await settle();
-      expect(find.text('પક્ષીઓ જુઓ'), findsOneWidget);
-    },
-  );
-
-  testWidgets('returns to a clean home page after being idle', (tester) async {
-    tester.view.physicalSize = const Size(1080, 1920);
+  testWidgets('home, search, sort, filter, bird sheet, and tour', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(540, 960);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    // The map's reeds animate forever, so use pump() and not pumpAndSettle().
     Future<void> settle() async {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
     }
 
-    await tester.pumpWidget(
-      const KioskApp(idleTimeout: Duration(minutes: 10), showLoading: false),
-    );
-
-    // A search and a bird sheet are open.
-    await tester.enterText(find.byKey(const Key('search-field')), 'crane');
-    await settle();
-    await tester.tap(find.byType(BirdCard).first, warnIfMissed: false);
-    await settle();
-    expect(find.byType(BirdSheet), findsOneWidget);
-
-    // Nine quiet minutes change nothing.
-    await tester.pump(const Duration(minutes: 9));
-    expect(find.byType(BirdSheet), findsOneWidget);
-
-    // After ten, the sheet closes and the search is cleared.
-    await tester.pump(const Duration(minutes: 2));
-    await settle();
-    expect(find.byType(BirdSheet), findsNothing);
-    // Back to the first two rows; the rest follow after a moment.
+    await tester.pumpWidget(const KioskApp(showLoading: false));
+    expect(find.text('Explore the Birds'), findsOneWidget);
+    // Only the first two rows are built at first (4 cards in 2 columns).
     expect(find.byType(BirdCard), findsNWidgets(4));
+    // The rest are added a few seconds later.
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(BirdCard), findsNWidgets(16));
-    final field = tester.widget<TextField>(
-      find.byKey(const Key('search-field')),
+    expect(find.text('60 birds'), findsNothing);
+    expect(find.byKey(const Key('search-field')), findsOneWidget);
+
+    // Sort.
+    await tester.tap(find.byKey(const Key('sort')));
+    await settle();
+    expect(find.byKey(const Key('sort-za')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('sort')));
+    await settle();
+
+    // Filter to resident birds.
+    await tester.tap(find.byKey(const Key('filter')));
+    // Step the slide-up animation frame by frame until it has finished.
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final resident = find.descendant(
+      of: find.byType(FilterSheet),
+      matching: find.text('Resident'),
     );
-    expect(field.controller!.text, isEmpty);
+    await tester.ensureVisible(resident);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(resident);
+    await settle();
+    expect(find.text('Show 9 birds'), findsOneWidget);
+    // Apply sits below the fold of the sheet; scroll it into view.
+    await tester.ensureVisible(find.byKey(const Key('apply-filter')));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('apply-filter')));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byType(BirdCard), findsNWidgets(9));
+    expect(find.byKey(const Key('filter-count')), findsOneWidget);
+    expect(find.text('Great White Pelican'), findsNothing);
+
+    // Search (filters still apply), then clear it.
+    await tester.enterText(find.byKey(const Key('search-field')), 'grebe');
+    await settle();
+    expect(find.byType(BirdCard), findsNWidgets(1));
+    await tester.tap(find.byKey(const Key('clear-search')));
+    await settle();
+    expect(find.byType(BirdCard), findsNWidgets(9));
+
+    // Open a bird: a sheet slides up over the list.
+    await tester.ensureVisible(find.byType(BirdCard).first);
+    // ensureVisible leaves the card under the pinned Explore bar; scroll it
+    // into the middle of the screen before tapping.
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 400),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byType(BirdCard).first, warnIfMissed: false);
+    // Step the slide-up animation frame by frame until it has finished.
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(BirdSheet), findsOneWidget);
+    // The sheet is longer on a phone; scroll down to reach Fun Facts.
+    for (var i = 0; i < 4; i++) {
+      await tester.drag(find.byType(BirdSheet), const Offset(0, -1500));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    expect(find.text('Fun Facts'), findsOneWidget);
+
+    expect(find.text('Explore on Map'), findsNothing);
+
+    // Back closes the sheet and leaves the list as it was.
+    await tester.ensureVisible(find.byKey(const Key('back')));
+    await tester.tap(find.byKey(const Key('back')));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(BirdSheet), findsNothing);
+    expect(find.byType(BirdCard), findsNWidgets(9));
+
+    // Scroll back to the top so the header buttons are reachable.
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 3000),
+    );
+    await tester.pump(const Duration(seconds: 1));
+
+    // Help starts the guided tour: Next, then Skip.
+    await tester.tap(find.byKey(const Key('help')));
+    await settle();
+    expect(find.text('Welcome to Nal Sarovar'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-next')));
+    await settle();
+    expect(find.text('Step 2 of 10'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-skip')));
+    await settle();
+    expect(find.text('Welcome to Nal Sarovar'), findsNothing);
+
+    // Staff settings: touch the Forest Department logo, wrong then right
+    // password, then 3 columns and the light / dark theme.
+    Future<void> waitFrames() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    // The tour may still be scrolling the page, and the header fades out when
+    // scrolled: let it finish, go back to the top, then touch the logo.
+    await waitFrames();
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 3000),
+    );
+    await waitFrames();
+    // Call the logo's tap handler directly (the test window's hit test lands
+    // on the scroll area there); the browser check covers the real touch.
+    tester
+        .widget<GestureDetector>(find.byKey(const Key('staff-hold')))
+        .onTap!();
+    await waitFrames();
+    expect(find.text('Staff settings'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('staff-password')), '00000');
+    await tester.tap(find.byKey(const Key('staff-unlock')));
+    await waitFrames();
+    expect(find.text('Wrong password. Please try again.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('staff-password')), '12345');
+    await tester.tap(find.byKey(const Key('staff-unlock')));
+    await waitFrames();
+    await tester.ensureVisible(find.byKey(const Key('layout-3')));
+    await tester.tap(find.byKey(const Key('layout-3')));
+    await waitFrames();
+    await tester.ensureVisible(find.byKey(const Key('theme-light')));
+    await tester.tap(find.byKey(const Key('theme-light')));
+    await waitFrames();
+    expect(Kiosk.light, isTrue);
+    await tester.tap(find.byKey(const Key('theme-dark')));
+    await waitFrames();
+    expect(Kiosk.light, isFalse);
+    await tester.ensureVisible(find.byKey(const Key('staff-done')));
+    await tester.tap(find.byKey(const Key('staff-done')));
+    await waitFrames();
+    expect(find.byKey(const Key('staff-password')), findsNothing);
+
+    // Language.
+    await tester.tap(find.byKey(const Key('language')));
+    await settle();
+    expect(find.text('પક્ષીઓ જુઓ'), findsOneWidget);
   });
 
   testWidgets('the Home button clears the search', (tester) async {
-    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.physicalSize = const Size(540, 960);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 

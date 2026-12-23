@@ -306,26 +306,34 @@ class _StaffSettings extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 24),
-            OutlinedButton.icon(
-              key: const Key('exit-app'),
-              onPressed: () async {
-                if (await askToExit(context, c)) exitApplication();
-              },
-              style: OutlinedButton.styleFrom(
-                foregroundColor: _danger,
-                side: BorderSide(
-                  color: _danger.withValues(alpha: 0.6),
-                  width: 2,
+            // A web page cannot close itself, so the Exit button is only for
+            // the kiosk app.
+            if (!kIsWeb) ...[
+              const SizedBox(height: 24),
+              OutlinedButton.icon(
+                key: const Key('exit-app'),
+                onPressed: () async {
+                  if (await askToExit(context, c)) exitApplication();
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _danger,
+                  side: BorderSide(
+                    color: _danger.withValues(alpha: 0.6),
+                    width: 2,
+                  ),
+                  minimumSize: const Size.fromHeight(110),
                 ),
-                minimumSize: const Size.fromHeight(110),
+                icon: const Icon(Icons.exit_to_app, size: 44),
+                label: Text(
+                  c.t('Exit application', 'એપ્લિકેશન બંધ કરો'),
+                  style: Kiosk.sans(
+                    38,
+                    color: _danger,
+                    weight: FontWeight.w600,
+                  ),
+                ),
               ),
-              icon: const Icon(Icons.exit_to_app, size: 44),
-              label: Text(
-                c.t('Exit application', 'એપ્લિકેશન બંધ કરો'),
-                style: Kiosk.sans(38, color: _danger, weight: FontWeight.w600),
-              ),
-            ),
+            ],
             const SizedBox(height: 36),
             const PoweredBy(),
           ],

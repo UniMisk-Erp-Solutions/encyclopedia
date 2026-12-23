@@ -3,6 +3,8 @@
 // Sizes are in canvas units: the canvas is always 1080 wide, so 1 design px on
 // a 390-pt-wide phone mock-up is about 2.77 units here.
 
+import 'open_url.dart';
+
 import 'dart:math' show cos, pi, sin;
 import 'dart:ui' show ImageFilter;
 
@@ -18,12 +20,24 @@ class Frosted extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Kiosk.lite
+  Widget build(BuildContext context) => (Kiosk.lite || NoBlur.of(context))
       ? child
       : BackdropFilter(
           filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
           child: child,
         );
+}
+
+/// Switches every [Frosted] blur below it off. The bird sheet uses it on wide
+/// windows, where the sheet is solid and a blur could not be seen anyway.
+class NoBlur extends InheritedWidget {
+  const NoBlur({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<NoBlur>() != null;
+
+  @override
+  bool updateShouldNotify(NoBlur oldWidget) => false;
 }
 
 abstract final class Kiosk {
@@ -83,15 +97,22 @@ abstract final class Kiosk {
       ? 'assets/images/nal_sarovar_light.jpg'
       : 'assets/images/nal_sarovar_sunset.jpg';
 
-  /// Fonts come from Google Fonts (Lora, Playfair Display, Inter). They are
-  /// downloaded the first time the app runs with internet and then cached on
-  /// the device. Tests turn this off so they never touch the network; the
-  /// family names are then used as plain font families.
-  static bool useGoogleFonts = true;
+  /// Fonts (Lora, Playfair Display, Inter and Noto Sans Gujarati) are bundled
+  /// in assets/fonts, so nothing is downloaded. Set this to true only to use
+  /// the Google Fonts package instead.
+  static bool useGoogleFonts = false;
 
-  static TextStyle _font(String family, TextStyle style) => useGoogleFonts
-      ? GoogleFonts.getFont(family, textStyle: style)
-      : style.copyWith(fontFamily: family);
+  static TextStyle _font(String family, TextStyle style) {
+    if (useGoogleFonts) return GoogleFonts.getFont(family, textStyle: style);
+    final weight = (style.fontWeight ?? FontWeight.w400).value.toDouble();
+    return style.copyWith(
+      fontFamily: family,
+      // The bundled fonts are variable: pick the weight on the wght axis.
+      fontVariations: [FontVariation('wght', weight)],
+      // Gujarati letters come from the bundled Noto Sans Gujarati.
+      fontFamilyFallback: const ['Noto Sans Gujarati'],
+    );
+  }
 
   /// Lora: brand name, section headings, bird names.
   static TextStyle serif(
@@ -190,38 +211,38 @@ class Glass extends StatelessWidget {
     final weak = lift ? strong * 0.8 : tint * 0.6;
     // With no blur the surface is a little more solid so text stays clear.
     final solid = Kiosk.lite ? 1.35 : 1.0;
-    return ClipRRect(
-      borderRadius: shape,
-      child: Frosted(
-        sigma: blur,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: shape,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                base.withValues(alpha: (strong * solid).clamp(0, 1)),
-                base.withValues(alpha: (weak * solid).clamp(0, 1)),
-              ],
-            ),
-            border: Border.all(
-              color: Kiosk.light && mint
-                  ? Kiosk.greenEdge
-                  : Kiosk.edge(dark ? 0.14 : (Kiosk.light ? 0.16 : 0.28)),
-              width: 1.5,
-            ),
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: shape,
-              child: Padding(padding: padding, child: child),
-            ),
-          ),
+    final surface = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: shape,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            base.withValues(alpha: (strong * solid).clamp(0, 1)),
+            base.withValues(alpha: (weak * solid).clamp(0, 1)),
+          ],
+        ),
+        border: Border.all(
+          color: Kiosk.light && mint
+              ? Kiosk.greenEdge
+              : Kiosk.edge(dark ? 0.14 : (Kiosk.light ? 0.16 : 0.28)),
+          width: 1.5,
         ),
       ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: shape,
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+    // A blur of 0 skips the backdrop filter altogether (cheap: used on the
+    // many small badges on the bird cards).
+    return ClipRRect(
+      borderRadius: shape,
+      child: blur <= 0 ? surface : Frosted(sigma: blur, child: surface),
     );
   }
 }
@@ -236,6 +257,7 @@ class GlassPill extends StatelessWidget {
     this.fontSize = 36,
     this.height = 92,
     this.highlighted = false,
+    this.blur = 22,
   });
 
   final String label;
@@ -247,10 +269,14 @@ class GlassPill extends StatelessWidget {
   /// Shown in solid cream when, for example, filters are active.
   final bool highlighted;
 
+  /// Backdrop blur; 0 for none (cheaper).
+  final double blur;
+
   @override
   Widget build(BuildContext context) {
     final color = highlighted ? Kiosk.ink : Kiosk.cream;
     return Glass(
+      blur: blur,
       mint: true,
       onTap: onTap,
       tint: highlighted ? 0.62 : 0.12,
@@ -440,17 +466,50 @@ class PoweredBy extends StatelessWidget {
   const PoweredBy({super.key});
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Text(
-      'POWERED BY BYTEOSAURUS  |  © 2026',
-      textAlign: TextAlign.center,
-      style: Kiosk.sans(
-        26,
-        color: Kiosk.cream.withValues(alpha: 0.6),
-        weight: FontWeight.w400,
-      ).copyWith(letterSpacing: 3.2),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final style = Kiosk.sans(
+      26,
+      color: Kiosk.cream.withValues(alpha: 0.6),
+      weight: FontWeight.w400,
+    ).copyWith(letterSpacing: 3.2);
+    return Center(
+      child: Text.rich(
+        TextSpan(
+          style: style,
+          children: [
+            // "Powered by Byteosaurus" opens the Byteosaurus website.
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  key: const Key('powered-by-link'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => openUrl('https://www.byteosaurus.com/'),
+                  child: Semantics(
+                    link: true,
+                    label: 'Powered by Byteosaurus, opens byteosaurus.com',
+                    excludeSemantics: true,
+                    child: Text(
+                      'POWERED BY BYTEOSAURUS',
+                      style: style.copyWith(
+                        color: Kiosk.cream.withValues(alpha: 0.85),
+                        decoration: TextDecoration.underline,
+                        decorationColor: Kiosk.cream.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const TextSpan(text: '  |  © 2026'),
+          ],
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
 }
 
 class GlassCircle extends StatelessWidget {

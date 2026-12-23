@@ -53,3 +53,7 @@
 - [docs/powered-by-footer.md](powered-by-footer.md): The line "POWERED BY BYTEOSAURUS | © 2026" at the end of the home page, bird pages, Help and staff settings.
 - [CLAUDE.md](../CLAUDE.md): The documentation rule to follow after every change.
 - [detailed_index.md](../detailed_index.md): Longer explanations of each document.
+
+- [byteosaurus-web-build.md](byteosaurus-web-build.md) - Web build of the bird encyclopedia for the Byteosaurus domain: what changed from the kiosk app and how to build and host it.
+
+- [web-performance.md](web-performance.md) - What speeds up the web build (low graphics, staged loading, launch picture) and what is still unmeasured.

@@ -48,8 +48,22 @@ class LoadingArtPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Fill the whole screen with the page colour, then draw the 1080 x 2400
+    // sheet at one scale, centred, so the logo is never stretched on a wide
+    // (desktop) window.
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = const Color(0xFFFCF2DC),
+    );
+    final fit = size.width / 1080 < size.height / 2400
+        ? size.width / 1080
+        : size.height / 2400;
     canvas.save();
-    canvas.scale(size.width / 1080, size.height / 2400);
+    canvas.translate(
+      (size.width - 1080 * fit) / 2,
+      (size.height - 2400 * fit) / 2,
+    );
+    canvas.scale(fit, fit);
     // The SVG is 1920 high; it sits in the middle of the taller sheet.
     canvas.translate(0, 240);
     // The SVG's oval glow: a round one, stretched downwards.

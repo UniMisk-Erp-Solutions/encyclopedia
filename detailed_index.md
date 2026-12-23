@@ -559,3 +559,17 @@
 
 - **Covers:** a one-line summary of each document.
 - **Purpose:** quick navigation. It must be updated together with this file.
+
+## docs/byteosaurus-web-build.md
+Covers how the kiosk branch `salomi/features/updated-ui` was copied into the `byteosaurus` Flutter project and built for the web. The UI and code are unchanged; only the package name and web metadata differ. It exists so the same app can be hosted on the Byteosaurus domain as static files from `build/web`, independent of the original kiosk project.
+
+Also covers `perf_guard.dart`: automatic low-graphics switch for slow computers, and the `?graphics=low|high` address options.
+
+Also covers the web Download Bird Card button in the bird sheet, which replaces the QR code on the web build.
+
+- Bird card PDF in the website's look (generated page, English + Gujarati, follows light/dark theme, clickable Powered by Byteosaurus link): `lib/bird_card_html.dart`, `lib/open_html*.dart`.
+
+## docs/web-performance.md
+Lists the performance features of the web app: low-graphics mode and its start-up detection (`device_hint*.dart`, `prefs.dart`), the slow-frame guard (`perf_guard.dart`), the staged bird list, and the inline launch picture in `web/index.html`. It also records what has not been measured on a real low-end phone.
+
+Also covers the bundled fonts in assets/fonts and how theme.dart uses them (with Gujarati fallback).

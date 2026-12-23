@@ -1,11 +1,11 @@
 {
-    "name": "nal_sarovar_kiosk",
-    "short_name": "nal_sarovar_kiosk",
+    "name": "byteosaurus",
+    "short_name": "byteosaurus",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Byteosaurus - Nal Sarovar Bird Sanctuary encyclopedia.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

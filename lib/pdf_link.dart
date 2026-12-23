@@ -69,6 +69,10 @@ const pdfFileIds = <int, String>{
 String pdfUrl(int number) =>
     'https://drive.google.com/file/d/${pdfFileIds[number]}/view?usp=sharing';
 
+/// A link that downloads the bird's PDF straight away.
+String pdfDownloadUrl(int number) =>
+    'https://drive.google.com/uc?export=download&id=${pdfFileIds[number]}';
+
 /// With no web address, a QR code can hold a tiny web page written inside the
 /// code itself. Phones do not open those (tested), so this stays off.
 const qrAsPage = false;
