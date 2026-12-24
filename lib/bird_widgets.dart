@@ -662,6 +662,50 @@ class _NoMatches extends StatelessWidget {
   }
 }
 
+/// The biggest font size (down to [smallest]) at which [text] fits in
+/// [maxWidth] without being cut, in at most [maxLines] lines.
+double fitFontSize(
+  BuildContext context, {
+  required String text,
+  required double maxWidth,
+  required int maxLines,
+  required double biggest,
+  required double smallest,
+  required TextStyle Function(double size) style,
+}) {
+  final inherited = DefaultTextStyle.of(context).style;
+  final scaler = MediaQuery.textScalerOf(context);
+  TextPainter layout(String t, double size, double width) => TextPainter(
+    text: TextSpan(text: t, style: inherited.merge(style(size))),
+    textScaler: scaler,
+    maxLines: maxLines,
+    textDirection: TextDirection.ltr,
+  )..layout(maxWidth: width);
+
+  // Each word must fit on its own, or it would be split in the middle. A line
+  // may break at a space or after a hyphen.
+  final words = text.split(RegExp(r'\s+|(?<=-)'));
+  bool fits(double size) {
+    for (final word in words) {
+      final painter = layout(word, size, double.infinity);
+      final wide = painter.width > maxWidth;
+      painter.dispose();
+      if (wide) return false;
+    }
+    final painter = layout(text, size, maxWidth);
+    final cut = painter.didExceedMaxLines;
+    painter.dispose();
+    return !cut;
+  }
+
+  var size = biggest;
+  while (size > smallest) {
+    if (fits(size)) return size;
+    size -= 1;
+  }
+  return smallest;
+}
+
 class BirdCard extends StatelessWidget {
   const BirdCard({
     super.key,
@@ -714,6 +758,9 @@ class BirdCard extends StatelessWidget {
                   child: BirdPicture(
                     photo: bird.photo,
                     cacheWidth: Kiosk.lite ? 420 : 600,
+                    // Kept above the name so the text does not cover it.
+                    height: 0.54,
+                    lift: -0.45,
                   ),
                 ),
                 DecoratedBox(
@@ -734,32 +781,67 @@ class BirdCard extends StatelessWidget {
                   left: 28 * k,
                   right: 112 * k,
                   bottom: 28 * k,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        bird.name.of(c.gujarati),
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final name = bird.name.of(c.gujarati);
+                      final sci = bird.scientificOf(c.gujarati);
+                      // Long names get a smaller size so they show in full.
+                      final nameSize = fitFontSize(
+                        context,
+                        text: name,
+                        maxWidth: box.maxWidth,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Kiosk.serif(
-                          44 * k,
+                        biggest: 44 * k,
+                        smallest: 24 * k,
+                        style: (size) => Kiosk.serif(
+                          size,
                           color: Colors.white,
                           weight: FontWeight.w600,
                         ),
-                      ),
-                      SizedBox(height: 8 * k),
-                      Text(
-                        bird.scientificOf(c.gujarati),
+                      );
+                      final sciSize = fitFontSize(
+                        context,
+                        text: sci,
+                        maxWidth: box.maxWidth,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Kiosk.sans(
-                          30 * k,
+                        biggest: 30 * k,
+                        smallest: 23 * k,
+                        style: (size) => Kiosk.sans(
+                          size,
                           color: Kiosk.onPhotoSub,
                           style: FontStyle.italic,
                           height: 1.2,
                         ),
-                      ),
-                    ],
+                      );
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Kiosk.serif(
+                              nameSize,
+                              color: Colors.white,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 8 * k),
+                          Text(
+                            sci,
+                            // The longest ones wrap instead of being cut.
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Kiosk.sans(
+                              sciSize,
+                              color: Kiosk.onPhotoSub,
+                              style: FontStyle.italic,
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 // Tapping anywhere on the card opens the bird.
@@ -838,25 +920,21 @@ Future<T?> showGlassSheet<T>(
     final bottom = MediaQuery.paddingOf(context).bottom;
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(64)),
-      child: Frosted(
-        sigma: 36,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Kiosk.sheet.withValues(
-              alpha: focus ? 1 : (Kiosk.lite ? 0.94 : 0.72),
-            ),
-            border: Border(top: BorderSide(color: Kiosk.edge(0.2))),
+      // Solid dark (or light) background: the page behind never shows through.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Kiosk.sheet,
+          border: Border(top: BorderSide(color: Kiosk.edge(0.2))),
+        ),
+        child: Padding(
+          // Stay above the keyboard (staff password).
+          padding: EdgeInsets.fromLTRB(
+            60,
+            28,
+            60,
+            48 + bottom + MediaQuery.viewInsetsOf(context).bottom,
           ),
-          child: Padding(
-            // Stay above the keyboard (staff password).
-            padding: EdgeInsets.fromLTRB(
-              60,
-              28,
-              60,
-              48 + bottom + MediaQuery.viewInsetsOf(context).bottom,
-            ),
-            child: SingleChildScrollView(child: builder(context)),
-          ),
+          child: SingleChildScrollView(child: builder(context)),
         ),
       ),
     );
@@ -868,7 +946,7 @@ Future<T?> showGlassSheet<T>(
       isScrollControlled: true,
       constraints: constraints,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: 0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: sheet,
     );
   }

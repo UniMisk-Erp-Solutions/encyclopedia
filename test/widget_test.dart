@@ -28,6 +28,53 @@ void main() {
     await load('Noto Sans Gujarati', ['NotoSansGujarati.ttf']);
   });
 
+  testWidgets('every bird name fits its card without being cut or split', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+    // The room for the name on a phone card (2 columns on the 820 canvas).
+    const width = 195.0;
+    TextStyle style(double size) => Kiosk.serif(size, weight: FontWeight.w600);
+    final bad = <String>[];
+    for (final bird in birds) {
+      for (final name in [bird.name.of(false), bird.name.of(true)]) {
+        final size = fitFontSize(
+          context,
+          text: name,
+          maxWidth: width,
+          maxLines: 2,
+          biggest: 44,
+          smallest: 24,
+          style: style,
+        );
+        final full = DefaultTextStyle.of(context).style.merge(style(size));
+        TextPainter lay(String t, double w) => TextPainter(
+          text: TextSpan(text: t, style: full),
+          maxLines: 2,
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: w);
+        final cut = lay(name, width).didExceedMaxLines;
+        final split = name
+            .split(RegExp(r'\s+|(?<=-)'))
+            .any((w) => lay(w, double.infinity).width > width);
+        if (cut || split) bad.add(name);
+      }
+    }
+    expect(bad, isEmpty);
+  });
+
   group('BirdFilter', () {
     test('no filter shows every bird, sorted A–Z or Z–A', () {
       final az = visibleBirds(const BirdFilter(), ascending: true);
