@@ -21,7 +21,7 @@ that slides up over the list, help, and a wetland map.
 | English / Gujarati switch | Done (header button) |
 | Staged loading: the first 4 (2 columns) or 6 (3 columns) cards build first, the rest when a bird is opened, on scroll or after 3 s | Done |
 | Returns to a clean home page after 10 minutes with no touches (closes sheets and the tour, clears search and filters) | Done |
-| Staff settings: hold the logo 2 s, password (demo `12345`), choose 2 or 3 bird columns, Exit application | Done (choice resets when the app restarts) |
+| Staff settings: hold the logo 2 s, password (demo `578319`), choose 2 or 3 bird columns, Exit application | Done (choice resets when the app restarts) |
 | Wetland map | Removed from the app for now (`lib/wetland_map.dart` kept, unused) |
 | Bird photos on cards | Not done (painted placeholders; photo slot ready) |
 | Bird call audio | Not done (player is shown faded) |
@@ -168,7 +168,7 @@ flutter test
 - [ ] Add real bird photos and call recordings that you are allowed to use.
 - [ ] Replace the illustrated map with the real layout, and decide where it
   appears in the app again.
-- [ ] Change the demo staff password (`12345`) and save the layout choice.
+- [ ] Change the staff password (`578319`) and save the layout choice.
 - [ ] Bundle the Lora, Playfair Display, Inter and a Gujarati font in the app so
   the kiosk never needs internet for fonts.
 - [ ] Use a larger copy of the sunset photo (the current one is 895 × 1120).

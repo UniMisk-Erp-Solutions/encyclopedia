@@ -1,4 +1,4 @@
-// Hidden staff settings. Holding the bird logo in the header for 2 seconds
+// Hidden staff settings. Holding the logo in the header for 1.5 seconds
 // asks for the staff password, then opens the settings sheet (bird layout:
 // 2 or 3 cards per row).
 
@@ -15,24 +15,57 @@ import 'kiosk_controller.dart';
 import 'theme.dart';
 
 /// Demo password. Change it before the kiosk goes live.
-const staffPassword = '12345';
+const staffPassword = '578319';
 
 /// Wraps [child] (the Forest Department logo) so that touching it opens the
 /// staff login. Nothing shows that the logo is a button, and the settings
 /// stay behind the staff password.
-class StaffHold extends StatelessWidget {
+/// How long the logo must be pressed before the staff password is asked.
+const staffHoldTime = Duration(milliseconds: 1500);
+
+/// Wraps the logo: pressing and holding it for about 1.5 seconds asks for the
+/// staff password. A quick tap does nothing, so visitors do not open it by
+/// accident.
+class StaffHold extends StatefulWidget {
   const StaffHold({super.key, required this.controller, required this.child});
 
   final KioskController controller;
   final Widget child;
 
   @override
+  State<StaffHold> createState() => _StaffHoldState();
+}
+
+class _StaffHoldState extends State<StaffHold> {
+  Timer? _timer;
+
+  void _start(PointerDownEvent _) {
+    _timer?.cancel();
+    _timer = Timer(staffHoldTime, () {
+      if (mounted) openStaffSettings(context, widget.controller);
+    });
+  }
+
+  void _stop([PointerEvent? _]) {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Listener(
       key: const Key('staff-hold'),
       behavior: HitTestBehavior.opaque,
-      onTap: () => openStaffSettings(context, controller),
-      child: child,
+      onPointerDown: _start,
+      onPointerUp: _stop,
+      onPointerCancel: _stop,
+      child: widget.child,
     );
   }
 }

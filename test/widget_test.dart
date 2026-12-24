@@ -220,16 +220,23 @@ void main() {
     await waitFrames();
     // Call the logo's tap handler directly (the test window's hit test lands
     // on the scroll area there); the browser check covers the real touch.
-    tester
-        .widget<GestureDetector>(find.byKey(const Key('staff-hold')))
-        .onTap!();
+    final hold = tester.widget<Listener>(find.byKey(const Key('staff-hold')));
+    // A short press does nothing.
+    hold.onPointerDown!(const PointerDownEvent());
+    await tester.pump(const Duration(milliseconds: 500));
+    hold.onPointerUp!(const PointerUpEvent());
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Staff settings'), findsNothing);
+    // Holding for about a second and a half asks for the password.
+    hold.onPointerDown!(const PointerDownEvent());
+    await tester.pump(const Duration(milliseconds: 1600));
     await waitFrames();
     expect(find.text('Staff settings'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('staff-password')), '00000');
     await tester.tap(find.byKey(const Key('staff-unlock')));
     await waitFrames();
     expect(find.text('Wrong password. Please try again.'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('staff-password')), '12345');
+    await tester.enterText(find.byKey(const Key('staff-password')), '578319');
     await tester.tap(find.byKey(const Key('staff-unlock')));
     await waitFrames();
     await tester.ensureVisible(find.byKey(const Key('layout-3')));

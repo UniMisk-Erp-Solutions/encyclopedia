@@ -10,7 +10,7 @@ From the owner's requests on 2026-12-14:
 1. Remove "Explore on Map" from the bird details sheet.
 2. Holding the bird logo next to "Nal Sarovar" for 5 seconds should open
    password-protected settings, in the same glass style. The demo password is
-   `12345`.
+   `578319`.
 3. The settings offer two layouts: bird cards in 2 columns or in 3 columns.
 4. Fix the guided tour's step 6, where swiping up did not work properly.
 
@@ -43,7 +43,7 @@ From the owner's requests on 2026-12-14:
   key also submits.
 - A wrong password clears the field and shows "Wrong password. Please try
   again." in soft red.
-- The password is the constant `staffPassword = '12345'` in
+- The password is the constant `staffPassword = '578319'` in
   `lib/settings.dart`. **It is a demo password; change it before the kiosk
   goes live.** It is stored in the app's code, so it is only light
   protection against visitors, not real security.
