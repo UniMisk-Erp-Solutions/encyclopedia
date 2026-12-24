@@ -28,7 +28,7 @@ two buttons:
 | Bird sheet | Drag-handle pill, "Explore the Birds", bird count, Sort and Filter pills, 2-column grid of cards. The page scrolls; the hero scrolls away with it. |
 | Bird card | Painted picture, "Migratory"/"Resident" badge, heart (favourite), name, italic scientific name, cream arrow button. Tapping the card or the arrow opens the bird page. |
 | Bottom bar | Home, Explore (all birds without the hero), Map (the wetland map), More (language, about Nal Sarovar). |
-| Filter sheet | Four groups of tick-able pills, "Clear all" and "Show N birds". |
+| Filter sheet | Four groups of tick-able pills, "Clear all" and "Show birds". |
 | Bird page | Large picture, name, scientific name, fact pills (status, season, origin, habitat), description, disabled bird-call button, Back. |
 | Search | Text box; matches English or Gujarati name or scientific name. |
 
@@ -74,7 +74,7 @@ two buttons:
   matches (OR); every group with a tick must match (AND). A bird whose season is
   "All year" counts as seen in every season, so ticking "Winter" also shows
   resident birds. Ticking "All year" shows only resident birds. The sheet edits
-  a copy and only applies it on "Show N birds"; closing the sheet keeps the old
+  a copy and only applies it on "Show birds"; closing the sheet keeps the old
   filters. When filters are on, the Filter pill turns cream and shows the count.
   If nothing matches, the grid shows "No birds match these filters" and a Clear
   button.

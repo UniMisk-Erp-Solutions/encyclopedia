@@ -180,7 +180,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(resident);
     await settle();
-    expect(find.text('Show 9 birds'), findsOneWidget);
+    expect(find.text('Show birds'), findsOneWidget);
     // Apply sits below the fold of the sheet; scroll it into view.
     await tester.ensureVisible(find.byKey(const Key('apply-filter')));
     await tester.pump(const Duration(seconds: 1));

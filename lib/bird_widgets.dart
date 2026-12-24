@@ -1009,7 +1009,6 @@ class _FilterSheetState extends State<FilterSheet> {
   @override
   Widget build(BuildContext context) {
     final gu = widget.controller.gujarati;
-    final matches = visibleBirds(_draft, ascending: true).length;
 
     Widget group<T extends Enum>(
       String title,
@@ -1110,7 +1109,7 @@ class _FilterSheetState extends State<FilterSheet> {
                   minimumSize: const Size.fromHeight(110),
                   textStyle: Kiosk.sans(38, weight: FontWeight.w600),
                 ),
-                child: Text(_t('Show $matches birds', '$matches પક્ષી બતાવો')),
+                child: Text(_t('Show birds', 'પક્ષી બતાવો')),
               ),
             ),
           ],
