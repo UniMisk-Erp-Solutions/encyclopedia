@@ -1,10 +1,13 @@
-// Plays the bird call. A small native player (MediaPlayer in MainActivity)
+// Plays the bird call. On the web a browser audio element plays it; on
+// Android a small native player (MediaPlayer in MainActivity)
 // reads the clip straight from the app's assets, so no plugin is needed and
 // it works offline. Only one call plays at a time and nothing is loaded
 // until the visitor taps play.
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+
+import 'audio_clip.dart';
 
 class BirdAudio extends ChangeNotifier {
   BirdAudio._() {
@@ -31,6 +34,22 @@ class BirdAudio extends ChangeNotifier {
     if (_playing == asset) return stop();
     _playing = asset;
     notifyListeners();
+    if (webAudio) {
+      // In the browser the clip is played by a normal audio element.
+      playClip(
+        Uri.base.resolve('assets/$asset').toString(),
+        () {
+          if (_playing == asset) {
+            _playing = null;
+            notifyListeners();
+          }
+        },
+        () {
+          if (_playing == asset) _failed();
+        },
+      );
+      return;
+    }
     try {
       await _channel.invokeMethod<void>('play', 'flutter_assets/$asset');
     } on PlatformException {
@@ -44,6 +63,10 @@ class BirdAudio extends ChangeNotifier {
     if (_playing == null) return;
     _playing = null;
     notifyListeners();
+    if (webAudio) {
+      stopClip();
+      return;
+    }
     try {
       await _channel.invokeMethod<void>('stop');
     } on PlatformException {
