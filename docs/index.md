@@ -27,6 +27,8 @@
 - [docs/bird-size-habitat-and-clean-description.md](bird-size-habitat-and-clean-description.md): Size, weight, breeding, mating and habitat details in English and Gujarati, and descriptions without source notes.
 - [docs/bird-qr-card.md](bird-qr-card.md): QR card at the end of each bird page; scanning it puts the bird details on the visitor's phone.
 - [docs/bird-pdf-cards.md](bird-pdf-cards.md): One PDF per bird with all details and the picture, and how the QR code links to it.
+- New-design PDFs for the QR codes: `tool/make_new_pdfs.py`, see "New design PDFs" in [docs/bird-pdf-cards.md](bird-pdf-cards.md).
+- QR codes open the PDFs on Vercel, not Google Drive: see "QR codes now open the PDFs on Vercel" in [docs/bird-pdf-cards.md](bird-pdf-cards.md).
 - [docs/bird-page-layout.md](bird-page-layout.md): New bird page layout: compact hero, two-column details cards and a QR download card.
 - [docs/home-logo-strip.md](home-logo-strip.md): Forest Department, Nal Sarovar and Ramsar logos across the top of the home screen.
 - [docs/page-polish-and-app-icon.md](page-polish-and-app-icon.md): Cleaner mating text, italic bold About heading, solid half sheet and the new app icon.

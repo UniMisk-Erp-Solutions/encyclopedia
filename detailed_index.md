@@ -573,3 +573,5 @@ Also covers the web Download Bird Card button in the bird sheet, which replaces 
 Lists the performance features of the web app: low-graphics mode and its start-up detection (`device_hint*.dart`, `prefs.dart`), the slow-frame guard (`perf_guard.dart`), the staged bird list, and the inline launch picture in `web/index.html`. It also records what has not been measured on a real low-end phone.
 
 Also covers the bundled fonts in assets/fonts and how theme.dart uses them (with Gujarati fallback).
+- New-design bird PDFs for the kiosk QR codes: `tool/make_new_pdfs.py`, `tool/export_cards_test.dart` (see docs/bird-pdf-cards.md).
+- `lib/pdf_link.dart`: QR code addresses, now on Vercel (`pdfBaseUrl`, `pdfFiles`).

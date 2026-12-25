@@ -28,8 +28,26 @@ String _css(Color c) {
   return 'rgba($r,$g,$b,${c.a.toStringAsFixed(3)})';
 }
 
-String _icon(IconData? i) =>
-    i == null ? '' : '<i class="mi">&#x${i.codePoint.toRadixString(16)};</i>';
+/// The nest with three eggs (breeding season), which Material has no icon for:
+/// the same drawing as `_NestPainter` in bird_widgets.dart.
+const _nest =
+    '<svg xmlns="http://www.w3.org/2000/svg" class="nest" width="22" height="22" viewBox="0 0 24 24" '
+    'fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round">'
+    // The inner svg cuts the eggs off at the rim.
+    '<svg width="24" height="13" overflow="hidden">'
+    '<path d="M7.6 6C9.6 6 10.8 9.4 10.8 12 10.8 14.6 9.4 16 7.6 16 '
+    '5.8 16 4.4 14.6 4.4 12 4.4 9.4 5.6 6 7.6 6Z"/>'
+    '<path d="M16.4 6C18.4 6 19.6 9.4 19.6 12 19.6 14.6 18.2 16 16.4 16 '
+    '14.6 16 13.2 14.6 13.2 12 13.2 9.4 14.4 6 16.4 6Z"/>'
+    '<path d="M9.14 6.78C9.64 4.75 10.63 3.00 12 3C13.37 3.00 14.36 4.75 14.86 6.78"/></svg>'
+    '<path d="M2 13L22 13C21 18.5 17.5 21.5 12 21.5 6.5 21.5 3 18.5 2 13Z"/>'
+    '<path stroke-width="1.2" d="M4.5 15.5L15 20M19.5 15.5L9 20"/></svg>';
+
+/// A null icon is the breeding card's nest.
+String _icon(IconData? i) => i == null
+    ? _nest
+    : '<i class="mi">&#x${i.codePoint.toRadixString(16)};</i>';
 
 /// One text block of the details card: an icon, an italic title and a value.
 String _cell(IconData? icon, String title, String value, {bool wide = false}) =>
@@ -307,6 +325,7 @@ img.bird{width:300px;height:270px;object-fit:contain}
 .fact{flex:1;display:flex;gap:10px;padding:0 16px;border-left:1px solid $line}
 .fact:first-child{border-left:0}
 .ic{width:30px;flex:none;color:$cream}
+.nest{display:block}
 .ct{font-family:Lora,Georgia,serif;font-style:italic;font-weight:700;font-size:15px;color:$sub}
 .gu .ct{font-family:'NSG',sans-serif;font-style:normal;font-weight:700}
 .cv{font-size:16px;line-height:1.4;margin-top:3px;color:$cream}

@@ -104,7 +104,7 @@ class _NestPainter extends CustomPainter {
 
 /// The Comes From text: the regions, and for India the place too, e.g.
 /// "Great Rann of Kutch, India; Central Asia".
-String _comesFrom(Bird bird, bool gu) {
+String comesFromText(Bird bird, bool gu) {
   final place = bird.indiaPlace;
   final parts = [
     for (final o in bird.origins)
@@ -360,34 +360,31 @@ class _MenuCard extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(52),
-          child: Frosted(
-            sigma: 30,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Kiosk.sheet.withValues(alpha: Kiosk.lite ? 0.98 : 0.86),
-                borderRadius: BorderRadius.circular(52),
-                border: Border.all(
-                  color: Kiosk.light ? Kiosk.greenEdge : Kiosk.edge(0.22),
-                  width: 1.5,
-                ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Kiosk.sheet,
+              borderRadius: BorderRadius.circular(52),
+              border: Border.all(
+                color: Kiosk.light ? Kiosk.greenEdge : Kiosk.edge(0.22),
+                width: 1.5,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _MenuRow(
-                      value: 'language',
-                      icon: Icons.translate,
-                      label: c.gujarati ? 'English' : 'ગુજરાતી',
-                    ),
-                    _MenuRow(
-                      value: 'home',
-                      icon: Icons.home_outlined,
-                      label: c.t('Home', 'હોમ'),
-                    ),
-                  ],
-                ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _MenuRow(
+                    value: 'language',
+                    icon: Icons.translate,
+                    label: c.gujarati ? 'English' : 'ગુજરાતી',
+                  ),
+                  _MenuRow(
+                    value: 'home',
+                    icon: Icons.home_outlined,
+                    label: c.t('Home', 'હોમ'),
+                  ),
+                ],
               ),
             ),
           ),
@@ -1637,79 +1634,69 @@ class _BirdSheetState extends State<BirdSheet> {
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(72 * (1 - full)),
                 ),
-                child: Frosted(
-                  sigma: 34,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color.lerp(
-                            Kiosk.sheetTint.withValues(
-                              alpha: Kiosk.light ? 0.8 : 0.7,
-                            ),
-                            Kiosk.sheet,
-                            solid,
-                          )!,
-                          Color.lerp(
-                            Kiosk.sheet.withValues(
-                              alpha: Kiosk.lite ? 0.98 : 0.94,
-                            ),
-                            Kiosk.sheet,
-                            solid,
-                          )!,
-                        ],
-                        stops: const [0, 0.5],
-                      ),
-                      border: Border(
-                        top: BorderSide(color: Kiosk.edge(0.22 * (1 - full))),
-                      ),
-                    ),
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: Padding(
-                            padding: EdgeInsets.only(top: pad.top * full),
-                            child: child,
-                          ),
-                        ),
-                        // The back button stays put while the page scrolls.
-                        Positioned(
-                          left: 50,
-                          top: 88 + pad.top * full,
-                          child: guideTarget(
-                            GuideTarget.sheetBack,
-                            _BackButton(scroll: scroll),
-                          ),
-                        ),
-                        // Language button, top right: shows the language you will
-                        // switch to, like the one on the home screen.
-                        Positioned(
-                          right: 50,
-                          top: 88 + pad.top * full,
-                          child: ListenableBuilder(
-                            listenable: widget.controller,
-                            builder: (context, _) => _BackButton(
-                              scroll: scroll,
-                              buttonKey: const Key('sheet-language'),
-                              language: true,
-                              gujarati: widget.controller.gujarati,
-                              onTap: () => widget.controller.setGujarati(
-                                !widget.controller.gujarati,
-                              ),
-                            ),
-                          ),
-                        ),
-                        // At first, a bouncing arrow says there is more below.
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: pad.bottom + 24,
-                          child: _MoreBelow(scroll: scroll),
-                        ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        // Solid, so the page behind never shows through.
+                        Color.lerp(
+                          Color.lerp(Kiosk.sheet, Kiosk.sheetTint, 0.7)!,
+                          Kiosk.sheet,
+                          solid,
+                        )!,
+                        Kiosk.sheet,
                       ],
+                      stops: const [0, 0.5],
                     ),
+                    border: Border(
+                      top: BorderSide(color: Kiosk.edge(0.22 * (1 - full))),
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: Padding(
+                          padding: EdgeInsets.only(top: pad.top * full),
+                          child: child,
+                        ),
+                      ),
+                      // The back button stays put while the page scrolls.
+                      Positioned(
+                        left: 50,
+                        top: 88 + pad.top * full,
+                        child: guideTarget(
+                          GuideTarget.sheetBack,
+                          _BackButton(scroll: scroll),
+                        ),
+                      ),
+                      // Language button, top right: shows the language you will
+                      // switch to, like the one on the home screen.
+                      Positioned(
+                        right: 50,
+                        top: 88 + pad.top * full,
+                        child: ListenableBuilder(
+                          listenable: widget.controller,
+                          builder: (context, _) => _BackButton(
+                            scroll: scroll,
+                            buttonKey: const Key('sheet-language'),
+                            language: true,
+                            gujarati: widget.controller.gujarati,
+                            onTap: () => widget.controller.setGujarati(
+                              !widget.controller.gujarati,
+                            ),
+                          ),
+                        ),
+                      ),
+                      // At first, a bouncing arrow says there is more below.
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: pad.bottom + 24,
+                        child: _MoreBelow(scroll: scroll),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -2035,7 +2022,7 @@ class _FactsRow extends StatelessWidget {
       fact(
         Icons.location_on_outlined,
         c.t('Comes From', 'ક્યાંથી આવે'),
-        _comesFrom(bird, gu),
+        comesFromText(bird, gu),
       ),
       fact(
         Icons.straighten,
@@ -2294,7 +2281,7 @@ class _QrCard extends StatelessWidget {
   /// The text inside the code. With a PDF address set it is the link to this
   /// bird's PDF; otherwise the bird's details in the language being read.
   String _text() {
-    if (pdfFileIds.isNotEmpty) return pdfUrl(bird.number);
+    if (pdfFiles.isNotEmpty) return pdfUrl(bird.number);
     final g = controller.gujarati;
     final t = controller.t;
     if (qrAsPage) return _page(g, t);
@@ -2459,8 +2446,8 @@ class _DownloadCardState extends State<_DownloadCard> {
       birdCardHtml(
         bird,
         assetBase: Uri.base.resolve('assets/').toString(),
-        comesFromEn: _comesFrom(bird, false),
-        comesFromGu: _comesFrom(bird, true),
+        comesFromEn: comesFromText(bird, false),
+        comesFromGu: comesFromText(bird, true),
       ),
     );
   }
@@ -2535,7 +2522,7 @@ class _DownloadCardState extends State<_DownloadCard> {
               onTap: _download,
             ),
           ),
-          if (pdfFileIds.containsKey(widget.bird.number)) ...[
+          if (pdfFiles.containsKey(widget.bird.number)) ...[
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
